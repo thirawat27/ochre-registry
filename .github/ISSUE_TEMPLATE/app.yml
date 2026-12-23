@@ -1,0 +1,36 @@
+name: Something is wrong with an app
+description: An app does harm, is broken, breaks the law, or uses the name of somebody else.
+title: "App: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Does the app only have a mistake? Then its author can help faster: the App Store shows the
+        repository of an app next to **From**.
+  - type: input
+    id: name
+    attributes:
+      label: Name of the app
+      description: As in `pkg install`, with the version.
+      placeholder: stars 1.2.0
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about?
+      options:
+        - It does harm (deletes, spies, pretends to be something else)
+        - The App Store cannot install it, or it does not start
+        - Rights, licence or name
+        - I am the author and want to take a version or the app back
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens?
+      description: What you did, what you saw, and how somebody else can see it too.
+    validations:
+      required: true

@@ -1,0 +1,112 @@
+# Checks what a pull request changes, and starts new apps in Ochre.
+# It works with files from outside, so it has no rights: comment.yml writes the comment.
+name: Check
+
+on:
+  pull_request:
+    paths: ["sources/**", "index/**", "packages.txt", ".github/workflows/**"]
+
+permissions:
+  contents: read
+
+# A new push makes the check of the old one pointless.
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    name: Sources and releases
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      names: ${{ steps.check.outputs.names }}
+    steps:
+      # The pull request as it would be merged, and the commit before.
+      - uses: actions/checkout@v5
+        with:
+          path: registry
+          fetch-depth: 2
+          persist-credentials: false
+      # The tool that checks is in the source of Ochre, where a pull request here cannot change it.
+      - uses: actions/checkout@v5
+        with:
+          repository: thirawat27/OchreOS
+          path: ochre
+          persist-credentials: false
+      - name: Rust toolchain (rust-toolchain.toml)
+        run: rustup show
+        working-directory: ochre
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ochre
+      - name: What was there before
+        working-directory: registry
+        run: git worktree add --detach ../before HEAD^1
+      - name: Check
+        id: check
+        working-directory: ochre
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ../report
+          code=0
+          names=$(cargo gom registry review ../before --dir ../registry -o ../report/report.md) || code=$?
+          echo "names=${names:-[]}" >> "$GITHUB_OUTPUT"
+          [ ! -f ../report/report.md ] || cat ../report/report.md >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: registry-report
+          path: report
+
+  try:
+    name: Start ${{ matrix.name }} in Ochre
+    needs: check
+    if: needs.check.outputs.names != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        name: ${{ fromJSON(needs.check.outputs.names) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: registry
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: thirawat27/OchreOS
+          path: ochre
+          persist-credentials: false
+      - name: Install QEMU, firmware and image tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 qemu-utils ovmf xorriso mtools dosfstools e2fsprogs clang lld
+      - name: Rust toolchain (rust-toolchain.toml)
+        run: rustup show
+        working-directory: ochre
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ochre
+      - name: Start it
+        working-directory: ochre
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OCHRE_ACCEL: tcg
+          NAME: ${{ matrix.name }}
+        run: cargo gom registry try "../registry/sources/$NAME.txt" -o "try-$NAME.md"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: registry-try-${{ matrix.name }}
+          path: |
+            ochre/try-${{ matrix.name }}.md
+            ochre/build/try-*.png
+            ochre/build/try-*.log
+          if-no-files-found: warn

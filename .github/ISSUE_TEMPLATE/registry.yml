@@ -1,0 +1,17 @@
+name: Something is wrong with the registry
+description: The bot says something wrong, does not find a release, or a text here is not clear.
+title: "Registry: "
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where?
+      description: The pull request, the run of the bot, or the release that it does not find.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true

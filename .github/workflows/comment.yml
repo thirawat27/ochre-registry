@@ -1,0 +1,68 @@
+# Writes what check.yml found as a comment on the pull request. It only reads the report:
+# nothing from the pull request runs here, because this workflow may write.
+name: Comment
+
+on:
+  workflow_run:
+    workflows: ["Check"]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+
+jobs:
+  comment:
+    # A check that was cancelled has a newer one behind it.
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      contains(fromJSON('["success", "failure", "timed_out"]'), github.event.workflow_run.conclusion)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const fs = require('fs');
+            const { execFileSync } = require('child_process');
+            const { owner, repo } = context.repo;
+            const run = context.payload.workflow_run;
+            // The pull request is found by its commit and branch, never by what the report says.
+            const open = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 });
+            const pr = open.find(p => p.head.sha === run.head_sha && p.head.ref === run.head_branch && p.head.repo?.id === run.head_repository?.id);
+            if (!pr) return core.info('no open pull request has this commit any more');
+
+            const all = await github.paginate(github.rest.actions.listWorkflowRunArtifacts, { owner, repo, run_id: run.id, per_page: 100 });
+            // The newest of each name: a run that was started again has them twice.
+            const reports = new Map();
+            for (const a of all.sort((a, b) => a.id - b.id)) {
+              if (/^registry-(report|try-[a-z][a-z0-9-]*)$/.test(a.name) && a.size_in_bytes < 50e6) reports.set(a.name, a);
+            }
+            let text = '';
+            for (const a of [...reports.values()].slice(0, 5)) {
+              const zip = await github.rest.actions.downloadArtifact({ owner, repo, artifact_id: a.id, archive_format: 'zip' });
+              const file = `${process.env.RUNNER_TEMP}/a.zip`;
+              fs.writeFileSync(file, Buffer.from(zip.data));
+              try {
+                // To the output, so that no name in it can become a path here.
+                text += execFileSync('unzip', ['-p', file, '*.md'], { maxBuffer: 1 << 20 }).toString() + '\n';
+              } catch {
+                text += `- **Problem**: ${a.name.replace('registry-', '')} ended without a report.\n`;
+              }
+            }
+            if (!text.trim()) text = 'The check itself did not work. This does not have to be your mistake: see the log.\n';
+
+            // Whoever changes the workflows can also change what the check says.
+            const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
+            const own = files.some(f => [f.filename, f.previous_filename].some(n => n?.startsWith('.github/')));
+            const verdict = own ? '⚠️ **This changes the workflows, so a person has to read it: the result below proves nothing**'
+              : run.conclusion === 'success' ? '✅ **Every check passes**' : '❌ **Something has to change first**';
+            // The report is text from outside: no links, pictures, HTML or mentions.
+            const clean = text.replace(/[<>\[\]`]/g, '').replace(/@/g, '@\u200b').slice(0, 30000);
+            const help = run.conclusion === 'success' ? '' : `\n[What the messages mean](https://github.com/${owner}/${repo}/blob/main/CONTRIBUTING.md#if-the-bot-finds-a-problem) · push again, or close and reopen the pull request, to repeat the check.`;
+            const mark = '<!-- ochre-registry -->';
+            const body = `${mark}\n${verdict}\n\n${clean}\n[Log and pictures](${run.html_url})${help}`;
+            const before = (await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number, per_page: 100 }))
+              .find(c => c.user?.login === 'github-actions[bot]' && c.body.startsWith(mark));
+            if (before) await github.rest.issues.updateComment({ owner, repo, comment_id: before.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body });

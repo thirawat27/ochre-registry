@@ -1,0 +1,128 @@
+# The bot of the registry: adds new releases of the apps to index/ and packages.txt.
+name: Refresh
+
+on:
+  push:
+    branches: [main]
+    paths: ["sources/**", "index/**", "packages.txt"]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One at a time. Every run looks at all apps, so it does not matter which of the waiting ones is left.
+concurrency:
+  group: refresh
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # Reads files from outside, and has no right to write.
+  look:
+    name: Look for new releases
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      problems: ${{ steps.refresh.outputs.problems }}
+      base: ${{ steps.base.outputs.sha }}
+    steps:
+      # The newest commit, not the one that started this: it may have waited for another run.
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: registry
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: thirawat27/OchreOS
+          path: ochre
+          persist-credentials: false
+      - name: Rust toolchain (rust-toolchain.toml)
+        run: rustup show
+        working-directory: ochre
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ochre
+      - name: Which commit this is
+        id: base
+        working-directory: registry
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Look for new releases
+        id: refresh
+        working-directory: ochre
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          code=0
+          cargo gom registry refresh --dir ../registry -o report.md > ../message.txt || code=$?
+          # 3: some apps have a problem, and the rest is done.
+          [ "$code" = 0 ] || [ "$code" = 3 ] || exit "$code"
+          cat ../message.txt report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "problems=$([ "$code" = 3 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Is it sound?
+        working-directory: ochre
+        run: cargo gom registry verify --dir ../registry
+      - name: What is new
+        working-directory: registry
+        run: |
+          git add index packages.txt
+          mkdir ../new
+          git diff --cached --binary > ../new/patch
+          cp ../message.txt ../new/message
+      - uses: actions/upload-artifact@v5
+        with:
+          name: new
+          path: new
+
+  # Only takes over the files: nothing else runs where the token may write.
+  commit:
+    name: Commit
+    needs: look
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.look.outputs.base }}
+          path: registry
+          fetch-depth: 0
+      - uses: actions/download-artifact@v5
+        with:
+          name: new
+          path: new
+      - name: Commit
+        working-directory: registry
+        run: |
+          [ -s ../new/patch ] || exit 0
+          git apply --index --include='index/*' --include=packages.txt ../new/patch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -F ../new/message
+          for try in 1 2 3; do
+            git push origin HEAD:refs/heads/main && exit 0
+            # Somebody merged something meanwhile. If that was about the same files, it started a run of its own.
+            git fetch origin main
+            if ! git rebase FETCH_HEAD; then
+              git rebase --abort
+              echo "::notice::The index changed meanwhile. The next run does it."
+              exit 0
+            fi
+          done
+          exit 1
+
+  problems:
+    name: Problems of apps
+    needs: [look, commit]
+    if: needs.look.outputs.problems == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: |
+          echo "::error::Some apps have a problem, see the summary of this run."
+          exit 1
