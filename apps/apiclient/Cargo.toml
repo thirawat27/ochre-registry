@@ -1,0 +1,23 @@
+[package]
+name = "apiclient"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+abi = { workspace = true }
+alovira = { workspace = true }
+codeview = { workspace = true }
+notepad = { workspace = true }
+notes = { workspace = true }
+rt = { workspace = true }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("ochre"))'] }
+
+[package.metadata.ochre]
+title = "API Client"
+title-th = "ไคลเอนต์ API"
+summary = "Send requests to web services, read their answers, and keep the ones you need again"
+summary-th = "ส่งคำขอถึงบริการเว็บ อ่านคำตอบ และเก็บคำขอไว้ใช้ซ้ำ"
+category = "development"

@@ -559,7 +559,7 @@ impl Browser {
             Pane::First => {
                 let r = ui.available();
                 let field = r.inset(Insets { left: 12.0, top: 4.0, right: 12.0, bottom: 8.0 });
-                let (fill, edge) = (ui.surface.fill(), ui.surface.separator());
+                let (fill, edge) = (ui.surface.fill().fade(0.5), ui.surface.separator());
                 ui.painter().fill(field, Corners::Round(9.0), fill);
                 ui.painter().stroke(field, Corners::Round(9.0), 1.0, edge);
                 ui.at(ui.id().with("field"), field, |ui| {
