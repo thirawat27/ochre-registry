@@ -187,7 +187,11 @@ pub fn rename(text: &str, old: &str, new: &str) -> String {
         };
         let word = &rest[..n];
         let (name, of) = word.split_at(word.find('.').unwrap_or(word.len()));
-        if name.eq_ignore_ascii_case(old) && !rest[n..].trim_start().starts_with('(') { out.extend([new, of]) } else { out.push_str(word) }
+        if name.eq_ignore_ascii_case(old) && !rest[n..].trim_start().starts_with('(') {
+            out.extend([new, of])
+        } else {
+            out.push_str(word)
+        }
         at += n;
     }
     out
@@ -480,7 +484,27 @@ mod tests {
     #[test]
     fn mistakes_are_told_with_their_place() {
         let bad = |t: &str| read(t, &project()).unwrap_err();
-        for t in ["", "1 +", "(1", "1 2", "\"a", "who * 2", "price = who", "nothing", "total", "total.color", "words", "round()", "round(1,2,3)", "abs(who)", "foo(1)", "item(price, 1)", "1..2", "ก", "round"] {
+        for t in [
+            "",
+            "1 +",
+            "(1",
+            "1 2",
+            "\"a",
+            "who * 2",
+            "price = who",
+            "nothing",
+            "total",
+            "total.color",
+            "words",
+            "round()",
+            "round(1,2,3)",
+            "abs(who)",
+            "foo(1)",
+            "item(price, 1)",
+            "1..2",
+            "ก",
+            "round",
+        ] {
             bad(t);
         }
         assert_eq!((bad("price + who * 2").at, bad("1 + nix").at, bad("1 + nix").word.as_str()), (8, 4, "nix"));

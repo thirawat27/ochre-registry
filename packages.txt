@@ -8,7 +8,7 @@ summary: Look inside zip, tar and gz files, take files out and make new ones
 summary.th: ดูในไฟล์ zip, tar และ gz แตกไฟล์ และสร้างไฟล์ใหม่
 category: utilities
 opens: zip tar gz tgz
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/archives-1.0.0.oapp
 size: 5810138
@@ -21,7 +21,7 @@ title.th: บล็อกตก
 summary: Turn and place falling pieces to fill whole rows; levels speed up, with a ghost piece and hold
 summary.th: หมุนและวางชิ้นส่วนที่ตกลงมาให้เต็มแถว เร็วขึ้นทุกระดับ มีเงาบอกตำแหน่งและเก็บชิ้นไว้ได้
 category: games
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/blocks-1.0.0.oapp
 size: 5677061
@@ -34,7 +34,7 @@ title.th: เครื่องคิดเลข
 summary: A calculator with a history, brackets and functions
 summary.th: เครื่องคิดเลขพร้อมประวัติ วงเล็บ และฟังก์ชัน
 category: utilities
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/calc-1.0.0.oapp
 size: 5598648
@@ -47,7 +47,7 @@ title.th: ปฏิทิน
 summary: A month at a glance, with your events
 summary.th: ดูทั้งเดือนพร้อมกำหนดการของคุณ
 category: office
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/calendar-1.0.0.oapp
 size: 5747893
@@ -60,7 +60,7 @@ title.th: ตัวอักษร
 summary: Find a character and copy it
 summary.th: ค้นหาตัวอักษรแล้วคัดลอก
 category: utilities
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/charmap-1.0.0.oapp
 size: 5668007
@@ -73,7 +73,7 @@ title.th: หมากรุก
 summary: Thai chess (makruk) and international chess against the computer, with a friend, or computer against computer
 summary.th: หมากรุกไทยและหมากรุกสากล เล่นกับคอมพิวเตอร์ เล่นสองคน หรือให้ AI เล่นกันเอง
 category: games
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/chess-1.0.0.oapp
 size: 5808722
@@ -86,7 +86,7 @@ title.th: นาฬิกา
 summary: World clock, alarms, timer and stopwatch
 summary.th: เวลาโลก นาฬิกาปลุก ตัวจับเวลา และนาฬิกาจับเวลา
 category: utilities
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/clock-1.0.0.oapp
 size: 5742882
@@ -99,7 +99,7 @@ title.th: เลือกสี
 summary: Pick colours by hue, saturation and lightness; copy them as hex, RGB or HSL and check text contrast
 summary.th: เลือกสีตามเฉดสี ความสด และความสว่าง คัดลอกเป็น hex, RGB หรือ HSL และตรวจความต่างของสีตัวอักษร
 category: graphics
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/colors-1.0.0.oapp
 size: 5633923
@@ -112,7 +112,7 @@ title.th: เทียบไฟล์
 summary: What is different between two files or folders
 summary.th: ดูว่าไฟล์หรือโฟลเดอร์สองอันต่างกันตรงไหน
 category: utilities
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/compare-1.0.0.oapp
 size: 5794658
@@ -126,7 +126,7 @@ summary: Names, numbers and addresses, from and to vCard files
 summary.th: ชื่อ เบอร์ และที่อยู่ รับและส่งออกไฟล์ vCard
 category: office
 opens: vcf
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/contacts-1.0.0.oapp
 size: 5852576
@@ -139,7 +139,7 @@ title.th: แปลงข้อความ
 summary: Base64, URL, hashes, numbers and dates
 summary.th: Base64, URL, แฮช ตัวเลข และวันที่
 category: development
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/convert-1.0.0.oapp
 size: 5747095
@@ -152,7 +152,7 @@ title.th: จับเวลาโฟกัส
 summary: Work in focused blocks with short and long breaks between them (the Pomodoro method)
 summary.th: ทำงานเป็นช่วงโฟกัส สลับกับพักสั้นและพักยาว (เทคนิคโพโมโดโร)
 category: utilities
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/focus-1.0.0.oapp
 size: 5639238
@@ -165,7 +165,7 @@ title.th: ดูไฟล์แบบฐานสิบหก
 summary: Look inside any file byte by byte: offsets, hex and text side by side, go to an offset, find bytes
 summary.th: ดูข้อมูลในไฟล์ทีละไบต์ ตำแหน่ง ค่าฐานสิบหก และข้อความเทียบกัน ไปยังตำแหน่งและค้นหาไบต์ได้
 category: development
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/hexview-1.0.0.oapp
 size: 5730013
@@ -179,7 +179,7 @@ summary: Look at pictures, turn and enlarge them
 summary.th: ดูรูปภาพ หมุน และขยาย
 category: graphics
 opens: png bmp jpg jpeg gif
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/imageview-1.0.0.oapp
 size: 5715138
@@ -193,7 +193,7 @@ summary: JSON as a tree, with search and errors in place
 summary.th: แสดง JSON เป็นลำดับชั้น ค้นหาได้ และบอกตำแหน่งที่ผิด
 category: development
 opens: json
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/json-1.0.0.oapp
 size: 5932470
@@ -206,7 +206,7 @@ title.th: บัญชีรายรับรายจ่าย
 summary: What comes in, what goes out, and where it went
 summary.th: รับเท่าไร จ่ายเท่าไร และจ่ายไปกับอะไร
 category: office
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/ledger-1.0.0.oapp
 size: 5991940
@@ -219,7 +219,7 @@ title.th: บันทึกระบบ
 summary: What the system wrote down, with a filter
 summary.th: ข้อความที่ระบบบันทึกไว้ พร้อมตัวกรอง
 category: utilities
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/logs-1.0.0.oapp
 size: 5772918
@@ -232,7 +232,7 @@ title.th: แว่นขยาย
 summary: A part of the screen, enlarged
 summary.th: ขยายบางส่วนของหน้าจอ
 category: utilities
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/magnifier-1.0.0.oapp
 size: 5617783
@@ -245,7 +245,7 @@ title.th: ฝึกคณิตคิดเร็ว
 summary: Quick sums for every age: addition, subtraction, times tables and division in rounds against the clock
 summary.th: ฝึกคิดเลขเร็วทุกวัย บวก ลบ สูตรคูณ และหาร เป็นรอบแข่งกับเวลา
 category: education
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/mathquiz-1.0.0.oapp
 size: 5674402
@@ -258,7 +258,7 @@ title.th: อ่านมาร์กดาวน์
 summary: Read Markdown notes and READMEs with headings, lists, quotes, code blocks and bold text laid out
 summary.th: อ่านโน้ตและไฟล์ README แบบมาร์กดาวน์ จัดหัวข้อ รายการ คำพูดอ้างอิง โค้ด และตัวหนาให้
 category: office
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/mdview-1.0.0.oapp
 size: 5835733
@@ -271,7 +271,7 @@ title.th: จับคู่ภาพ
 summary: Turn over two cards at a time and find every pair in as few turns as you can
 summary.th: เปิดไพ่ทีละสองใบและหาคู่ให้ครบโดยใช้จำนวนตาน้อยที่สุด
 category: games
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/memory-1.0.0.oapp
 size: 5676240
@@ -284,7 +284,7 @@ title.th: 2048
 summary: Slide the tiles and merge equal numbers until one reaches 2048; undo and best score
 summary.th: เลื่อนแผ่นตัวเลขให้รวมกันจนถึง 2048 ย้อนกลับได้ และจำคะแนนสูงสุด
 category: games
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/merge-1.0.0.oapp
 size: 5676369
@@ -297,7 +297,7 @@ title.th: กู้ระเบิด
 summary: Find the mines without stepping on one
 summary.th: หาระเบิดให้ครบโดยไม่เหยียบ
 category: games
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/mines-1.0.0.oapp
 size: 5682569
@@ -310,7 +310,7 @@ title.th: เครื่องมือเครือข่าย
 summary: Ping, names, ports and addresses
 summary.th: ping ชื่อโดเมน พอร์ต และที่อยู่เครือข่าย
 category: utilities
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/network-1.0.0.oapp
 size: 7201809
@@ -323,7 +323,7 @@ title.th: กระดาษโน้ต
 summary: Notes on coloured paper
 summary.th: กระดาษโน้ตหลากสี
 category: office
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/notes-1.0.0.oapp
 size: 5753088
@@ -337,7 +337,7 @@ summary: Draw with pencil, brush and shapes
 summary.th: วาดด้วยดินสอ แปรง และรูปทรง
 category: graphics
 opens: png bmp
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/paint-1.0.0.oapp
 size: 5856803
@@ -350,7 +350,7 @@ title.th: สร้างรหัสผ่าน
 summary: Strong random passwords and passphrases from the system's random source, with their strength in bits
 summary.th: สร้างรหัสผ่านและวลีรหัสผ่านแบบสุ่มที่ปลอดภัย พร้อมบอกความแข็งแรงเป็นบิต
 category: utilities
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/passgen-1.0.0.oapp
 size: 5652525
@@ -363,7 +363,7 @@ title.th: เปียโน
 summary: Play with the keyboard or the mouse
 summary.th: เล่นด้วยแป้นพิมพ์หรือเมาส์
 category: other
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/piano-1.0.0.oapp
 size: 5692945
@@ -376,7 +376,7 @@ title.th: สร้างคิวอาร์โค้ด
 summary: Makes QR codes from text, links and Wi-Fi
 summary.th: สร้างคิวอาร์โค้ดจากข้อความ ลิงก์ และ Wi-Fi
 category: utilities
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/qr-1.0.0.oapp
 size: 5708797
@@ -389,7 +389,7 @@ title.th: ทดสอบแพตเทิร์น
 summary: Try a pattern on a text while you type
 summary.th: ลองแพตเทิร์นกับข้อความขณะพิมพ์
 category: development
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/regex-1.0.0.oapp
 size: 5809488
@@ -402,7 +402,7 @@ title.th: โอเทลโล
 summary: Outflank and flip your opponent's discs; play the computer at three levels or a friend
 summary.th: ล้อมและพลิกหมากของคู่แข่ง เล่นกับคอมพิวเตอร์สามระดับหรือกับเพื่อน
 category: games
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/reversi-1.0.0.oapp
 size: 5705709
@@ -415,7 +415,7 @@ title.th: โชว์เคส
 summary: Every widget of Alovira, to look at and to try
 summary.th: ส่วนประกอบทุกอย่างของ Alovira ให้ดูและลองใช้
 category: development
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/showcase-1.0.0.oapp
 size: 6452113
@@ -428,7 +428,7 @@ title.th: งู
 summary: Eat, grow, and do not bite yourself
 summary.th: กิน โตขึ้น และอย่ากัดตัวเอง
 category: games
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/snake-1.0.0.oapp
 size: 5671380
@@ -441,7 +441,7 @@ title.th: สตูดิโอ 3 มิติ
 summary: Build scenes from solid shapes and turn them
 summary.th: สร้างฉากจากรูปทรงสามมิติแล้วหมุนดู
 category: graphics
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/studio3d-1.0.0.oapp
 size: 5727533
@@ -454,7 +454,7 @@ title.th: ซูโดกุ
 summary: Number puzzles in three levels, each with exactly one solution; hints and mistake checks
 summary.th: ปริศนาตัวเลขสามระดับ แต่ละข้อมีคำตอบเดียว พร้อมคำใบ้และตรวจคำตอบ
 category: games
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/sudoku-1.0.0.oapp
 size: 5715954
@@ -467,7 +467,7 @@ title.th: รายการสิ่งที่ต้องทำ
 summary: Keep a list of things to do: add, tick off, remove and clear what is done; saved as you go
 summary.th: จดสิ่งที่ต้องทำ เพิ่ม ทำเครื่องหมายว่าเสร็จ ลบ และล้างรายการที่เสร็จแล้ว บันทึกให้อัตโนมัติ
 category: office
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/todo-1.0.0.oapp
 size: 5709611
@@ -480,7 +480,7 @@ title.th: ฝึกพิมพ์สัมผัส
 summary: Practise touch typing in English or Thai and see your speed in words per minute and your accuracy
 summary.th: ฝึกพิมพ์สัมผัสภาษาอังกฤษหรือภาษาไทย ดูความเร็วเป็นคำต่อนาทีและความแม่นยำ
 category: education
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/typing-1.0.0.oapp
 size: 5626981
@@ -493,7 +493,7 @@ title.th: แปลงหน่วย
 summary: Length, mass, temperature, volume, area, speed, data and time
 summary.th: ความยาว น้ำหนัก อุณหภูมิ ปริมาตร พื้นที่ ความเร็ว ข้อมูล และเวลา
 category: utilities
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/units-1.0.0.oapp
 size: 5702054
@@ -506,7 +506,7 @@ title.th: การใช้พื้นที่
 summary: What takes the space on the disk
 summary.th: ดูว่าอะไรใช้พื้นที่บนดิสก์
 category: utilities
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/usage-1.0.0.oapp
 size: 5842517
@@ -519,7 +519,7 @@ title.th: ตู้เก็บรหัสผ่าน
 summary: Passwords behind one password
 summary.th: เก็บรหัสผ่านทั้งหมดไว้หลังรหัสเดียว
 category: utilities
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/vault-1.0.0.oapp
 size: 5865781
@@ -533,7 +533,7 @@ summary: Plays wav files, with lists
 summary.th: เล่นไฟล์ wav พร้อมรายการเพลง
 category: other
 opens: wav
-license: MIT
+license: GPL-3.0
 processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/wavplay-1.0.0.oapp
 size: 5717168

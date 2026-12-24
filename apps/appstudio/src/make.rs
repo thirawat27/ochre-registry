@@ -4,15 +4,12 @@
 
 use std::fs;
 
-use archive::NewEntry;
-use archive::app::{FILES, ICON, MANIFEST};
+use packer::rules::{self, Contents};
 
 use crate::model::{Kind, Project};
 use crate::{basic, icon};
 
 pub const PROGRAM: &str = "app.bas";
-/// What the registry takes.
-const MAX_FILE: usize = 64 << 20;
 
 /// Whether this names a file beside the project and nothing elsewhere.
 pub fn is_plain(name: &str) -> bool {
@@ -58,19 +55,18 @@ pub fn package(p: &Project, folder: &str) -> Result<Vec<u8>, String> {
     if !made.problems.is_empty() {
         return Err(alovira::tr("Something in the design is not finished. The list below shows it.").into());
     }
-    let mut parts = vec![(MANIFEST.to_owned(), manifest(p)?.to_text().into_bytes()), (ICON.to_owned(), icon::png(&p.icon)), (format!("{FILES}{PROGRAM}"), made.text.into_bytes())];
+    let mut contents =
+        Contents { manifest: manifest(p)?, programs: Vec::new(), icon: Some(icon::png(&p.icon)), files: vec![(PROGRAM.into(), made.text.into_bytes())] };
     let mut size = 0;
     for name in files(p) {
         let path = format!("{folder}/{name}");
-        size += fs::metadata(&path).map_err(|e| format!("{name}: {e}"))?.len() as usize;
-        if size > MAX_FILE {
+        size += fs::metadata(&path).map_err(|e| format!("{name}: {e}"))?.len();
+        if size > rules::MAX_FILE {
             return Err(alovira::tr("The files are too large for an app.").into());
         }
-        parts.push((format!("{FILES}{name}"), fs::read(&path).map_err(|e| format!("{name}: {e}"))?));
+        contents.files.push((name.clone(), fs::read(&path).map_err(|e| format!("{name}: {e}"))?));
     }
-    let items: Vec<NewEntry> = parts.iter().map(|(name, data)| NewEntry { name, data, is_dir: false, mtime: 0, mode: 0o644 }).collect();
-    let file = archive::write_zip(&items).map_err(|e| e.to_string())?;
-    if file.len() > MAX_FILE { Err(alovira::tr("The files are too large for an app.").into()) } else { Ok(file) }
+    rules::write(&contents)
 }
 
 #[cfg(test)]
@@ -78,7 +74,7 @@ mod tests {
     use super::*;
     use crate::model::{Both, Part, Step};
     use crate::steps::What;
-    use archive::app::App;
+    use archive::app::{App, ICON, MANIFEST};
 
     #[test]
     fn an_app_file_has_all_that_the_system_wants() {
@@ -97,7 +93,7 @@ mod tests {
         assert_eq!(read("files/app.bas"), basic::make(&p).text.into_bytes());
         assert_eq!(read("files/cat.png"), b"not really");
         assert!(image::decode_png(&read(ICON)).is_ok());
-        assert_eq!((app.parts.len(), app.processors().count()), (4, 0));
+        assert_eq!(app.parts.len(), 4);
 
         p.files.push("gone.txt".into());
         assert!(package(&p, &folder_name).unwrap_err().starts_with("gone.txt"));

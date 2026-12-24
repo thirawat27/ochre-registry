@@ -1,3 +1,0 @@
-fn main() {
-    network::main();
-}

@@ -27,6 +27,11 @@ impl Work {
         Self { saved: project.clone(), settled: project.clone(), seen: (project.clone(), 0.0), project, path, undo: Vec::new(), redo: Vec::new() }
     }
 
+    /// What is in the file is something else.
+    pub fn forget_saved(&mut self) {
+        self.saved = Project { name: String::new(), pages: Vec::new(), ..Project::default() };
+    }
+
     pub fn is_changed(&self) -> bool {
         self.project != self.saved
     }
@@ -105,10 +110,7 @@ impl Work {
 
 /// Compares two projects without their code.
 fn design(p: &Project) -> impl PartialEq + '_ {
-    (
-        (&p.name, &p.title, &p.summary, &p.version, &p.category, &p.icon),
-        (p.width, p.height, p.tabs, &p.values, &p.pages, &p.files, &p.starts),
-    )
+    ((&p.name, &p.title, &p.summary, &p.version, &p.category, &p.icon), (p.width, p.height, p.tabs, &p.values, &p.pages, &p.files, &p.starts))
 }
 
 #[cfg(test)]

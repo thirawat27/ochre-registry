@@ -408,7 +408,9 @@ impl Studio {
                             v.start = n.to_string();
                         }
                     }
-                    ValueKind::Text => titled(ui, "At the start", |ui, width| _ = ui.add(TextField::new(tr("Nothing"), &mut v.start).width(width).max_length(4000))),
+                    ValueKind::Text => {
+                        titled(ui, "At the start", |ui, width| _ = ui.add(TextField::new(tr("Nothing"), &mut v.start).width(width).max_length(4000)))
+                    }
                     ValueKind::List => rows(ui, "At the start", &mut v.start),
                 }
                 if ui.add(Button::new(tr("Delete")).icon(icons::TRASH)).clicked {
@@ -440,7 +442,11 @@ impl Studio {
                 let names = p.events();
                 let shown = p.items.shown(self.thai);
                 let own = if p.kind == Kind::Menu { crate::model::menu_items(shown) } else { Vec::new() };
-                names.iter().enumerate().map(|(e, n)| (if p.kind == Kind::Menu { own.get(e).copied().unwrap_or(n) } else { tr(n) }.to_owned(), Place::Event(page, i, e))).collect()
+                names
+                    .iter()
+                    .enumerate()
+                    .map(|(e, n)| (if p.kind == Kind::Menu { own.get(e).copied().unwrap_or(n) } else { tr(n) }.to_owned(), Place::Event(page, i, e)))
+                    .collect()
             }
             [] => vec![(tr("When the app starts").into(), Place::Starts), (tr("When this page opens").into(), Place::Opens(page))],
             _ => {
@@ -542,7 +548,9 @@ impl Studio {
         }
         for path in ctx.chosen_files("files").unwrap_or_default() {
             match self.bring(&path.to_string_lossy()) {
-                Ok(name) if !self.work.project.files.contains(&name) && self.work.project.files.len() < crate::model::MAX_FILES => self.work.project.files.push(name),
+                Ok(name) if !self.work.project.files.contains(&name) && self.work.project.files.len() < crate::model::MAX_FILES => {
+                    self.work.project.files.push(name)
+                }
                 Ok(_) => {}
                 Err(e) => self.wrong = Some(e),
             }

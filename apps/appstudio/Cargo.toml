@@ -8,8 +8,11 @@ license.workspace = true
 abi = { workspace = true }
 alovira = { workspace = true }
 archive = { workspace = true }
+codeedit = { workspace = true }
+codeview = { workspace = true }
 image = { workspace = true }
 notepad = { workspace = true }
+packer = { workspace = true }
 pkg = { workspace = true }
 rt = { workspace = true }
 

@@ -71,7 +71,7 @@ cargo run -p ochre -- app ../ochre-registry/apps/chess       # build/apps/chess-
 cargo run -p ochre -- suite --cases ../ochre-registry/apps/tests --skip host-unit-tests
 ```
 
-The last one starts Ochre in QEMU, once for each case. `--only units-sudoku` runs one case, and
+The last one starts Ochre in QEMU, once for each case. `--only sudoku` runs one case, and
 `--arch x86_64` one processor. The line `apps:` of a case names the apps it needs: build those before.
 
 **Add an app:** make a folder in `apps/` with the same files as the others. `Cargo.toml` takes the

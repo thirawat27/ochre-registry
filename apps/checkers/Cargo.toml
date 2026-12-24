@@ -1,0 +1,16 @@
+[package]
+name = "checkers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+alovira = { workspace = true }
+rt = { workspace = true }
+
+[package.metadata.ochre]
+title = "Checkers"
+title-th = "หมากฮอส"
+summary = "Thai checkers (makhos) and English draughts against the computer in three levels, or with a friend"
+summary-th = "หมากฮอสไทยและหมากฮอสอังกฤษ เล่นกับคอมพิวเตอร์สามระดับหรือเล่นสองคน"
+category = "games"

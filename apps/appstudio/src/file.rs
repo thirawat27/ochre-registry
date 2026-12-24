@@ -122,7 +122,8 @@ impl Reader {
     }
 
     fn part(&mut self, n: &Node, kind: Kind, name: String) -> Part {
-        let mut p = Part { events: Vec::new(), text: Both::default(), items: Both::default(), file: String::new(), on: false, start: 0.0, ..Part::new(kind, name) };
+        let mut p =
+            Part { events: Vec::new(), text: Both::default(), items: Both::default(), file: String::new(), on: false, start: 0.0, ..Part::new(kind, name) };
         let at: Vec<i32> = n.words.iter().skip(2).filter_map(|w| w.parse().ok()).collect();
         if let [x, y, w, h] = at[..] {
             (p.x, p.y) = (x.clamp(-4000, 4000), y.clamp(-4000, 4000));

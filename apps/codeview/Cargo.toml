@@ -1,0 +1,13 @@
+[package]
+name = "codeview"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# A part of the tools for developers, not an app of its own.
+[lib]
+doctest = false
+
+[dependencies]
+alovira = { workspace = true }
+notepad = { workspace = true }

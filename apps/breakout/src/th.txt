@@ -1,0 +1,13 @@
+Breakout = ทุบอิฐ
+New game = เกมใหม่
+Score = คะแนน
+Best = ดีที่สุด
+Level = ด่าน
+Game over = จบเกม
+Paused = หยุดชั่วคราว
+Resume = เล่นต่อ
+a new best = สถิติใหม่
+Sound on = เปิดเสียง
+Sound off = ปิดเสียง
+Space goes on. = กด Space เพื่อเล่นต่อ
+Space or a click lets the ball go. = กด Space หรือคลิกเพื่อปล่อยลูกบอล

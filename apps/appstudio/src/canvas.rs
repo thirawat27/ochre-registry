@@ -132,7 +132,8 @@ fn rgba(pixels: &[u32]) -> Vec<u8> {
 
 /// A free place for a new part: below what is there, or where something is left.
 pub fn free_place(page: &Page, size: (i32, i32), window: (i32, i32)) -> (i32, i32) {
-    let hits = |x: i32, y: i32| page.parts.iter().filter(|p| !p.kind.is_hidden()).any(|p| x < p.x + p.w && p.x < x + size.0 && y < p.y + p.h && p.y < y + size.1);
+    let hits =
+        |x: i32, y: i32| page.parts.iter().filter(|p| !p.kind.is_hidden()).any(|p| x < p.x + p.w && p.x < x + size.0 && y < p.y + p.h && p.y < y + size.1);
     for y in (16..(window.1 - size.1).max(17)).step_by(GRID as usize) {
         for x in (MARGIN..(window.0 - size.0).max(MARGIN + 1)).step_by(2 * GRID as usize) {
             if !hits(x, y) {
@@ -351,7 +352,16 @@ impl Canvas {
                         for (i, p) in project.pages[page].parts.iter().enumerate().filter(|p| !p.1.kind.is_hidden()) {
                             let at = rect(corner.x + p.x as f32, corner.y + p.y as f32, p.w as f32, p.h as f32);
                             ui.at(id.with(("part", i)), at, |ui| {
-                                ui.faded(if !p.visible { 0.3 } else if !p.enabled { 0.55 } else { 1.0 }, |ui| draw(ui, p, thai, pictures[i]));
+                                ui.faded(
+                                    if !p.visible {
+                                        0.3
+                                    } else if !p.enabled {
+                                        0.55
+                                    } else {
+                                        1.0
+                                    },
+                                    |ui| draw(ui, p, thai, pictures[i]),
+                                );
                             });
                         }
                         ui.allocate(vec2(w, h));
@@ -555,7 +565,8 @@ impl Canvas {
         let id = ui.id().with("carried");
         let surface = ui.surface;
         let p = Part::new(kind, String::new());
-        let ghost = rect(at.x - 0.5 * size.0 as f32 * self.scale, at.y - 0.5 * size.1 as f32 * self.scale, size.0 as f32 * self.scale, size.1 as f32 * self.scale);
+        let ghost =
+            rect(at.x - 0.5 * size.0 as f32 * self.scale, at.y - 0.5 * size.1 as f32 * self.scale, size.0 as f32 * self.scale, size.1 as f32 * self.scale);
         let thai = alovira::is_thai();
         let k = self.scale;
         ui.layer(alovira::context::Order::Tooltip, id, ghost, surface, |ui| {
@@ -636,9 +647,9 @@ mod tests {
     fn parts_snap_to_each_other_and_to_the_grid() {
         let other = [100, 40, 80, 20];
         // Two points off its left edge, and nothing near across.
-        let (at, guides) = snap([102, 133, 50, 30], &[other], PAGE, 6, false);
-        assert_eq!(at, [100, 132, 50, 30]);
-        assert_eq!(guides, [(true, 100, 40, 162)]);
+        let (at, guides) = snap([102, 113, 50, 30], &[other], PAGE, 6, false);
+        assert_eq!(at, [100, 112, 50, 30]);
+        assert_eq!(guides, [(true, 100, 40, 142)]);
         // The middle of the page.
         assert_eq!(snap([172, 5, 60, 30], &[], PAGE, 4, false).0, [170, 4, 60, 30]);
         // Free of the grid, but never outside.

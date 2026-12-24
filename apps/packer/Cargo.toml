@@ -1,0 +1,18 @@
+[package]
+name = "packer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+alovira = { workspace = true }
+archive = { workspace = true }
+pkg = { workspace = true }
+rt = { workspace = true }
+
+[package.metadata.ochre]
+title = "App Packer"
+title-th = "ตัวแพ็กแอป"
+summary = "Make an app file from your program or script, check it, try it, and get it ready for the App Store"
+summary-th = "สร้างไฟล์แอปจากโปรแกรมหรือสคริปต์ ตรวจ ลองเปิด และเตรียมส่งขึ้น App Store"
+category = "development"

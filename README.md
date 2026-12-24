@@ -1,7 +1,7 @@
 # The registry of apps for Ochre
 
 Apps that anybody can write and everybody can install, kept in Git. There is no server: this
-repository is the registry of [Ochre-OS](https://github.com/thirawat27/Ochre-OS), and a bot
+repository is the registry of [Ochre OS](https://github.com/thirawat27/Ochre-OS), and a bot
 (`.github/workflows`) keeps it up to date.
 
 | | written by | what it is |

@@ -5,7 +5,7 @@
   "summary": "Find the mines without stepping on one",
   "summary_th": "หาระเบิดให้ครบโดยไม่เหยียบ",
   "category": "games",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

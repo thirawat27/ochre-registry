@@ -1,8 +1,8 @@
 //! What happens in an app: a list of steps, each one a sentence. The one that is open shows what
 //! can be changed in it.
 
-use alovira::prelude::*;
 use alovira::icons;
+use alovira::prelude::*;
 
 use crate::basic::{self, Made};
 use crate::formula::{self, FUNCTIONS, quote, quoted};
@@ -35,12 +35,10 @@ enum Act {
 }
 
 fn list<'a>(all: &'a mut Vec<Step>, path: &[(bool, usize)], other: bool) -> Option<&'a mut Vec<Step>> {
-    let Some(((from, i), rest)) = path.split_first() else { return Some(all) };
-    // The flag of the first is that of its own list, which is the only one there.
-    _ = from;
+    let Some(((_, i), rest)) = path.split_first() else { return Some(all) };
     let step = all.get_mut(*i)?;
-    let other = rest.first().map_or(other, |r| r.0);
-    list(if other { &mut step.other } else { &mut step.inside }, rest, other)
+    let next = rest.first().map_or(other, |r| r.0);
+    list(if next { &mut step.other } else { &mut step.inside }, rest, other)
 }
 
 /// The list that a step is in, and its number there.
@@ -74,8 +72,12 @@ pub fn from_words(en: &str, th: &str) -> String {
 
 /// What can be put into a formula, or changed: names and what they are.
 fn places(p: &Project, changes: bool) -> Vec<(String, Type)> {
-    let mut all: Vec<(String, Type)> =
-        p.values.iter().filter(|v| v.kind != ValueKind::List).map(|v| (v.name.clone(), if v.kind == ValueKind::Number { Type::Number } else { Type::Text })).collect();
+    let mut all: Vec<(String, Type)> = p
+        .values
+        .iter()
+        .filter(|v| v.kind != ValueKind::List)
+        .map(|v| (v.name.clone(), if v.kind == ValueKind::Number { Type::Number } else { Type::Text }))
+        .collect();
     for part in p.parts() {
         all.extend(part.kind.properties().into_iter().filter(|x| x.2 || !changes).map(|x| (format!("{}.{}", part.name, x.0), x.1)));
     }
@@ -310,7 +312,8 @@ impl Editor {
                 self.fields(ui, s, step, path);
                 ui.row(|ui| {
                     ui.spacing = 4.0;
-                    let mut tool = |icon: Icon, name: &str, on: bool| ui.enabled(on, |ui| ui.add(Button::icon_only(icon).plain()).tooltip(ui, tr(name)).clicked);
+                    let mut tool =
+                        |icon: Icon, name: &str, on: bool| ui.enabled(on, |ui| ui.add(Button::icon_only(icon).plain()).tooltip(ui, tr(name)).clicked);
                     let i = path.last().map_or(0, |p| p.1);
                     if tool(icons::ARROW_UP, "Earlier", i > 0) {
                         *act = Some(Act::Move(path.clone(), false));
@@ -508,9 +511,14 @@ fn insert_menu(ui: &mut Ui, p: &Project, new: &mut Option<String>) {
             }
         }
         title(ui, "Signs");
-        for (sign, about) in
-            [("&", "puts two texts together"), ("=", "the same"), ("<>", "not the same"), ("and", "both are true"), ("or", "one of them is true"), ("not", "turns yes into no")]
-        {
+        for (sign, about) in [
+            ("&", "puts two texts together"),
+            ("=", "the same"),
+            ("<>", "not the same"),
+            ("and", "both are true"),
+            ("or", "one of them is true"),
+            ("not", "turns yes into no"),
+        ] {
             if ui.add(MenuItem::new(format!("{sign}   {}", tr(about)))).clicked {
                 *new = Some(sign.to_owned());
             }

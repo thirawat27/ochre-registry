@@ -36,7 +36,8 @@ pub const SIGNS: &[(&str, Sign)] = &[
     ("code", icons::CODE),
 ];
 
-pub const COLORS: [u32; 12] = [0xd9_822b, 0x0f_9d9a, 0x5b_5bd6, 0xd6_457a, 0x5b_9a3c, 0x6b_7280, 0xc8_323c, 0xf2_bd58, 0x2b_7bd9, 0x7a_4b2a, 0x1f_2937, 0xff_ffff];
+pub const COLORS: [u32; 12] =
+    [0xd9_822b, 0x0f_9d9a, 0x5b_5bd6, 0xd6_457a, 0x5b_9a3c, 0x6b_7280, 0xc8_323c, 0xf2_bd58, 0x2b_7bd9, 0x7a_4b2a, 0x1f_2937, 0xff_ffff];
 
 pub const SIDE: usize = 128;
 /// Points for one pixel in each direction, for smooth edges.

@@ -1,3 +1,0 @@
-fn main() {
-    compare::main();
-}

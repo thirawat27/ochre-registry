@@ -5,7 +5,7 @@
   "summary": "Number puzzles in three levels, each with exactly one solution; hints and mistake checks",
   "summary_th": "ปริศนาตัวเลขสามระดับ แต่ละข้อมีคำตอบเดียว พร้อมคำใบ้และตรวจคำตอบ",
   "category": "games",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

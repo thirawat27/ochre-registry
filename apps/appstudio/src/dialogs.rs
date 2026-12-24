@@ -50,9 +50,11 @@ const TOUR: [(&str, &str, fn(&Studio) -> bool); 5] = [
         s.work.project.parts().any(|p| p.kind == Kind::Button && p.events.iter().any(|e| !e.is_empty()))
     }),
     ("Try it", "Press “Run” at the top, or F5. Your app opens in a window of its own. Close it, or press “Stop”.", |s| s.has_run),
-    ("Make it an app", "“Make an app” gives your app a name and an icon, and writes one file. A double click on it installs the app, here or on another computer with Ochre.", |s| {
-        matches!(s.maker.done, Some(Ok(_)))
-    }),
+    (
+        "Make it an app",
+        "“Make an app” gives your app a name and an icon, and writes one file. A double click on it installs the app, here or on another computer with Ochre.",
+        |s| matches!(s.maker.done, Some(Ok(_))),
+    ),
 ];
 
 impl Studio {
@@ -73,6 +75,17 @@ impl Studio {
                     self.begin(ui.ctx, After::Open);
                 }
             });
+            for (i, l) in std::mem::take(&mut self.lost).into_iter().enumerate() {
+                let text = tr("App Studio ended before this was saved. It is all still here.");
+                let mut stays = true;
+                let title = format!("{}: {}", tr("Not saved"), l.project.title.shown(self.thai));
+                let back = ui.keyed(("lost", i), |ui| Banner::warning(title).text(text).action(tr("Bring it back")).dismissible(&mut stays).show(ui)).inner;
+                match () {
+                    () if back => self.bring_back(l),
+                    () if stays => self.lost.push(l),
+                    () => l.forget(),
+                }
+            }
             if !self.recent.is_empty() {
                 ui.space(4.0);
                 ui.strong(tr("Your projects"));

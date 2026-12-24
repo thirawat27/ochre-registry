@@ -1,7 +1,5 @@
 //! The words of the language: what they are called, how they are written, and what they do.
 
-use crate::basic::Sort;
-
 /// The calls of the modules `ochre.window`, `ochre.dialog` and `ochre.system` that programs from
 /// here use, with their fewest and most arguments. The signs at the ends belong to the names.
 pub const CALLS: &[(&str, usize, usize)] = &[
@@ -219,17 +217,152 @@ pub const HELP: &[(&str, &str, &str)] = &[
 
 /// Words of BASIC without help here.
 const MORE: &[&str] = &[
-    "ACCESS", "ANY", "APPEND", "ATN", "BASE", "BINARY", "BLOAD", "BSAVE", "BYVAL", "CDBL", "CHAIN", "CHDIR", "CINT", "CLEAR", "CLNG", "COM", "COMMAND", "COMMON", "CSNG",
-    "CSRLIN", "CVD", "CVI", "CVL", "CVS", "DECLARE", "DEF", "DEFDBL", "DEFINT", "DEFLNG", "DEFSNG", "DEFSTR", "DRAW", "EACH", "ENUM", "EQV", "ERASE", "ERDEV", "ERL", "ERR", "ERROR",
-    "EXP", "FIELD", "FILEATTR", "FILES", "FIX", "FN", "FRE", "IMP", "IN", "INP", "IOCTL", "IS", "KEY", "LBOUND", "LIST", "LOC", "LOCK", "LOF", "LPOS", "LPRINT", "LSET", "MKD",
-    "MKI", "MKL", "MKS", "NAME", "OCT", "OFF", "OUT", "OUTPUT", "PALETTE", "PCOPY", "PEEK", "PEN", "PMAP", "POINT", "POKE", "POS", "PRESET", "PUT", "RANDOM", "RESET", "RESTORE",
-    "RESUME", "RETURN", "RMDIR", "RSET", "RUN", "SADD", "SEEK", "SEG", "SPC", "STATIC", "STICK", "STOP", "STRIG", "TAB", "TROFF", "TRON", "UEVENT", "UNLOCK", "USING", "VARPTR",
-    "VARSEG", "VIEW", "WAIT", "WEND", "WIDTH", "WINDOW", "XOR", "CLASS", "ME", "NEW", "EXTENDS", "OPTIONAL", "THROW", "FINALLY", "EVERYCASE",
+    "ACCESS",
+    "ANY",
+    "APPEND",
+    "ATN",
+    "BASE",
+    "BINARY",
+    "BLOAD",
+    "BSAVE",
+    "BYVAL",
+    "CDBL",
+    "CHAIN",
+    "CHDIR",
+    "CINT",
+    "CLEAR",
+    "CLNG",
+    "COM",
+    "COMMAND",
+    "COMMON",
+    "CSNG",
+    "CSRLIN",
+    "CVD",
+    "CVI",
+    "CVL",
+    "CVS",
+    "DECLARE",
+    "DEF",
+    "DEFDBL",
+    "DEFINT",
+    "DEFLNG",
+    "DEFSNG",
+    "DEFSTR",
+    "DRAW",
+    "EACH",
+    "ENUM",
+    "EQV",
+    "ERASE",
+    "ERDEV",
+    "ERL",
+    "ERR",
+    "ERROR",
+    "EXP",
+    "FIELD",
+    "FILEATTR",
+    "FILES",
+    "FIX",
+    "FN",
+    "FRE",
+    "IMP",
+    "IN",
+    "INP",
+    "IOCTL",
+    "IS",
+    "KEY",
+    "LBOUND",
+    "LIST",
+    "LOC",
+    "LOCK",
+    "LOF",
+    "LPOS",
+    "LPRINT",
+    "LSET",
+    "MKD",
+    "MKI",
+    "MKL",
+    "MKS",
+    "NAME",
+    "OCT",
+    "OFF",
+    "OUT",
+    "OUTPUT",
+    "PALETTE",
+    "PCOPY",
+    "PEEK",
+    "PEN",
+    "PMAP",
+    "POINT",
+    "POKE",
+    "POS",
+    "PRESET",
+    "PUT",
+    "RANDOM",
+    "RESET",
+    "RESTORE",
+    "RESUME",
+    "RETURN",
+    "RMDIR",
+    "RSET",
+    "RUN",
+    "SADD",
+    "SEEK",
+    "SEG",
+    "SPC",
+    "STATIC",
+    "STICK",
+    "STOP",
+    "STRIG",
+    "TAB",
+    "TROFF",
+    "TRON",
+    "UEVENT",
+    "UNLOCK",
+    "USING",
+    "VARPTR",
+    "VARSEG",
+    "VIEW",
+    "WAIT",
+    "WEND",
+    "WIDTH",
+    "WINDOW",
+    "XOR",
+    "CLASS",
+    "ME",
+    "NEW",
+    "EXTENDS",
+    "OPTIONAL",
+    "THROW",
+    "FINALLY",
+    "EVERYCASE",
 ];
 
 /// Names that programs from here use themselves.
-const OWN: &[&str] =
-    &["Say", "Several", "problem", "Number", "Fixed", "Money", "RoundTo", "Smaller", "Larger", "Today", "ListAdd", "ListWithout", "ListWith", "ListItem", "ListCount", "Fetch", "FromJson", "ReadFile", "Remember", "Recall", "found", "answer", "LastError"];
+const OWN: &[&str] = &[
+    "Say",
+    "Several",
+    "problem",
+    "Number",
+    "Fixed",
+    "Money",
+    "RoundTo",
+    "Smaller",
+    "Larger",
+    "Today",
+    "ListAdd",
+    "ListWithout",
+    "ListWith",
+    "ListItem",
+    "ListCount",
+    "Fetch",
+    "FromJson",
+    "ReadFile",
+    "Remember",
+    "Recall",
+    "found",
+    "answer",
+    "LastError",
+];
 
 fn plain(word: &str) -> &str {
     word.trim_end_matches(['$', '&', '#', '%', '!'])
@@ -241,19 +374,9 @@ fn is_word(word: &str) -> bool {
 
 /// Whether nothing in a design can be called this.
 pub fn is_reserved(name: &str) -> bool {
-    is_word(name) || OWN.iter().any(|o| o.eq_ignore_ascii_case(name)) || (name.len() > 4 && name[..4].eq_ignore_ascii_case("turn") && name[4..].bytes().all(|b| b.is_ascii_digit()))
-}
-
-/// How a word is colored, if it is one of the language.
-pub fn sort(word: &str) -> Option<Sort> {
-    let module = ["Window_", "Dialog_", "System_", "Utf8_", "Str_", "Http_", "Json_"].iter().any(|m| word.get(..m.len()).is_some_and(|w| w.eq_ignore_ascii_case(m)));
-    if module {
-        Some(Sort::Window)
-    } else if word.starts_with('$') || (word.len() > 1 && word.starts_with('_')) || is_word(word) {
-        Some(Sort::Word)
-    } else {
-        None
-    }
+    is_word(name)
+        || OWN.iter().any(|o| o.eq_ignore_ascii_case(name))
+        || (name.len() > 4 && name[..4].eq_ignore_ascii_case("turn") && name[4..].bytes().all(|b| b.is_ascii_digit()))
 }
 
 /// How a word is written and what it does.

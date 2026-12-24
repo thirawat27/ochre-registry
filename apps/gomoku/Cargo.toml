@@ -1,0 +1,16 @@
+[package]
+name = "gomoku"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+alovira = { workspace = true }
+rt = { workspace = true }
+
+[package.metadata.ochre]
+title = "Five in a Row"
+title-th = "หมากเรียงห้า"
+summary = "Line up five stones before the computer does, in three levels, or play with a friend"
+summary-th = "เรียงหมากห้าตัวให้ได้ก่อนคอมพิวเตอร์ มีสามระดับ หรือเล่นสองคน"
+category = "games"

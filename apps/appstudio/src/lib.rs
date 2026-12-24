@@ -4,7 +4,7 @@
 pub mod basic;
 pub mod canvas;
 pub mod cli;
-mod codeview;
+mod code;
 mod dialogs;
 pub mod editor;
 pub mod examples;
@@ -14,22 +14,24 @@ pub mod icon;
 mod look;
 pub mod make;
 pub mod model;
+mod rescue;
 pub mod run;
 pub mod steps;
 pub mod words;
 pub mod work;
 
 use alovira::prelude::*;
-use alovira::{Command, FileDialog, Key, icons, waker};
+use alovira::{Command, FileDialog, Key, icons};
 use notepad::parts::tool;
 
 use crate::basic::{Made, Mistake, Spot};
 use crate::canvas::Canvas;
-use crate::codeview::Code;
+use crate::code::Code;
 use crate::dialogs::Maker;
 use crate::editor::Editor;
 use crate::look::Naming;
 use crate::model::{GRID, Page, Place, Project};
+use crate::rescue::{Lost, Rescue};
 use crate::run::Run;
 use crate::work::Work;
 
@@ -80,6 +82,9 @@ pub struct Studio {
     tour: Option<usize>,
     welcomes: bool,
     recent: Vec<String>,
+    rescue: Rescue,
+    /// What an earlier studio did not save.
+    lost: Vec<Lost>,
     examples: Vec<Project>,
     asks: bool,
     after: Option<After>,
@@ -116,6 +121,8 @@ impl Studio {
             tour: None,
             welcomes: true,
             recent: file::all(),
+            rescue: Rescue::default(),
+            lost: rescue::lost(),
             examples: examples::all(),
             asks: false,
             after: None,
@@ -137,12 +144,23 @@ impl Studio {
         self.steps.close();
     }
 
+    /// Goes on with what was not saved.
+    fn bring_back(&mut self, l: Lost) {
+        l.forget();
+        self.start(l.project.clone(), l.path);
+        self.work.forget_saved();
+    }
+
     fn load(&mut self, path: &str) {
         match file::load(path) {
             Ok((p, notes)) => {
                 self.start(p, Some(path.to_owned()));
                 if !notes.is_empty() {
-                    self.wrong = Some(format!("{} {}", tr("Some lines of the file were not understood and are left out:"), notes.join(" · ").chars().take(300).collect::<String>()));
+                    self.wrong = Some(format!(
+                        "{} {}",
+                        tr("Some lines of the file were not understood and are left out:"),
+                        notes.join(" · ").chars().take(300).collect::<String>()
+                    ));
                 }
             }
             Err(e) => self.wrong = Some(format!("{path}: {e}")),
@@ -167,7 +185,10 @@ impl Studio {
                 let ask = FileDialog::open("open").title(tr("Open a project")).kind(tr("App Studio projects"), &[file::ENDING]);
                 ctx.choose_files(ask.starts_in(file::FOLDER));
             }
-            After::Close => ctx.command(Command::Close),
+            After::Close => {
+                self.rescue.end();
+                ctx.command(Command::Close);
+            }
         }
     }
 
@@ -219,6 +240,7 @@ impl Studio {
         if self.work.follow(ctx.time(), ctx.input.down) {
             ctx.request_repaint_after(std::time::Duration::from_millis(700));
         }
+        self.rescue.follow(&self.work, ctx.time(), !self.welcomes);
         self.page = self.page.min(self.work.project.pages.len().saturating_sub(1));
         let count = self.work.project.pages.get(self.page).map_or(0, |p| p.parts.len());
         self.chosen.retain(|i| *i < count);
@@ -251,9 +273,7 @@ impl Studio {
         // The program lies beside the project, because that is where it finds its files.
         let name = format!(".{}.run.bas", self.work.project.name);
         let path = format!("{}/{name}", self.work.folder());
-        let args: &[&str] = if only_check { &["--check", &path] } else { &[&path] };
-        let wake = waker();
-        match Run::start(run::PROGRAM, args, &path, &made.text, move || wake.wake()) {
+        match Run::start(&path, &made.text, only_check) {
             Ok(r) => {
                 self.run = Some(r);
                 self.ran = (made, name, only_check);
@@ -277,7 +297,8 @@ impl Studio {
 
     /// Finds the lines that the program complained about.
     fn hear(&mut self) {
-        let Some(r) = &self.run else { return };
+        let Some(r) = &mut self.run else { return };
+        r.hear();
         if r.ended().is_none_or(|e| e == 0) || r.stopped || !self.mistakes.is_empty() {
             return;
         }
@@ -322,7 +343,11 @@ impl Studio {
     }
 
     fn undo(&mut self, back: bool) {
-        if back { self.work.undo() } else { self.work.redo() }
+        if back {
+            self.work.undo()
+        } else {
+            self.work.redo()
+        }
         self.steps.close();
     }
 
@@ -613,7 +638,9 @@ impl Studio {
         });
         let r = rect(rest.max.x - right, rest.min.y, right, rest.height());
         ui.at(id.with("right"), r, |ui| {
-            Scroll::vertical().id(("side", self.side, self.chosen.first().copied())).show(ui, |ui| ui.padded(Insets { left: 14.0, top: 10.0, right: 16.0, bottom: 16.0 }, |ui| self.side(ui)));
+            Scroll::vertical()
+                .id(("side", self.side, self.chosen.first().copied()))
+                .show(ui, |ui| ui.padded(Insets { left: 14.0, top: 10.0, right: 16.0, bottom: 16.0 }, |ui| self.side(ui)));
         });
         let middle = rect(l.max.x, rest.min.y, rest.width() - left - right, rest.height());
         let ground = if ui.ctx.theme.dark { Color::BLACK.alpha(0.22) } else { Color::BLACK.alpha(0.05) };
@@ -678,7 +705,11 @@ impl Program for Studio {
 
     fn system_event(&mut self, ctx: &mut Context, e: &abi::Event) -> bool {
         if e.kind == abi::ev::KEY_DOWN && e.code == F5 && !self.welcomes && self.is_free() {
-            if self.is_running() { self.stop() } else { self.start_app(false) }
+            if self.is_running() {
+                self.stop()
+            } else {
+                self.start_app(false)
+            }
             ctx.request_repaint();
             return true;
         }
@@ -690,6 +721,7 @@ impl Program for Studio {
             (self.after, self.asks) = (Some(After::Close), true);
             return false;
         }
+        self.rescue.end();
         true
     }
 

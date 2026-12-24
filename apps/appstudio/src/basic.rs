@@ -3,7 +3,6 @@
 //! reads what the system's `basic` says about mistakes.
 
 use std::collections::BTreeSet;
-use std::ops::Range;
 
 use crate::formula::{self, Expr, Two, Wrong};
 use crate::model::*;
@@ -121,8 +120,18 @@ pub fn make(p: &Project) -> Made {
     if let Some(text) = &p.program {
         return Made { text: text.clone(), ..Made::default() };
     }
-    let mut m =
-        Maker { p, out: Vec::new(), from: Vec::new(), problems: Vec::new(), uses: BTreeSet::new(), depth: 0, place: None, path: Vec::new(), loops: Vec::new(), asked: asked(p) };
+    let mut m = Maker {
+        p,
+        out: Vec::new(),
+        from: Vec::new(),
+        problems: Vec::new(),
+        uses: BTreeSet::new(),
+        depth: 0,
+        place: None,
+        path: Vec::new(),
+        loops: Vec::new(),
+        asked: asked(p),
+    };
     m.body();
     m.finish()
 }
@@ -375,7 +384,11 @@ impl Maker<'_> {
         match to {
             Expr::Of(part, prop @ ("visible" | "enabled")) => {
                 let call = if *prop == "visible" { "Window_Show" } else { "Window_Enable" };
-                if self.asked.contains(&(part.clone(), *prop)) { format!("{part}_{prop} = {value}: {call} {part}, {part}_{prop}") } else { format!("{call} {part}, {value}") }
+                if self.asked.contains(&(part.clone(), *prop)) {
+                    format!("{part}_{prop} = {value}: {call} {part}, {part}_{prop}")
+                } else {
+                    format!("{call} {part}, {value}")
+                }
             }
             Expr::Of(part, "text" | "file") => format!("Window_SetText {part}, {value}"),
             Expr::Of(part, _) => format!("Window_SetValue {part}, {value}"),
@@ -914,7 +927,9 @@ impl Maker<'_> {
         let (body, from) = (std::mem::take(&mut self.out), std::mem::take(&mut self.from));
         self.line(format!("' {} - made with App Studio from its design.", p.title.en.replace(char::is_control, " ")));
         self.line("'$IMPORT:'ochre.window'");
-        for (word, module) in [("Dialog_", "ochre.dialog"), ("System_", "ochre.system"), ("Utf8_", "utf8"), ("Str_", "strings"), ("Http_", "http"), ("Json_", "json")] {
+        for (word, module) in
+            [("Dialog_", "ochre.dialog"), ("System_", "ochre.system"), ("Utf8_", "utf8"), ("Str_", "strings"), ("Http_", "http"), ("Json_", "json")]
+        {
             let own = p.own.contains(word) && !p.own.to_ascii_lowercase().contains(&format!("$import:'{module}'"));
             if own || body.iter().any(|l| l.contains(word)) {
                 self.line(format!("'$IMPORT:'{module}'"));
@@ -1202,47 +1217,6 @@ END FUNCTION"#,
     ),
 ];
 
-// Colors
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Sort {
-    /// A word of BASIC.
-    Word,
-    /// Something of windows and the modules.
-    Window,
-    Text,
-    Number,
-    Note,
-}
-
-/// What is colored in a line.
-pub fn colors(line: &str) -> Vec<(Range<usize>, Sort)> {
-    let mut all = Vec::new();
-    let mut at = 0;
-    while let Some(c) = line[at..].chars().next() {
-        let rest = &line[at..];
-        let is_word = |c: char| c.is_ascii_alphanumeric() || c == '_';
-        let (n, sort) = if c == '\'' {
-            (rest.len(), Some(Sort::Note))
-        } else if c == '"' {
-            (rest[1..].find('"').map_or(rest.len(), |n| n + 2), Some(Sort::Text))
-        } else if c.is_ascii_digit() || (c == '.' && rest[1..].starts_with(|c: char| c.is_ascii_digit())) || (c == '&' && rest[1..].starts_with(['H', 'h'])) {
-            (rest[1..].find(|c: char| !c.is_ascii_alphanumeric() && c != '.').map_or(rest.len(), |n| n + 1), Some(Sort::Number))
-        } else if c.is_ascii_alphabetic() || c == '_' || (c == '$' && line[..at].trim().is_empty()) {
-            let n = rest[1..].find(|c: char| !is_word(c)).map_or(rest.len(), |n| n + 1);
-            let word = &rest[..n];
-            // The signs for the kind belong to a word.
-            let sign = usize::from(rest[n..].starts_with(['$', '&', '#', '%', '!']));
-            if word.eq_ignore_ascii_case("rem") { (rest.len(), Some(Sort::Note)) } else { (n + sign, crate::words::sort(word)) }
-        } else {
-            (c.len_utf8(), None)
-        };
-        all.extend(sort.map(|s| (at..at + n, s)));
-        at += n;
-    }
-    all
-}
-
 /// The word at a place in a text.
 pub fn word_at(text: &str, at: usize) -> &str {
     let is = |c: char| c.is_ascii_alphanumeric() || c == '_';
@@ -1332,7 +1306,10 @@ mod tests {
         when.inside = vec![Step::new(What::Leave, &[])];
         when.other = vec![Step::new(What::Change, &["price", "-1"])];
         each.inside = vec![when];
-        assert_eq!(click(vec![each]), ["FOR turn1 = 1 TO 3", "    IF price = 2 THEN", "        EXIT FOR", "    ELSE", "        price = price - 1", "    END IF", "NEXT"]);
+        assert_eq!(
+            click(vec![each]),
+            ["FOR turn1 = 1 TO 3", "    IF price = 2 THEN", "        EXIT FOR", "    ELSE", "        price = price - 1", "    END IF", "NEXT"]
+        );
         let count = Step::new(What::Count, &["progress1.value", "1", "9"]);
         assert_eq!(click(vec![count]), ["FOR turn1 = 1 TO 9", "    Window_SetValue progress1, turn1", "NEXT"]);
     }
@@ -1375,7 +1352,19 @@ mod tests {
             all.push(s);
         }
         for (name, given, out, ..) in formula::FUNCTIONS {
-            let args: Vec<&str> = given.replace('[', "").chars().map(|c| if c == 'n' { "2" } else if c == 't' { "who" } else { "list1" }).collect();
+            let args: Vec<&str> = given
+                .replace('[', "")
+                .chars()
+                .map(|c| {
+                    if c == 'n' {
+                        "2"
+                    } else if c == 't' {
+                        "who"
+                    } else {
+                        "list1"
+                    }
+                })
+                .collect();
             all.push(Step::new(What::Set, &[if *out == Type::Text { "who" } else { "price" }, &format!("{name}({})", args.join(", "))]));
         }
         for (to, what) in [("label1.text", "who"), ("label1.visible", "not label1.visible"), ("button1.enabled", "no")] {
@@ -1464,17 +1453,6 @@ mod tests {
         assert!(make(&p).text.ends_with(&format!("{OWN_MARK}\n{}", p.own)));
         p.program = Some("PRINT 1".into());
         assert_eq!(make(&p).text, "PRINT 1");
-    }
-
-    #[test]
-    fn words_get_their_colors() {
-        let l = "IF Window_Text$(\"a 'b\") THEN x = 3.5 ' note";
-        let all: Vec<_> = colors(l).into_iter().map(|(r, s)| (&l[r], s)).collect();
-        assert_eq!(all, [("IF", Sort::Word), ("Window_Text$", Sort::Window), ("\"a 'b\"", Sort::Text), ("THEN", Sort::Word), ("3.5", Sort::Number), ("' note", Sort::Note)]);
-        for l in ["\"ก", "ก ข", "&HFF", "$", "_", "rem ก", "ก$"] {
-            colors(l);
-        }
-        assert_eq!((word_at("a = LEFT$(1)", 6), word_at("ก x", 4), word_at("", 3)), ("LEFT", "x", ""));
     }
 
     #[test]
