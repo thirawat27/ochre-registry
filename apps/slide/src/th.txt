@@ -1,0 +1,15 @@
+Picture Slide = จิ๊กซอว์เลื่อน
+New game = เกมใหม่
+Moves = จำนวนครั้ง
+Best = ดีที่สุด
+Numbers = ตัวเลข
+Mountains = ภูเขา
+Balloons = บอลลูน
+Garden = สวนดอกไม้
+Own picture… = ภาพของคุณ…
+Choose a picture = เลือกภาพ
+Show the picture = ดูภาพเต็ม
+Show numbers = ตัวเลขบนภาพ
+Solved! = เรียงครบแล้ว!
+a new best = สถิติใหม่
+Cannot open the picture = เปิดภาพไม่ได้
