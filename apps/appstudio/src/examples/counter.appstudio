@@ -1,0 +1,44 @@
+appstudio 1
+name counter
+title "Counter" "ตัวนับ"
+summary "Counts up and down, and remembers where it was" "นับขึ้นนับลง และจำค่าล่าสุดไว้"
+version 1.0
+category utilities
+size 300 220
+icon plus d9822b ffffff
+value clicks number "0"
+starts
+  recall "clicks" "\"clicks\""
+  set "total.text" "clicks"
+page main
+  label title1 24 20 252 24
+    text "Clicked so far" "กดไปแล้ว"
+    look small
+  label total 24 44 252 40
+    text "0" ""
+    look title
+  button minus 24 104 120 36
+    text "Less" "ลด"
+    on 1
+      if "clicks > 0"
+        do
+          change "clicks" "-1"
+          set "total.text" "clicks"
+          remember "\"clicks\"" "clicks"
+        else
+          sound "bad"
+  button plus 156 104 120 36
+    text "More" "เพิ่ม"
+    look bold
+    on 1
+      change "clicks" "1"
+      set "total.text" "clicks"
+      remember "\"clicks\"" "clicks"
+  button zero 24 152 252 36
+    text "Back to 0" "กลับเป็น 0"
+    on 1
+      ask "say(\"Really begin again?\", \"เริ่มนับใหม่จริงหรือ\")"
+        do
+          set "clicks" "0"
+          set "total.text" "clicks"
+          remember "\"clicks\"" "clicks"
