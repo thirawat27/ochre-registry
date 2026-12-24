@@ -1,0 +1,20 @@
+[package]
+name = "sheets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+abi = { workspace = true }
+alovira = { workspace = true }
+notepad = { workspace = true }
+ooxml = { workspace = true }
+rt = { workspace = true }
+
+[package.metadata.ochre]
+title = "Sheets"
+title-th = "ตารางคำนวณ"
+summary = "A spreadsheet with over 100 functions, baht and date formats, sorting and charts, for .xlsx and .csv files"
+summary-th = "ตารางคำนวณ มีฟังก์ชันกว่า 100 แบบ รูปแบบเงินบาทและวันที่ การเรียงข้อมูล และแผนภูมิ เปิดไฟล์ .xlsx และ .csv"
+category = "office"
+opens = "xlsx csv tsv"

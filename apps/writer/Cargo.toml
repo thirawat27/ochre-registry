@@ -1,0 +1,21 @@
+[package]
+name = "writer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+abi = { workspace = true }
+alovira = { workspace = true }
+image = { workspace = true }
+notepad = { workspace = true }
+ooxml = { workspace = true }
+rt = { workspace = true }
+
+[package.metadata.ochre]
+title = "Writer"
+title-th = "เอกสาร"
+summary = "Write documents on pages, with headings, lists, tables, pictures and spell check, for .docx, .rtf and .txt files"
+summary-th = "เขียนเอกสารเป็นหน้ากระดาษ มีหัวเรื่อง รายการ ตาราง รูปภาพ และตรวจตัวสะกดอังกฤษ เปิดไฟล์ .docx .rtf และ .txt"
+category = "office"
+opens = "docx rtf txt"
