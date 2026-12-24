@@ -83,8 +83,11 @@ pub fn snap(mut at: Place, others: &[Place], page: (i32, i32), reach: i32, free:
         let size = if axis == 0 { page.0 } else { page.1 };
         let from = at[axis];
         if !free {
-            let mine = [from, from + at[axis + 2] / 2, from + at[axis + 2]];
-            match nearest(&mine, &lines(size, axis, others), reach) {
+            let all = lines(size, axis, others);
+            // The margins are for edges, not for the middle of something.
+            let edges = nearest(&[from, from + at[axis + 2]], &all, reach);
+            let middle = nearest(&[from + at[axis + 2] / 2], &all[1..], reach).filter(|m| m.1 != size - MARGIN);
+            match [edges, middle].into_iter().flatten().min_by_key(|n| n.0.abs()) {
                 Some((by, line)) => {
                     at[axis] += by;
                     guides.push((axis, line));
