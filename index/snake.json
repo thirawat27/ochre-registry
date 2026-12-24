@@ -1,0 +1,23 @@
+{
+  "name": "snake",
+  "title": "Snake",
+  "title_th": "งู",
+  "summary": "Eat, grow, and do not bite yourself",
+  "summary_th": "กิน โตขึ้น และอย่ากัดตัวเอง",
+  "category": "games",
+  "license": "MIT",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/snake-1.0.0.oapp",
+      "sha256": "c2a6fe6ba9f4ed17cf889a39155e121043ed6574b94572c2d0d307cddf9977ab",
+      "size": 5671380,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

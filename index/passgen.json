@@ -1,0 +1,23 @@
+{
+  "name": "passgen",
+  "title": "Password Maker",
+  "title_th": "สร้างรหัสผ่าน",
+  "summary": "Strong random passwords and passphrases from the system's random source, with their strength in bits",
+  "summary_th": "สร้างรหัสผ่านและวลีรหัสผ่านแบบสุ่มที่ปลอดภัย พร้อมบอกความแข็งแรงเป็นบิต",
+  "category": "utilities",
+  "license": "MIT",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/passgen-1.0.0.oapp",
+      "sha256": "69d13f161ba1f741ca0f272deac635844be5a11f216e906a5acdb7864743d351",
+      "size": 5652525,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

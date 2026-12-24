@@ -1,0 +1,23 @@
+{
+  "name": "clock",
+  "title": "Clock",
+  "title_th": "นาฬิกา",
+  "summary": "World clock, alarms, timer and stopwatch",
+  "summary_th": "เวลาโลก นาฬิกาปลุก ตัวจับเวลา และนาฬิกาจับเวลา",
+  "category": "utilities",
+  "license": "MIT",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/clock-1.0.0.oapp",
+      "sha256": "cf8f0611e21dece3c19cd9574de79e46085499fc187b262a90e36dafd3669ec1",
+      "size": 5742882,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

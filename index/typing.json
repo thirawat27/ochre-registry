@@ -1,0 +1,23 @@
+{
+  "name": "typing",
+  "title": "Typing Practice",
+  "title_th": "ฝึกพิมพ์สัมผัส",
+  "summary": "Practise touch typing in English or Thai and see your speed in words per minute and your accuracy",
+  "summary_th": "ฝึกพิมพ์สัมผัสภาษาอังกฤษหรือภาษาไทย ดูความเร็วเป็นคำต่อนาทีและความแม่นยำ",
+  "category": "education",
+  "license": "MIT",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/typing-1.0.0.oapp",
+      "sha256": "27de96e9f80a83f96d1f1edb8b7971aa54ff86f42c5d6c50b0893b7f981a3788",
+      "size": 5626981,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

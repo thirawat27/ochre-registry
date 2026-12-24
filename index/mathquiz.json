@@ -1,0 +1,23 @@
+{
+  "name": "mathquiz",
+  "title": "Maths Practice",
+  "title_th": "ฝึกคณิตคิดเร็ว",
+  "summary": "Quick sums for every age: addition, subtraction, times tables and division in rounds against the clock",
+  "summary_th": "ฝึกคิดเลขเร็วทุกวัย บวก ลบ สูตรคูณ และหาร เป็นรอบแข่งกับเวลา",
+  "category": "education",
+  "license": "MIT",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/mathquiz-1.0.0.oapp",
+      "sha256": "950c0638d2d0b8e5e3ac2ea6bef15e05942faa57b7faf1335acf5d8aa06aca8b",
+      "size": 5674402,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

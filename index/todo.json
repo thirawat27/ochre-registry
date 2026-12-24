@@ -1,0 +1,23 @@
+{
+  "name": "todo",
+  "title": "To-do",
+  "title_th": "รายการสิ่งที่ต้องทำ",
+  "summary": "Keep a list of things to do: add, tick off, remove and clear what is done; saved as you go",
+  "summary_th": "จดสิ่งที่ต้องทำ เพิ่ม ทำเครื่องหมายว่าเสร็จ ลบ และล้างรายการที่เสร็จแล้ว บันทึกให้อัตโนมัติ",
+  "category": "office",
+  "license": "MIT",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/todo-1.0.0.oapp",
+      "sha256": "21b60e3a54caa06b8ce897228b7ae6ba5dfb85ca31d8c9064c783108e3515e60",
+      "size": 5709611,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

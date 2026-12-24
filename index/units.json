@@ -1,0 +1,23 @@
+{
+  "name": "units",
+  "title": "Unit Converter",
+  "title_th": "แปลงหน่วย",
+  "summary": "Length, mass, temperature, volume, area, speed, data and time",
+  "summary_th": "ความยาว น้ำหนัก อุณหภูมิ ปริมาตร พื้นที่ ความเร็ว ข้อมูล และเวลา",
+  "category": "utilities",
+  "license": "MIT",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/units-1.0.0.oapp",
+      "sha256": "c3d9175dda39b3e532061449c6ff60ea57be5581c4a0c6ac1ef63030495d70f0",
+      "size": 5702054,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}
