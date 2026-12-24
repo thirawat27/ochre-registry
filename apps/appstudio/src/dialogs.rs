@@ -52,7 +52,7 @@ const TOUR: [(&str, &str, fn(&Studio) -> bool); 5] = [
     ("Try it", "Press “Run” at the top, or F5. Your app opens in a window of its own. Close it, or press “Stop”.", |s| s.has_run),
     (
         "Make it an app",
-        "“Make an app” gives your app a name and an icon, and writes one file. A double click on it installs the app, here or on another computer with Ochre.",
+        "“Make an app” gives your app a name and an icon, and writes one file. A double click on it installs the app, here or on another computer with Ochre OS.",
         |s| matches!(s.maker.done, Some(Ok(_))),
     ),
 ];
@@ -208,7 +208,7 @@ impl Studio {
             });
             match &self.maker.done {
                 Some(Ok(path)) => {
-                    let text = format!("{path}\n{}", tr("A double click on it installs the app, also on other computers with Ochre."));
+                    let text = format!("{path}\n{}", tr("A double click on it installs the app, also on other computers with Ochre OS."));
                     Banner::success(tr("The app is made")).text(text).show(ui);
                 }
                 Some(Err(e)) => _ = Banner::error(tr("The app could not be made")).text(&**e).show(ui),
@@ -380,7 +380,7 @@ fn colors(ui: &mut Ui, key: &str, now: &mut u32) {
 
 /// How the app gets into the App Store, as in `CONTRIBUTING.md` of the registry.
 fn publishing(ui: &mut Ui) {
-    ui.label(tr("Anybody with Ochre can use your app file: send it, or put it on a USB stick. To have it in the App Store, for everyone:"));
+    ui.label(tr("Anybody with Ochre OS can use your app file: send it, or put it on a USB stick. To have it in the App Store, for everyone:"));
     for (i, (title, text)) in [
         ("Put it on GitHub", "Make a public repository with a licence. Put your project file in it, so that others can see how the app is made."),
         ("Make a release", "Its tag is the version, such as v1.0. Add the .oapp file from here to it, with the name it was given: name-version.oapp."),

@@ -1,5 +1,5 @@
 //! The only place that knows the language of the apps: BASIC as QBNex understands it, with the
-//! modules that Ochre adds. It makes the program from the design, colors and explains words, and
+//! modules that Ochre OS adds. It makes the program from the design, colors and explains words, and
 //! reads what the system's `basic` says about mistakes.
 
 use std::collections::BTreeSet;

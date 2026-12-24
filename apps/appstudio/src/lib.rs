@@ -379,7 +379,8 @@ impl Studio {
         if save {
             self.save(ui.ctx, shift);
         }
-        if ui.ctx.wants_keyboard() || self.tab != 0 || self.work.project.program.is_some() {
+        let is_other = ui.ctx.wants_keyboard() && !self.canvas.has_focus(ui.ctx);
+        if is_other || self.tab != 0 || self.work.project.program.is_some() {
             return;
         }
         let mut asked = |k: char| ui.ctx.input.take_shortcut(k);
@@ -763,7 +764,43 @@ pub fn main() {
 
 #[cfg(test)]
 mod tests {
+    use alovira::TextEngine;
+    use alovira::context::Viewport;
+    use alovira::input::Event;
+
+    use super::*;
     use crate::{formula, model, steps, words};
+
+    /// The studio in a window that nobody sees.
+    fn frame(ctx: &mut Context, s: &mut Studio, time: &mut f64, events: impl IntoIterator<Item = Event>) {
+        *time += 1.0 / 60.0;
+        let view = Viewport { size: vec2(1200.0, 760.0), pixels_per_point: 1.0 };
+        ctx.run(view, *time, events, |ctx| alovira::run(ctx, |ui| s.ui(ui)));
+    }
+
+    #[test]
+    fn keys_work_on_a_part_after_a_click_on_it() {
+        let mut project = Project::default();
+        let mut part = model::Part::new(model::Kind::List, "rows".into());
+        (part.x, part.y, part.w, part.h) = (40, 40, 200, 160);
+        project.pages[0].parts = vec![part];
+        let mut s = Studio::new();
+        s.start(project, None);
+        let (mut ctx, mut time) =
+            (Context::new(TextEngine::from_fonts([include_bytes!("../../../../ochre-os/assets/fonts/NotoSans-Regular.ttf").to_vec()])), 0.0);
+        for _ in 0..4 {
+            frame(&mut ctx, &mut s, &mut time, []);
+        }
+        let at = s.canvas.on_screen(vec2(140.0, 120.0));
+        for e in [Event::PointerMoved(at), Event::PointerDown, Event::PointerUp] {
+            frame(&mut ctx, &mut s, &mut time, [e]);
+        }
+        assert_eq!(s.chosen, [0]);
+        frame(&mut ctx, &mut s, &mut time, [Event::Key(Key::Right)]);
+        assert_eq!(s.work.project.pages[0].parts[0].x, 40 + GRID);
+        frame(&mut ctx, &mut s, &mut time, [Event::Key(Key::Delete)]);
+        assert!(s.work.project.pages[0].parts.is_empty());
+    }
 
     #[test]
     fn everything_that_is_explained_has_thai_words() {

@@ -1,4 +1,4 @@
-# Texts of App Studio. The form is that of assets/lang/th.txt in the source of Ochre.
+# Texts of App Studio. The form is that of assets/lang/th.txt in the source of Ochre OS.
 App Studio = สตูดิโอสร้างแอป
 Design = ออกแบบ
 Code = โค้ด
@@ -26,13 +26,13 @@ Say what happens = บอกว่าจะเกิดอะไรขึ้น
 Open “What happens” on the right, press “Add a step”, and take “Show the message …”. Then write the message. = เปิด “สิ่งที่เกิดขึ้น” ทางขวา กด “เพิ่มขั้นตอน” แล้วเลือก “แสดงข้อความ …” จากนั้นเขียนข้อความ
 Press “Run” at the top, or F5. Your app opens in a window of its own. Close it, or press “Stop”. = กด “รัน” ด้านบน หรือ F5 แอปของคุณจะเปิดในหน้าต่างของตัวเอง ปิดหน้าต่างนั้น หรือกด “หยุด”
 Make it an app = ทำให้เป็นแอปจริง
-“Make an app” gives your app a name and an icon, and writes one file. A double click on it installs the app, here or on another computer with Ochre. = “สร้างแอป” จะตั้งชื่อและไอคอนให้แอป แล้วเขียนออกมาเป็นไฟล์เดียว ดับเบิลคลิกไฟล์นั้นเพื่อติดตั้ง ทั้งเครื่องนี้และเครื่องอื่นที่ใช้ Ochre
+“Make an app” gives your app a name and an icon, and writes one file. A double click on it installs the app, here or on another computer with Ochre OS. = “สร้างแอป” จะตั้งชื่อและไอคอนให้แอป แล้วเขียนออกมาเป็นไฟล์เดียว ดับเบิลคลิกไฟล์นั้นเพื่อติดตั้ง ทั้งเครื่องนี้และเครื่องอื่นที่ใช้ Ochre OS
 
 # Making an app file
 About it = เกี่ยวกับแอป
 Icon = ไอคอน
 For others = ให้คนอื่นใช้
-A double click on it installs the app, also on other computers with Ochre. = ดับเบิลคลิกเพื่อติดตั้งแอป ใช้กับเครื่องอื่นที่ใช้ Ochre ได้ด้วย
+A double click on it installs the app, also on other computers with Ochre OS. = ดับเบิลคลิกเพื่อติดตั้งแอป ใช้กับเครื่องอื่นที่ใช้ Ochre OS ได้ด้วย
 The app is made = สร้างแอปแล้ว
 The app could not be made = สร้างแอปไม่ได้
 Make the app file… = สร้างไฟล์แอป…
@@ -48,7 +48,7 @@ Sign = สัญลักษณ์
 Draw with this colour = วาดด้วยสีนี้
 Rub out = ลบ
 Another colour = สีอื่น
-Anybody with Ochre can use your app file: send it, or put it on a USB stick. To have it in the App Store, for everyone: = ทุกคนที่มี Ochre ใช้ไฟล์แอปของคุณได้ จะส่งให้หรือใส่แฟลชไดรฟ์ก็ได้ ถ้าอยากให้อยู่ในสโตร์สำหรับทุกคน:
+Anybody with Ochre OS can use your app file: send it, or put it on a USB stick. To have it in the App Store, for everyone: = ทุกคนที่มี Ochre OS ใช้ไฟล์แอปของคุณได้ จะส่งให้หรือใส่แฟลชไดรฟ์ก็ได้ ถ้าอยากให้อยู่ในสโตร์สำหรับทุกคน:
 Put it on GitHub = ใส่ไว้ใน GitHub
 Make a public repository with a licence. Put your project file in it, so that others can see how the app is made. = สร้าง repository สาธารณะที่มีสัญญาอนุญาต แล้วใส่ไฟล์โปรเจกต์ไว้ เพื่อให้คนอื่นดูได้ว่าแอปทำอย่างไร
 Make a release = ออกรุ่น

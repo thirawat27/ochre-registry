@@ -19,7 +19,7 @@ rt = { workspace = true }
 [package.metadata.ochre]
 title = "App Studio"
 title-th = "สตูดิโอสร้างแอป"
-summary = "Make apps for Ochre by drawing them or in BASIC"
-summary-th = "สร้างแอปของ Ochre ด้วยการวาด หรือเขียนภาษา BASIC"
+summary = "Make apps for Ochre OS by drawing them or in BASIC"
+summary-th = "สร้างแอปของ Ochre OS ด้วยการวาด หรือเขียนภาษา BASIC"
 category = "development"
 opens = "appstudio"

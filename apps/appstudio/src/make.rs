@@ -1,6 +1,6 @@
 //! Makes an app file (`.oapp`) of a project: what it is called, its icon, the program as BASIC in
 //! `files/app.bas`, and its files. It has no program for a processor, so it runs on all of them:
-//! the BASIC of the system starts it. See `docs/BASIC.md` of Ochre-OS.
+//! the BASIC of the system starts it. See `docs/BASIC.md` of Ochre OS.
 
 use std::fs;
 

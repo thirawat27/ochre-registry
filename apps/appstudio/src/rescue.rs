@@ -16,6 +16,8 @@ pub struct Rescue {
     /// What is in the file, and when it was written.
     written: Option<Project>,
     at: f64,
+    /// Only this studio writes there.
+    file: Option<String>,
 }
 
 /// Something that was not saved.
@@ -38,8 +40,10 @@ fn place_file(file: &str) -> String {
     format!("{file}.path")
 }
 
-fn own() -> String {
-    format!("{FOLDER}/{}.{}", rt::proc::getpid(), file::ENDING)
+/// A name that nothing has yet. An earlier studio may have had the same number, and what it left
+/// has to stay.
+fn free(folder: &str, pid: u32) -> String {
+    (1..).map(|n| format!("{folder}/{pid}-{n}.{}", file::ENDING)).find(|p| !fs::exists(p).unwrap_or(false)).unwrap_or_default()
 }
 
 impl Rescue {
@@ -51,7 +55,8 @@ impl Rescue {
             }
         } else if now - self.at >= PAUSE && self.written.as_ref() != Some(&work.project) {
             self.at = now;
-            keep(&own(), &work.project, work.path.as_deref());
+            let file = self.file.get_or_insert_with(|| free(FOLDER, rt::proc::getpid()));
+            keep(file, &work.project, work.path.as_deref());
             self.written = Some(work.project.clone());
         }
     }
@@ -59,8 +64,10 @@ impl Rescue {
     /// Everything is saved, or is not wanted.
     pub fn end(&mut self) {
         self.written = None;
-        _ = fs::remove_file(own());
-        _ = fs::remove_file(place_file(&own()));
+        if let Some(file) = self.file.take() {
+            _ = fs::remove_file(&file);
+            _ = fs::remove_file(place_file(&file));
+        }
     }
 }
 
@@ -80,7 +87,7 @@ fn lost_in(folder: &str, running: &[u32]) -> Vec<Lost> {
     let mut all = Vec::new();
     for e in fs::read_dir(folder).into_iter().flatten().flatten() {
         let name = e.file_name().to_string_lossy().into_owned();
-        let Some(pid) = name.strip_suffix(&format!(".{}", file::ENDING)).and_then(|n| n.parse::<u32>().ok()) else { continue };
+        let Some(pid) = name.strip_suffix(&format!(".{}", file::ENDING)).and_then(|n| n.split('-').next()?.parse::<u32>().ok()) else { continue };
         let file = format!("{folder}/{name}");
         if running.contains(&pid) {
             continue;
@@ -101,10 +108,11 @@ mod tests {
     fn what_was_not_saved_is_found_again() {
         let folder = std::env::temp_dir().join(format!("appstudio-rescue-{}", std::process::id())).to_string_lossy().replace('\\', "/");
         let p = Project { name: "half-done".into(), ..Project::default() };
-        keep(&format!("{folder}/12.appstudio"), &p, Some("/home/a.appstudio"));
-        keep(&format!("{folder}/13.appstudio"), &p, None);
-        keep(&format!("{folder}/14.appstudio"), &p, None);
-        fs::write(format!("{folder}/15.appstudio"), "nothing of ours").unwrap();
+        keep(&format!("{folder}/12-1.appstudio"), &p, Some("/home/a.appstudio"));
+        keep(&format!("{folder}/13-1.appstudio"), &p, None);
+        keep(&format!("{folder}/14-1.appstudio"), &p, None);
+        fs::write(format!("{folder}/15-1.appstudio"), "nothing of ours").unwrap();
+        assert_eq!((free(&folder, 12), free(&folder, 2)), (format!("{folder}/12-2.appstudio"), format!("{folder}/2-1.appstudio")));
         let mut found = lost_in(&folder, &[14]);
         found.sort_by_key(|l| l.path.is_none());
         assert_eq!(

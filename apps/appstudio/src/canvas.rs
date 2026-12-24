@@ -35,6 +35,8 @@ enum Drag {
 
 #[derive(Default)]
 pub struct Canvas {
+    /// The sheet, which has the focus after a click on it.
+    sheet: Option<Id>,
     drag: Option<Drag>,
     guides: Vec<Guide>,
     /// A new part on its way from the palette.
@@ -284,8 +286,18 @@ impl Canvas {
         self.drag.is_some() || self.carried.is_some()
     }
 
+    /// Whether keys such as Delete are for what is chosen on the sheet.
+    pub fn has_focus(&self, ctx: &Context) -> bool {
+        self.sheet.is_some() && ctx.focus() == self.sheet
+    }
+
     fn to_page(&self, at: Vec2) -> Vec2 {
         (at - self.origin) / self.scale.max(0.01)
+    }
+
+    #[cfg(test)]
+    pub fn on_screen(&self, at: Vec2) -> Vec2 {
+        self.origin + at * self.scale
     }
 
     fn to_screen(&self, p: Place) -> Rect {
@@ -343,6 +355,7 @@ impl Canvas {
 
         // The sheet comes first in the order of names, but last in the order of input.
         let id = ui.id().with("sheet");
+        self.sheet = Some(id);
         self.window(ui, frame, project, page, thai);
         let pictures: Vec<Option<(ImageId, Vec2)>> =
             (0..count).map(|i| project.pages[page].parts[i].file.clone()).collect::<Vec<_>>().iter().map(|f| self.picture(ui, f, &folder)).collect();
