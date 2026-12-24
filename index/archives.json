@@ -6,7 +6,7 @@
   "summary_th": "ดูในไฟล์ zip, tar และ gz แตกไฟล์ และสร้างไฟล์ใหม่",
   "category": "utilities",
   "opens": "zip tar gz tgz",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

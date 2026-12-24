@@ -5,7 +5,7 @@
   "summary": "World clock, alarms, timer and stopwatch",
   "summary_th": "เวลาโลก นาฬิกาปลุก ตัวจับเวลา และนาฬิกาจับเวลา",
   "category": "utilities",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

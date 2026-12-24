@@ -5,7 +5,7 @@
   "summary": "A part of the screen, enlarged",
   "summary_th": "ขยายบางส่วนของหน้าจอ",
   "category": "utilities",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

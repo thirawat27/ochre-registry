@@ -5,7 +5,7 @@
   "summary": "Quick sums for every age: addition, subtraction, times tables and division in rounds against the clock",
   "summary_th": "ฝึกคิดเลขเร็วทุกวัย บวก ลบ สูตรคูณ และหาร เป็นรอบแข่งกับเวลา",
   "category": "education",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

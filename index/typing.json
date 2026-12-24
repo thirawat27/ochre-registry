@@ -5,7 +5,7 @@
   "summary": "Practise touch typing in English or Thai and see your speed in words per minute and your accuracy",
   "summary_th": "ฝึกพิมพ์สัมผัสภาษาอังกฤษหรือภาษาไทย ดูความเร็วเป็นคำต่อนาทีและความแม่นยำ",
   "category": "education",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

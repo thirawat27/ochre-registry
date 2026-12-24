@@ -5,7 +5,7 @@
   "summary": "A calculator with a history, brackets and functions",
   "summary_th": "เครื่องคิดเลขพร้อมประวัติ วงเล็บ และฟังก์ชัน",
   "category": "utilities",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

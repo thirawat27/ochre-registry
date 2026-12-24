@@ -5,7 +5,7 @@
   "summary": "Length, mass, temperature, volume, area, speed, data and time",
   "summary_th": "ความยาว น้ำหนัก อุณหภูมิ ปริมาตร พื้นที่ ความเร็ว ข้อมูล และเวลา",
   "category": "utilities",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

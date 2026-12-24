@@ -5,7 +5,7 @@
   "summary": "Turn over two cards at a time and find every pair in as few turns as you can",
   "summary_th": "เปิดไพ่ทีละสองใบและหาคู่ให้ครบโดยใช้จำนวนตาน้อยที่สุด",
   "category": "games",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

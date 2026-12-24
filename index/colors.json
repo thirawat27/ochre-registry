@@ -5,7 +5,7 @@
   "summary": "Pick colours by hue, saturation and lightness; copy them as hex, RGB or HSL and check text contrast",
   "summary_th": "เลือกสีตามเฉดสี ความสด และความสว่าง คัดลอกเป็น hex, RGB หรือ HSL และตรวจความต่างของสีตัวอักษร",
   "category": "graphics",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

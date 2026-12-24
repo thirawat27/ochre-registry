@@ -5,7 +5,7 @@
   "summary": "What is different between two files or folders",
   "summary_th": "ดูว่าไฟล์หรือโฟลเดอร์สองอันต่างกันตรงไหน",
   "category": "utilities",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

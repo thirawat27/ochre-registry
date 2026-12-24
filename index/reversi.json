@@ -5,7 +5,7 @@
   "summary": "Outflank and flip your opponent's discs; play the computer at three levels or a friend",
   "summary_th": "ล้อมและพลิกหมากของคู่แข่ง เล่นกับคอมพิวเตอร์สามระดับหรือกับเพื่อน",
   "category": "games",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

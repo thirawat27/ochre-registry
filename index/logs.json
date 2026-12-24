@@ -5,7 +5,7 @@
   "summary": "What the system wrote down, with a filter",
   "summary_th": "ข้อความที่ระบบบันทึกไว้ พร้อมตัวกรอง",
   "category": "utilities",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

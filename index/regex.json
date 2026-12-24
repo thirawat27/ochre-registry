@@ -5,7 +5,7 @@
   "summary": "Try a pattern on a text while you type",
   "summary_th": "ลองแพตเทิร์นกับข้อความขณะพิมพ์",
   "category": "development",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

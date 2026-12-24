@@ -5,7 +5,7 @@
   "summary": "Work in focused blocks with short and long breaks between them (the Pomodoro method)",
   "summary_th": "ทำงานเป็นช่วงโฟกัส สลับกับพักสั้นและพักยาว (เทคนิคโพโมโดโร)",
   "category": "utilities",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

@@ -5,7 +5,7 @@
   "summary": "What takes the space on the disk",
   "summary_th": "ดูว่าอะไรใช้พื้นที่บนดิสก์",
   "category": "utilities",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

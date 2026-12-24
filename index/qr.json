@@ -5,7 +5,7 @@
   "summary": "Makes QR codes from text, links and Wi-Fi",
   "summary_th": "สร้างคิวอาร์โค้ดจากข้อความ ลิงก์ และ Wi-Fi",
   "category": "utilities",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

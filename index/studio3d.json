@@ -5,7 +5,7 @@
   "summary": "Build scenes from solid shapes and turn them",
   "summary_th": "สร้างฉากจากรูปทรงสามมิติแล้วหมุนดู",
   "category": "graphics",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

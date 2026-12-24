@@ -5,7 +5,7 @@
   "summary": "Ping, names, ports and addresses",
   "summary_th": "ping ชื่อโดเมน พอร์ต และที่อยู่เครือข่าย",
   "category": "utilities",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

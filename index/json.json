@@ -6,7 +6,7 @@
   "summary_th": "แสดง JSON เป็นลำดับชั้น ค้นหาได้ และบอกตำแหน่งที่ผิด",
   "category": "development",
   "opens": "json",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

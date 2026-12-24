@@ -5,7 +5,7 @@
   "summary": "Play with the keyboard or the mouse",
   "summary_th": "เล่นด้วยแป้นพิมพ์หรือเมาส์",
   "category": "other",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

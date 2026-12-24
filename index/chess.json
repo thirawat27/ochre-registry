@@ -5,7 +5,7 @@
   "summary": "Thai chess (makruk) and international chess against the computer, with a friend, or computer against computer",
   "summary_th": "หมากรุกไทยและหมากรุกสากล เล่นกับคอมพิวเตอร์ เล่นสองคน หรือให้ AI เล่นกันเอง",
   "category": "games",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

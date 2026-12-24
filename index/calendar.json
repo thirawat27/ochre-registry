@@ -5,7 +5,7 @@
   "summary": "A month at a glance, with your events",
   "summary_th": "ดูทั้งเดือนพร้อมกำหนดการของคุณ",
   "category": "office",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

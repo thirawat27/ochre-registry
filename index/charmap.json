@@ -5,7 +5,7 @@
   "summary": "Find a character and copy it",
   "summary_th": "ค้นหาตัวอักษรแล้วคัดลอก",
   "category": "utilities",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

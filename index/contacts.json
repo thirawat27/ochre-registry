@@ -6,7 +6,7 @@
   "summary_th": "ชื่อ เบอร์ และที่อยู่ รับและส่งออกไฟล์ vCard",
   "category": "office",
   "opens": "vcf",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

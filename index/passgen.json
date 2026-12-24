@@ -5,7 +5,7 @@
   "summary": "Strong random passwords and passphrases from the system's random source, with their strength in bits",
   "summary_th": "สร้างรหัสผ่านและวลีรหัสผ่านแบบสุ่มที่ปลอดภัย พร้อมบอกความแข็งแรงเป็นบิต",
   "category": "utilities",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

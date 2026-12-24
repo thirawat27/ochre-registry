@@ -5,7 +5,7 @@
   "summary": "Slide the tiles and merge equal numbers until one reaches 2048; undo and best score",
   "summary_th": "เลื่อนแผ่นตัวเลขให้รวมกันจนถึง 2048 ย้อนกลับได้ และจำคะแนนสูงสุด",
   "category": "games",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

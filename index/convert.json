@@ -5,7 +5,7 @@
   "summary": "Base64, URL, hashes, numbers and dates",
   "summary_th": "Base64, URL, แฮช ตัวเลข และวันที่",
   "category": "development",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

@@ -5,7 +5,7 @@
   "summary": "What comes in, what goes out, and where it went",
   "summary_th": "รับเท่าไร จ่ายเท่าไร และจ่ายไปกับอะไร",
   "category": "office",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

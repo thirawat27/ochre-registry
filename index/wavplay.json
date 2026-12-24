@@ -6,7 +6,7 @@
   "summary_th": "เล่นไฟล์ wav พร้อมรายการเพลง",
   "category": "other",
   "opens": "wav",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

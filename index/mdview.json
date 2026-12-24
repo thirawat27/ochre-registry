@@ -5,7 +5,7 @@
   "summary": "Read Markdown notes and READMEs with headings, lists, quotes, code blocks and bold text laid out",
   "summary_th": "อ่านโน้ตและไฟล์ README แบบมาร์กดาวน์ จัดหัวข้อ รายการ คำพูดอ้างอิง โค้ด และตัวหนาให้",
   "category": "office",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

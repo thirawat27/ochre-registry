@@ -5,7 +5,7 @@
   "summary": "Every widget of Alovira, to look at and to try",
   "summary_th": "ส่วนประกอบทุกอย่างของ Alovira ให้ดูและลองใช้",
   "category": "development",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {

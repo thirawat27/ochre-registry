@@ -5,7 +5,7 @@
   "summary": "Passwords behind one password",
   "summary_th": "เก็บรหัสผ่านทั้งหมดไว้หลังรหัสเดียว",
   "category": "utilities",
-  "license": "MIT",
+  "license": "GPL-3.0",
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {
