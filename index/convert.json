@@ -1,0 +1,23 @@
+{
+  "name": "convert",
+  "title": "Text Converter",
+  "title_th": "แปลงข้อความ",
+  "summary": "Base64, URL, hashes, numbers and dates",
+  "summary_th": "Base64, URL, แฮช ตัวเลข และวันที่",
+  "category": "development",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/convert-1.0.0.oapp",
+      "sha256": "00d5d14041662a2eba47063cba350748a5c850fc8b1202fd2cf411ef074f97b2",
+      "size": 5747095,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

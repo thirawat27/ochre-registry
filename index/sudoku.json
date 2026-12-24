@@ -1,0 +1,23 @@
+{
+  "name": "sudoku",
+  "title": "Sudoku",
+  "title_th": "ซูโดกุ",
+  "summary": "Number puzzles in three levels, each with exactly one solution; hints and mistake checks",
+  "summary_th": "ปริศนาตัวเลขสามระดับ แต่ละข้อมีคำตอบเดียว พร้อมคำใบ้และตรวจคำตอบ",
+  "category": "games",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/sudoku-1.0.0.oapp",
+      "sha256": "8628d854da41593bb3488973bddb74d9a7ec0681cf7b516945deed5899f4bcb4",
+      "size": 5715954,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

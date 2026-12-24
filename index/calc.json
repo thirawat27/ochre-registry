@@ -1,0 +1,23 @@
+{
+  "name": "calc",
+  "title": "Calculator",
+  "title_th": "เครื่องคิดเลข",
+  "summary": "A calculator with a history, brackets and functions",
+  "summary_th": "เครื่องคิดเลขพร้อมประวัติ วงเล็บ และฟังก์ชัน",
+  "category": "utilities",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/calc-1.0.0.oapp",
+      "sha256": "9d6d3ed71fe6ae9ea20916dcef96828b9b1f37db5ff37b12440428db30c294c8",
+      "size": 5598648,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

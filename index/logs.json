@@ -1,0 +1,23 @@
+{
+  "name": "logs",
+  "title": "System Log",
+  "title_th": "บันทึกระบบ",
+  "summary": "What the system wrote down, with a filter",
+  "summary_th": "ข้อความที่ระบบบันทึกไว้ พร้อมตัวกรอง",
+  "category": "utilities",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/logs-1.0.0.oapp",
+      "sha256": "65a7c90c5e09eeb6885470a62a57e4317120fda1fb6af16a38d9c509c00083f1",
+      "size": 5772918,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}
