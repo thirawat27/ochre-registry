@@ -18,6 +18,12 @@ pub fn place(p: &crate::model::Project, x: &basic::Problem) -> String {
     path.join(" / ")
 }
 
+/// Tells it on the Terminal, and in the log of the system, where tests look for it.
+fn say(text: &str) {
+    println!("appstudio: {text}");
+    rt::log(&format!("appstudio: {text}"));
+}
+
 /// Runs it with these arguments, or `None` if a window is wanted. Gives the result.
 pub fn run(args: &[&str]) -> Option<i32> {
     let load = |path: &str| {
@@ -33,21 +39,21 @@ pub fn run(args: &[&str]) -> Option<i32> {
         for x in &made.problems {
             eprintln!("{path}: {}: {} {}", place(&p, x), x.wrong.text, x.wrong.word);
         }
-        if made.problems.is_empty() { Ok(made.text) } else { Err(String::new()) }
+        if made.problems.is_empty() { Ok(made.text) } else { Err("something in it is not finished".into()) }
     };
     let done = match args {
         ["--code", path] => code(path).map(|t| print!("{t}")),
-        ["--check", path] => code(path).map(|_| println!("{path}: good")),
+        ["--check", path] => code(path).map(|_| say(&format!("{path} is good"))),
         ["--make", path, out] => load(path).and_then(|p| {
             let folder = path.replace('\\', "/");
             let folder = folder.rsplit_once('/').map_or(".", |f| f.0);
             let app = make::package(&p, folder)?;
             fs::write(out, &app).map_err(|e| format!("{out}: {e}"))?;
-            println!("{out}: {} {}, {} bytes", p.name, p.version, app.len());
+            say(&format!("made {} {}, {} bytes", p.name, p.version, app.len()));
             Ok(())
         }),
         ["--example", name, out] => match crate::examples::all().iter().find(|p| p.name == *name) {
-            Some(p) => fs::write(out, file::write(p)).map_err(|e| format!("{out}: {e}")),
+            Some(p) => file::save(out, file::write(p).as_bytes()).map(|()| say(&format!("wrote {name}"))).map_err(|e| format!("{out}: {e}")),
             None => Err(format!("there is no example {name}")),
         },
         ["--steps"] => {
@@ -63,9 +69,7 @@ pub fn run(args: &[&str]) -> Option<i32> {
     Some(match done {
         Ok(()) => 0,
         Err(e) => {
-            if !e.is_empty() {
-                eprintln!("appstudio: {e}");
-            }
+            say(format!("refused: {e}").trim_end_matches(": "));
             1
         }
     })

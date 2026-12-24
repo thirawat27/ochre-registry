@@ -275,6 +275,7 @@ impl Studio {
         let path = format!("{}/{name}", self.work.folder());
         match Run::start(&path, &made.text, only_check) {
             Ok(r) => {
+                log(&format!("runs {name}"));
                 self.run = Some(r);
                 self.ran = (made, name, only_check);
                 if only_check {
@@ -298,7 +299,11 @@ impl Studio {
     /// Finds the lines that the program complained about.
     fn hear(&mut self) {
         let Some(r) = &mut self.run else { return };
+        let ran = r.ended().is_none();
         r.hear();
+        if let Some(code) = r.ended().filter(|_| ran) {
+            log(&format!("the app ended with {code}"));
+        }
         if r.ended().is_none_or(|e| e == 0) || r.stopped || !self.mistakes.is_empty() {
             return;
         }
@@ -737,6 +742,10 @@ impl Program for Studio {
     }
 }
 
+fn log(s: &str) {
+    rt::log(&format!("appstudio: {s}"));
+}
+
 pub fn main() {
     let args = rt::args();
     let all: Vec<&str> = args.iter().map(|a| a.as_ref()).collect();
@@ -744,9 +753,34 @@ pub fn main() {
         std::process::exit(code);
     }
     alovira::add_words(include_str!("th.txt"));
+    log("ready");
     let mut s = Studio::new();
     if let Some(path) = all.first() {
         s.load(path);
     }
     App::new("App Studio").size(1200.0, 760.0).run_program(s);
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::{formula, model, steps, words};
+
+    #[test]
+    fn everything_that_is_explained_has_thai_words() {
+        let system = include_str!("../../../../ochre-os/assets/lang/th.txt");
+        let known: std::collections::HashSet<&str> =
+            include_str!("th.txt").lines().chain(system.lines()).filter_map(|l| l.split_once(" = ").filter(|t| !t.1.is_empty())).map(|t| t.0).collect();
+        let mut all: Vec<&str> = words::HELP.iter().map(|w| w.2).chain(formula::FUNCTIONS.iter().map(|f| f.4)).collect();
+        for w in steps::What::ALL {
+            all.extend([w.group(), w.says(), w.inside(), w.other()]);
+            all.extend(w.hints());
+        }
+        all.extend(model::Kind::ALL.iter().map(|k| k.title()));
+        all.extend(model::LOOKS);
+        all.extend(steps::SOUNDS);
+        let events = model::Kind::ALL.iter().filter(|k| **k != model::Kind::Menu).flat_map(|k| model::Part::new(*k, "a".into()).events());
+        let all = all.into_iter().map(str::to_owned).chain(events);
+        let missing: Vec<String> = all.filter(|t| !t.is_empty() && !known.contains(t.as_str())).collect();
+        assert!(missing.is_empty(), "{missing:#?}");
+    }
 }

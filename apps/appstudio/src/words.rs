@@ -79,7 +79,7 @@ pub const HELP: &[(&str, &str, &str)] = &[
     ("EXIT", "EXIT DO, EXIT FOR, EXIT SUB", "Leaves a loop or a procedure at once."),
     ("FOR", "FOR i = 1 TO 10 ... NEXT", "Repeats and counts."),
     ("FREEFILE", "FREEFILE", "A number for a file that is not in use."),
-    ("FUNCTION", "FUNCTION twice (x) ... END FUNCTION", "A procedure with a result: twice = x * 2."),
+    ("FUNCTION", "FUNCTION twice (x) ... END FUNCTION", "A procedure with a result. Set its name to what it gives back."),
     ("GET", "GET #1, , text$", "Reads from a file that is open."),
     ("GOSUB", "GOSUB place", "Jumps to a place and comes back with RETURN."),
     ("GOTO", "GOTO place", "Jumps to a place."),
