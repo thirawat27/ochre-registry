@@ -54,7 +54,7 @@ jobs:
         run: |
           mkdir -p ../report
           code=0
-          names=$(cargo gom registry review ../before --dir ../registry -o ../report/report.md) || code=$?
+          names=$(cargo run -q -p ochre -- registry review ../before --dir ../registry -o ../report/report.md) || code=$?
           echo "names=${names:-[]}" >> "$GITHUB_OUTPUT"
           [ ! -f ../report/report.md ] || cat ../report/report.md >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
@@ -100,7 +100,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           OCHRE_ACCEL: tcg
           NAME: ${{ matrix.name }}
-        run: cargo gom registry try "../registry/sources/$NAME.txt" -o "try-$NAME.md"
+        run: cargo run -q -p ochre -- registry try "../registry/sources/$NAME.txt" -o "try-$NAME.md"
       - uses: actions/upload-artifact@v5
         if: always()
         with:

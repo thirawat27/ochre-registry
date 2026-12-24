@@ -6,17 +6,18 @@ Rust and C work, and everything else that makes a static program for Ochre.
 
 ## Three steps
 
-1. **Make the file.** In the folder with the source of Ochre:
+1. **Make the file.** In the folder with the source of Ochre, after
+   `cargo install --path ochre --debug --locked`:
 
    ```sh
-   cargo gom app ../stars        # build/apps/stars-0.1.0.oapp, for both processors
+   ochre app ../stars        # build/apps/stars-0.1.0.oapp, for both processors
    ```
 
    Name and version come from your `Cargo.toml` (or from the file `PACKAGE`).
 2. **Make a release** in your repository. Its tag is the version, `v0.1.0` or `0.1.0`, and
    `stars-0.1.0.oapp` is one of its files. Drafts and pre-releases are not looked at.
 
-   A project from `cargo gom new-app ../stars` has a workflow that does steps 1 and 2 for every tag:
+   A project from `ochre new-app ../stars` has a workflow that does steps 1 and 2 for every tag:
    `git tag v0.1.0`, then `git push origin v0.1.0`.
 3. **Open a pull request here** that adds one file. It is called like the app, `sources/stars.txt`,
    and has one line, your repository:
@@ -36,7 +37,7 @@ To see before what the bot will say, put both repositories beside each other and
 folder of Ochre:
 
 ```sh
-cargo gom registry check ../ochre-registry/sources/stars.txt
+ochre registry check ../ochre-registry/sources/stars.txt
 ```
 
 ## Rules
@@ -63,7 +64,7 @@ request and open it again: that starts the check too.
 | no release … has the file | the tag has to be the version, and the file `NAME-VERSION.oapp` |
 | the app in the file is called … | the source file has to be called like the app |
 | has the version … and the release … | build the file again from the tag |
-| is not a program for … | link statically (`cargo gom app` and `cargo gom cc` do) |
+| is not a program for … | link statically (`ochre app` and `ochre cc` do) |
 | has to be a square PNG picture … | replace `icon.png`, then make a new version |
 | is not a valid package name | see *Names* above; the file must not have a blank in its name |
 | is the name of a program of Ochre | take another name, in the app too |

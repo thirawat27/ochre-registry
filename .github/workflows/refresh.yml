@@ -57,7 +57,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           code=0
-          cargo gom registry refresh --dir ../registry -o report.md > ../message.txt || code=$?
+          cargo run -q -p ochre -- registry refresh --dir ../registry -o report.md > ../message.txt || code=$?
           # 3: some apps have a problem, and the rest is done.
           [ "$code" = 0 ] || [ "$code" = 3 ] || exit "$code"
           cat ../message.txt report.md
@@ -65,7 +65,7 @@ jobs:
           echo "problems=$([ "$code" = 3 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - name: Is it sound?
         working-directory: ochre
-        run: cargo gom registry verify --dir ../registry
+        run: cargo run -q -p ochre -- registry verify --dir ../registry
       - name: What is new
         working-directory: registry
         run: |

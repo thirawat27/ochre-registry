@@ -56,9 +56,10 @@ The tool is in the source of Ochre. It needs [Rust](https://rustup.rs), Git and 
 git clone https://github.com/thirawat27/OchreOS
 git clone https://github.com/thirawat27/ochre-registry
 cd OchreOS
-cargo gom registry verify                  # is it sound? --deep: downloads every file too
-cargo gom registry refresh                 # what the bot does after the merge. --only NAME: one app
-cargo gom registry check ../ochre-registry/sources/NAME.txt   # one app, as in a pull request
+cargo install --path ochre --debug --locked   # the command `ochre`
+ochre registry verify                  # is it sound? --deep: downloads every file too
+ochre registry refresh                 # what the bot does after the merge. --only NAME: one app
+ochre registry check ../ochre-registry/sources/NAME.txt   # one app, as in a pull request
 ```
 
 The registry is somewhere else? `--dir FOLDER` tells where. GitHub answers 60 questions an hour, and
