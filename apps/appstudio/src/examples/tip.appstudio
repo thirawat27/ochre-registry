@@ -9,20 +9,20 @@ icon baht 5b9a3c ffffff
 starts
   own "ShowTip"
 page main
-  number bill 24 16 312 60
+  number bill 24 16 312 64
     text "Bill in baht" "ค่าอาหาร (บาท)"
     high 1000000
     step 10
     start 850
     on 1
       own "ShowTip"
-  slider percent 24 92 312 52
+  slider percent 24 92 312 56
     text "Tip in percent" "ทิป (%)"
     high 30
     start 10
     on 1
       own "ShowTip"
-  number friends 24 160 312 60
+  number friends 24 160 312 64
     text "How many people" "กี่คน"
     low 1
     high 50

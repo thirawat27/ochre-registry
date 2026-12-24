@@ -10,7 +10,7 @@ value places list "13.75,100.50|18.79,98.98|16.43,102.83|7.89,98.40|7.01,100.47"
 value where list ""
 value reply text ""
 page main
-  choice city 24 16 332 60
+  choice city 24 16 332 64
     text "City" "เมือง"
     items "Bangkok|Chiang Mai|Khon Kaen|Phuket|Hat Yai" "กรุงเทพฯ|เชียงใหม่|ขอนแก่น|ภูเก็ต|หาดใหญ่"
     start 1

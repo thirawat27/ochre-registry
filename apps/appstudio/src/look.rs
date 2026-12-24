@@ -206,7 +206,11 @@ impl Studio {
         let window = (self.work.project.width, self.work.project.height);
         let p = &mut self.work.project.pages[at].parts[i];
         if p.kind.has(Trait::Text) {
-            let name = if matches!(p.kind, Kind::Label | Kind::Button | Kind::Check | Kind::Switch | Kind::Menu) { "Text" } else { "Text above it" };
+            let name = match p.kind {
+                Kind::Field | Kind::Area => "What it says while it is empty",
+                Kind::Number | Kind::Slider | Kind::Choice => "Text above it",
+                _ => "Text",
+            };
             both(ui, name, &mut p.text, 1000);
         }
         if p.kind.has(Trait::Items) {

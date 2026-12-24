@@ -102,6 +102,7 @@ The app and this page = แอปและหน้านี้
 parts chosen = ชิ้นที่เลือก
 What is changed here = เลือกสิ่งที่จะแก้
 Text above it = ข้อความด้านบน
+What it says while it is empty = ข้อความที่เห็นตอนยังว่าง
 Items in English = รายการภาษาอังกฤษ
 Rows in English = แถวภาษาอังกฤษ
 Items in Thai = รายการภาษาไทย

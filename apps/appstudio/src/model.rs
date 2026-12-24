@@ -83,13 +83,13 @@ macro_rules! kinds {
 kinds! {
     Label "label" "Label" (160, 24), [Text Look Ink Visible], [], ["text" Text true];
     Button "button" "Button" (120, 36), [Text Look Enabled Visible], ["When it is clicked"], ["text" Text true];
-    Field "field" "Text field" (200, 60), [Text Enabled Visible], ["When it changes" "When Enter is pressed"], ["text" Text true];
+    Field "field" "Text field" (200, 36), [Text Enabled Visible], ["When it changes" "When Enter is pressed"], ["text" Text true];
     Area "area" "Large text" (240, 140), [Text Enabled Visible], ["When it changes"], ["text" Text true];
-    Number "number" "Number field" (180, 60), [Text Range Start Enabled Visible], ["When it changes"], ["value" Number true];
+    Number "number" "Number field" (180, 64), [Text Range Start Enabled Visible], ["When it changes"], ["value" Number true];
     Check "check" "Check box" (180, 28), [Text On Enabled Visible], ["When it changes"], ["on" Number true "text" Text true];
     Switch "switch" "Switch" (180, 28), [Text On Enabled Visible], ["When it changes"], ["on" Number true "text" Text true];
-    Slider "slider" "Slider" (200, 52), [Text Range Start Enabled Visible], ["When it changes"], ["value" Number true];
-    Choice "choice" "Menu to choose from" (180, 60), [Text Items Start Enabled Visible], ["When it changes"], ["choice" Number true "chosen" Text false];
+    Slider "slider" "Slider" (200, 56), [Text Range Start Enabled Visible], ["When it changes"], ["value" Number true];
+    Choice "choice" "Menu to choose from" (180, 64), [Text Items Start Enabled Visible], ["When it changes"], ["choice" Number true "chosen" Text false];
     List "list" "List" (220, 160), [Items Start Enabled Visible], ["When a row is chosen"], ["choice" Number true "chosen" Text false "count" Number false];
     Picture "picture" "Picture" (160, 120), [File Visible], ["When it is clicked"], ["file" Text true];
     Progress "progress" "Progress" (200, 20), [Start Visible], [], ["value" Number true];

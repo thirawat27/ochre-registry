@@ -203,10 +203,12 @@ pub fn align(page: &mut Page, chosen: &[usize], how: Align) {
 pub fn draw(ui: &mut Ui, p: &Part, thai: bool, picture: Option<(ImageId, Vec2)>) {
     let (w, h) = (p.w as f32, p.h as f32);
     let text = p.text.shown(thai);
-    ui.spacing = 4.0;
+    ui.spacing = 12.0;
     let (all, s) = (ui.area(), ui.surface);
     let titled = |ui: &mut Ui| {
-        ui.caption(if text.is_empty() { " " } else { text });
+        if !text.is_empty() {
+            ui.secondary(text);
+        }
     };
     let mut start = p.start;
     match p.kind {
@@ -222,13 +224,11 @@ pub fn draw(ui: &mut Ui, p: &Part, thai: bool, picture: Option<(ImageId, Vec2)>)
             ui.add(if p.look > 0 { b.prominent() } else { b });
         }
         Kind::Field => {
-            titled(ui);
-            ui.add(TextField::new("", &mut String::new()).name(text).width(w));
+            ui.add(TextField::new(text, &mut String::new()).name(text).width(w));
         }
         Kind::Area => {
-            titled(ui);
-            let r = rect(all.min.x, all.min.y + 22.0, w, (h - 22.0).max(24.0));
-            ui.painter().fill(r, Corners::Round(12.0), s.fill());
+            let rows = ((h - 16.0) / 18.0).max(1.0) as usize;
+            ui.add(TextField::new(text, &mut String::new()).name(text).width(w).rows(rows));
         }
         Kind::Number => {
             titled(ui);
@@ -238,7 +238,7 @@ pub fn draw(ui: &mut Ui, p: &Part, thai: bool, picture: Option<(ImageId, Vec2)>)
         Kind::Switch => _ = ui.toggle(text, &mut { p.on }),
         Kind::Slider => {
             titled(ui);
-            ui.add(Slider::new(text, &mut start, p.low..=p.high.max(p.low)));
+            ui.add(Slider::new(text, &mut start, p.low..=p.high.max(p.low)).width(w));
         }
         Kind::Choice => {
             titled(ui);
@@ -248,15 +248,15 @@ pub fn draw(ui: &mut Ui, p: &Part, thai: bool, picture: Option<(ImageId, Vec2)>)
         }
         Kind::List => {
             let r = rect(all.min.x, all.min.y, w, h);
-            ui.painter().fill(r, Corners::Round(12.0), s.fill());
+            ui.painter().fill(r, Corners::Round(10.0), s.fill());
             let style = ui.ctx.theme.body().max_lines(1);
             for (i, row) in p.items.shown(thai).split('|').enumerate() {
-                let at = rect(r.min.x + 4.0, r.min.y + 4.0 + 32.0 * i as f32, w - 8.0, 32.0);
+                let at = rect(r.min.x + 4.0, r.min.y + 4.0 + 30.0 * i as f32, w - 8.0, 30.0);
                 if at.max.y > r.max.y {
                     break;
                 }
                 if p.start == (i + 1) as f64 {
-                    ui.painter().fill(at, Corners::Round(9.0), s.strong_fill());
+                    ui.painter().fill(at, Corners::Round(8.0), s.strong_fill());
                 }
                 let l = ui.layout_text(row, &style, Some(at.width() - 20.0));
                 ui.painter().text(vec2(at.min.x + 10.0, at.center().y - 0.5 * l.size.y), &l, s.text());
@@ -266,14 +266,13 @@ pub fn draw(ui: &mut Ui, p: &Part, thai: bool, picture: Option<(ImageId, Vec2)>)
             let r = rect(all.min.x, all.min.y, w, h);
             if let Some((image, size)) = picture {
                 let k = (w / size.x).min(h / size.y);
-                ui.painter().image(Rect::from_center_size(r.center(), size * k), Corners::Round(6.0), image);
+                ui.painter().image(rect(all.min.x, all.min.y, size.x * k, size.y * k), Corners::Round(4.0), image);
             } else {
                 ui.painter().fill(r, Corners::Round(10.0), s.fill());
                 ui.painter().icon(r.center(), (0.4 * w.min(h)).clamp(12.0, 40.0), icons::PHOTO, s.tertiary());
             }
         }
         Kind::Progress => {
-            ui.allocate(vec2(0.0, (0.5 * h - 7.0).max(0.0)));
             ui.add(Progress::new(text, (p.start / 100.0) as f32).width(w));
         }
         Kind::Timer | Kind::Menu => {}
