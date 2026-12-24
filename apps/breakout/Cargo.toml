@@ -1,0 +1,17 @@
+[package]
+name = "breakout"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+abi = { workspace = true }
+alovira = { workspace = true }
+rt = { workspace = true }
+
+[package.metadata.ochre]
+title = "Breakout"
+title-th = "ทุบอิฐ"
+summary = "Twelve walls of bricks, five powers that fall out of them, and a ball that must not get past you"
+summary-th = "กำแพงอิฐสิบสองด่าน พลังพิเศษห้าแบบที่ร่วงลงมา และลูกบอลที่ห้ามปล่อยให้หลุด"
+category = "games"
