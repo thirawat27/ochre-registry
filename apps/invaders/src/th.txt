@@ -1,0 +1,14 @@
+Star Defence = ยานพิทักษ์
+New game = เกมใหม่
+Score = คะแนน
+Best = ดีที่สุด
+Wave = ระลอก
+The mothership! = ยานแม่มาแล้ว!
+Game over = จบเกม
+Paused = หยุดชั่วคราว
+Resume = เล่นต่อ
+a new best = สถิติใหม่
+Sound on = เปิดเสียง
+Sound off = ปิดเสียง
+Enter goes on. = กด Enter เพื่อเล่นต่อ
+Move with the pointer or the arrow keys, and shoot with Space or a click. = เลื่อนยานด้วยเมาส์หรือปุ่มลูกศร และยิงด้วย Space หรือคลิก

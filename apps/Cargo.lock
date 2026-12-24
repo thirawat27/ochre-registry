@@ -1296,6 +1296,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "invaders"
+version = "1.0.0"
+dependencies = [
+ "abi",
+ "alovira-ochre",
+ "rt",
+]
+
+[[package]]
 name = "js-sys"
 version = "0.3.107"
 source = "registry+https://github.com/rust-lang/crates.io-index"
