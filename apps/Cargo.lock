@@ -394,6 +394,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "checkers"
+version = "1.0.0"
+dependencies = [
+ "alovira-ochre",
+ "rt",
+]
+
+[[package]]
 name = "chess"
 version = "1.0.0"
 dependencies = [
