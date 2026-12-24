@@ -1,0 +1,70 @@
+about: Games work from the Terminal: 2048 slides and merges, Falling Blocks clears rows, Reversi plays legal moves and the computer plays itself, Memory deals every card twice, Math Quiz and Typing count right
+arch: all
+machine: usb-hid
+fixture: fresh-home
+apps: merge, blocks, reversi, memory, mathquiz, typing
+markers: selftest: PASS
+after: of 4 moves changed the board | blocks: played: 0 rows | reversi: black 3 white 3 | reversi: refused: a1 is not a legal move | reversi: duel at level 0 | memory: dealt 6x4: every symbol twice: true | mathquiz: round of 10, answers whole and not negative: true | mathquiz: refused | typing: 60 words per minute, 100% accurate | blocks: ready | merge: ready
+forbidden: panic | recovery: crash report | (merge) killed | (blocks) killed | (reversi) killed | (memory) killed | (mathquiz) killed | (typing) killed
+timeout: 600
+script:
+key meta_l
+sleep 1500
+type terminal
+sleep 500
+key ret
+wait apps/terminal
+sleep 2500
+type merge --play LRUD 5
+key ret
+wait moves changed the board
+type blocks --play dddd 3
+key ret
+wait blocks: played
+type reversi --play d3c5
+key ret
+wait reversi: black
+type reversi --play a1
+key ret
+wait reversi: refused
+type reversi --duel 0
+key ret
+wait reversi: duel
+type memory --deal 2 99
+key ret
+wait memory: dealt
+type mathquiz --round 4 2 7
+key ret
+wait mathquiz: round
+type mathquiz --round 9 0 1
+key ret
+wait mathquiz: refused
+type typing --score abcdefghij abcdefghij 2
+key ret
+wait typing:
+type blocks
+key ret
+wait blocks: ready
+sleep 2500
+shot blocks-start
+key left
+sleep 200
+key up
+sleep 200
+key spc
+sleep 1500
+shot blocks-dropped
+changed blocks-start blocks-dropped 0 0 1600 800
+key esc
+sleep 1500
+type merge
+key ret
+wait merge: ready
+sleep 2500
+shot merge-start
+key left
+sleep 800
+key up
+sleep 800
+shot merge-moved
+changed merge-start merge-moved 0 0 1600 800
