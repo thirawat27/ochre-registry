@@ -1,6 +1,6 @@
 //! The only place that knows the language of the apps: BASIC as QBNex understands it, with the
 //! modules that Ochre OS adds. It makes the program from the design, colors and explains words, and
-//! reads what the system's `basic` says about mistakes.
+//! reads what the system's `qb` says about mistakes.
 
 use std::collections::BTreeSet;
 
@@ -1234,7 +1234,7 @@ pub fn word_at(text: &str, at: usize) -> &str {
 
 // Mistakes
 
-/// Something that `basic` said about a line.
+/// Something that `qb` said about a line.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Mistake {
     pub text: String,

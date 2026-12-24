@@ -34,7 +34,7 @@ impl Start {
 pub fn for_file(path: &Path) -> Option<Start> {
     let name = path.file_name()?.to_string_lossy().into_owned();
     let (program, args) = match path.extension()?.to_string_lossy().to_ascii_lowercase().as_str() {
-        "bas" => ("basic", vec![name]),
+        "bas" => ("qb", vec![name]),
         "sh" => ("sh", vec![name]),
         "wasm" => ("wasm", vec!["-d".into(), ".".into(), name]),
         _ => return None,
@@ -352,7 +352,7 @@ mod tests {
     #[test]
     fn files_have_their_programs() {
         let s = for_file(Path::new("/home/a b/Game.BAS")).unwrap();
-        assert_eq!((s.program, s.args.as_slice(), s.folder.as_path()), ("basic", &["Game.BAS".to_owned()][..], Path::new("/home/a b")));
+        assert_eq!((s.program, s.args.as_slice(), s.folder.as_path()), ("qb", &["Game.BAS".to_owned()][..], Path::new("/home/a b")));
         assert_eq!(for_file(Path::new("/x/a b.wasm")).unwrap().line(), "$ wasm -d . 'a b.wasm'");
         assert_eq!([for_file(Path::new("/a.txt")), for_file(Path::new("/a"))], [None, None]);
     }
@@ -362,11 +362,11 @@ mod tests {
         assert_eq!(command_in("# how\n  run:  sh all.sh {file} \n"), Some("sh all.sh {file}"));
         assert_eq!([command_in(""), command_in("run:"), command_in("running: x")], [None; 3]);
         let root = Path::new("/home/p");
-        let s = for_folder(root, "basic {file}", Some(Path::new("/home/p/in/a b.bas"))).unwrap();
-        assert_eq!(s.args, ["-c", "basic 'in/a b.bas'"]);
-        assert_eq!(s.line(), "$ basic 'in/a b.bas'");
-        assert!(for_folder(root, "basic {file}", None).is_err());
-        assert!(for_folder(root, "basic {file}", Some(Path::new("/home/p/a'; rm x.bas"))).is_err());
+        let s = for_folder(root, "qb {file}", Some(Path::new("/home/p/in/a b.bas"))).unwrap();
+        assert_eq!(s.args, ["-c", "qb 'in/a b.bas'"]);
+        assert_eq!(s.line(), "$ qb 'in/a b.bas'");
+        assert!(for_folder(root, "qb {file}", None).is_err());
+        assert!(for_folder(root, "qb {file}", Some(Path::new("/home/p/a'; rm x.bas"))).is_err());
         assert!(for_folder(root, "ls", None).is_ok());
     }
 
@@ -407,7 +407,7 @@ mod tests {
         let mut f = Finder::new(vec![p.0.clone()]);
         let mut at = |s: &str| f.place(s).map(|q| (crate::project::short(&q.file, Some(&p.0)), q.line + 1, q.column + 1));
         assert_eq!(at("a.bas, line 3: Syntax error"), Some(("a.bas".into(), 3, 1)));
-        assert_eq!(at("basic: a.bas, line 12: x"), Some(("a.bas".into(), 12, 1)));
+        assert_eq!(at("qb: a.bas, line 12: x"), Some(("a.bas".into(), 12, 1)));
         assert_eq!(at("  File \"my file.py\", line 7, in f"), Some(("my file.py".into(), 7, 1)));
         assert_eq!(at("  --> src/main.rs:2:5"), Some(("src/main.rs".into(), 2, 5)));
         assert_eq!(at("src/main.rs:2:5: error: no"), Some(("src/main.rs".into(), 2, 5)));

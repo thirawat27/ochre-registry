@@ -6,7 +6,7 @@ use std::path::Path;
 use codeedit::run::{News, Output, Running, Start};
 
 /// The BASIC of the system.
-pub const PROGRAM: &str = "basic";
+pub const PROGRAM: &str = "qb";
 
 pub struct Run {
     /// Nothing once it has ended.
