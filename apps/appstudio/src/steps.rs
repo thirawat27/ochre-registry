@@ -57,6 +57,10 @@ macro_rules! steps {
 }
 
 steps! {
+    Message "message" "Messages" "Show the message {0}" [Text "Text"] "" "";
+    Toast "toast" "Messages" "Show {0} for a moment" [Text "Text"] "" "";
+    Question "question" "Messages" "Ask for {0} and keep it in {1}" [Text "Question" Place "Where to"] "" "";
+    Notify "notify" "Messages" "Notify: {0}" [Text "Text"] "" "";
     Set "set" "Values" "Set {0} to {1}" [Place "What" Any "New value"] "" "";
     Change "change" "Values" "Add {1} to {0}" [Place "What" Number "How much"] "" "";
     If "if" "Decisions" "If {0}" [Number "Condition"] "Then" "Otherwise";
@@ -65,9 +69,6 @@ steps! {
     Count "count" "Decisions" "Count {0} from {1} to {2}" [Place "What counts" Number "From" Number "To"] "Each time" "";
     While "while" "Decisions" "Repeat while {0}" [Number "Condition"] "Each time" "";
     Leave "leave" "Decisions" "Stop repeating" [] "" "";
-    Message "message" "Messages" "Show the message {0}" [Text "Text"] "" "";
-    Toast "toast" "Messages" "Show {0} for a moment" [Text "Text"] "" "";
-    Question "question" "Messages" "Ask for {0} and keep it in {1}" [Text "Question" Place "Where to"] "" "";
     OpenPage "page" "Pages" "Open the page {0}" [Page "Page"] "" "";
     Close "close" "Pages" "Close the app" [] "" "";
     Put "put" "Lists" "Add {1} to the list {0}" [List "List" Text "Row"] "" "";
@@ -83,7 +84,6 @@ steps! {
     Sound "sound" "Sound and programs" "Play the sound {0}" [Sound "Sound"] "" "";
     Start "start" "Sound and programs" "Start the program {0} with {1}" [Text "Program" Text "What it is given"] "" "";
     Open "open" "Sound and programs" "Open {0}" [Text "File, folder or https address"] "" "";
-    Notify "notify" "Messages" "Notify: {0}" [Text "Text"] "" "";
     Pick "pick" "Files" "Let the user choose a file for {0}" [Place "Where to"] "If one is chosen" "If none is chosen";
     PickNew "pick-new" "Files" "Let the user choose where to save, for {0}" [Place "Where to"] "If one is chosen" "If none is chosen";
     TimerOn "timer-on" "Timers" "Start the timer {0}" [Timer "Timer"] "" "";

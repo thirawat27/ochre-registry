@@ -102,33 +102,36 @@ impl Studio {
             ui.strong(tr("Parts"));
         }
         let mut new = None;
-        ui.grid(if small { 1 } else { 2 }, 6.0, |ui, i| {
-            let Some(k) = Kind::ALL.get(i) else { return };
-            let (width, height) = (ui.available_width(), if small { 32.0 } else { 54.0 });
-            let id = ui.name(k);
-            let r = ui.allocate_response(id, vec2(width, height), Sense::Drag);
-            ui.focusable(&r);
-            let (s, corners) = (ui.surface, Corners::Round(10.0));
-            ui.painter().fill(r.rect, corners, if r.hovered || r.held { s.strong_fill() } else { s.fill() });
-            let c = r.rect.center();
-            if small {
-                ui.painter().icon(c, 18.0, sign(*k), s.text());
-            } else {
-                ui.painter().icon(vec2(c.x, r.rect.min.y + 18.0), 19.0, sign(*k), s.text());
-                let style = TextStyle::new(11.5).max_lines(1);
-                let l = ui.layout_text(tr(short(*k)), &style, Some(width - 6.0));
-                ui.painter().text(vec2(c.x - 0.5 * l.size.x, r.rect.max.y - 5.0 - l.size.y), &l, s.secondary());
-            }
-            ui.focus_ring(id, r.rect, corners);
-            let far = r.pointer.is_some_and(|p| p.distance(ui.ctx.input.press_origin) > 6.0);
-            if r.held && far && self.canvas.carried.is_none() {
-                self.canvas.carried = Some(*k);
-            }
-            if r.clicked && self.canvas.carried.is_none() {
-                new = Some(*k);
-            }
-            r.tooltip(ui, tr(k.title()));
-        });
+        let columns = if small { 1 } else { 2 };
+        for row in Kind::ALL.chunks(columns) {
+            ui.grid(columns, 6.0, |ui, i| {
+                let Some(k) = row.get(i) else { return };
+                let (width, height) = (ui.available_width(), if small { 32.0 } else { 48.0 });
+                let id = ui.name(k);
+                let r = ui.allocate_response(id, vec2(width, height), Sense::Drag);
+                ui.focusable(&r);
+                let (s, corners) = (ui.surface, Corners::Round(10.0));
+                ui.painter().fill(r.rect, corners, if r.hovered || r.held { s.strong_fill() } else { s.fill() });
+                let c = r.rect.center();
+                if small {
+                    ui.painter().icon(c, 18.0, sign(*k), s.text());
+                } else {
+                    ui.painter().icon(vec2(c.x, r.rect.min.y + 16.0), 19.0, sign(*k), s.text());
+                    let style = TextStyle::new(11.5).max_lines(1);
+                    let l = ui.layout_text(tr(short(*k)), &style, Some(width - 6.0));
+                    ui.painter().text(vec2(c.x - 0.5 * l.size.x, r.rect.max.y - 5.0 - l.size.y), &l, s.secondary());
+                }
+                ui.focus_ring(id, r.rect, corners);
+                let far = r.pointer.is_some_and(|p| p.distance(ui.ctx.input.press_origin) > 6.0);
+                if r.held && far && self.canvas.carried.is_none() {
+                    self.canvas.carried = Some(*k);
+                }
+                if r.clicked && self.canvas.carried.is_none() {
+                    new = Some(*k);
+                }
+                r.tooltip(ui, tr(k.title()));
+            });
+        }
         if let Some(k) = new {
             self.chosen.clear();
             let page = self.page;

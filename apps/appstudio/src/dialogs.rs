@@ -1,7 +1,7 @@
 //! The first screen, the short tour, and the window that makes an app file.
 
 use alovira::prelude::*;
-use alovira::{FileDialog, icons, kit};
+use alovira::{FileDialog, icons};
 
 use crate::look::{both, number_of};
 use crate::model::{Kind, Project, SQUARES};
@@ -61,7 +61,9 @@ impl Studio {
     /// What there is before a project is open.
     pub fn welcome(&mut self, ui: &mut Ui) {
         let mut open = None;
-        kit::page(ui, "welcome", tr("Make an app"), |ui| {
+        let page = |ui: &mut Ui| {
+            ui.spacing = 16.0;
+            ui.heading(tr("Make an app"));
             ui.secondary(tr("Draw the window of your app, say what happens in it, and run it at once. No need to know a programming language, and all of BASIC is there if you do."));
             ui.row(|ui| {
                 if ui.add(Button::new(tr("An empty app")).icon(icons::PLUS).prominent()).clicked {
@@ -115,7 +117,8 @@ impl Studio {
                 });
             }
             self.examples = all;
-        });
+        };
+        Scroll::vertical().id("welcome").show(ui, |ui| ui.padded(24.0, |ui| ui.centered(760.0, page)));
         if let Some(path) = open {
             self.load(&path);
         }

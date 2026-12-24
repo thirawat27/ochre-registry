@@ -630,7 +630,7 @@ impl Studio {
             return;
         }
         if self.tour.is_some() {
-            let height = if all.width() < 900.0 { 112.0 } else { 88.0 };
+            let height = if all.width() < 900.0 { 96.0 } else { 76.0 };
             ui.at(id.with("tour"), rect(rest.min.x + 8.0, rest.min.y + 6.0, rest.width() - 16.0, height), |ui| self.guide(ui));
             rest.min.y += height + 8.0;
         }

@@ -84,6 +84,17 @@ fn places(p: &Project, changes: bool) -> Vec<(String, Type)> {
     all
 }
 
+/// The most of a field that a sentence shows.
+const SHOWN: usize = 60;
+
+fn short(text: &str) -> String {
+    let mut t: String = text.chars().take(SHOWN).collect();
+    if t.len() < text.len() {
+        t.push('…');
+    }
+    t
+}
+
 /// The sentence of a step, with its fields in it.
 pub fn sentence(s: &Step, thai: bool) -> String {
     let mut out = String::new();
@@ -97,11 +108,11 @@ pub fn sentence(s: &Step, thai: bool) -> String {
             out.push('…');
         } else if let Some((en, th)) = words(text).filter(|_| kind.is_some_and(|k| k.is_formula())) {
             let t = if (thai || en.is_empty()) && !th.is_empty() { th } else { en };
-            out.push_str(&format!("“{}”", t.replace('\n', "↵")));
+            out.push_str(&format!("“{}”", short(&t.replace('\n', "\\n"))));
         } else if kind == Some(&Field::Sound) {
             out.push_str(tr(text));
         } else {
-            out.push_str(text);
+            out.push_str(&short(text));
         }
         rest = after;
     }
