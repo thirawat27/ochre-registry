@@ -865,7 +865,11 @@ impl Maker<'_> {
             let title = if page.title == Both::default() { literal(&page.name) } else { self.both(&page.title) };
             self.line(format!("{} = Window_Page&({title})", page.name));
         }
-        for part in page.parts.iter().filter(|p| !p.kind.is_hidden()) {
+        let mut shown = page.parts.iter().filter(|p| !p.kind.is_hidden()).peekable();
+        if shown.peek().is_some() {
+            self.line(format!("' Places count from a point {MARGIN} to the right of the corner of the page and {MARGIN} below it."));
+        }
+        for part in shown {
             self.part(part);
         }
         self.depth -= 1;
@@ -894,7 +898,7 @@ impl Maker<'_> {
             Kind::Timer | Kind::Menu => return,
         };
         self.line(format!("{n} = {call}"));
-        self.line(format!("Window_Place {n}, {}, {}, {}, {}", part.x, part.y, part.w, part.h));
+        self.line(format!("Window_Place {n}, {}, {}, {}, {}", part.x - MARGIN, part.y - MARGIN, part.w, part.h));
         if part.kind == Kind::Label && (part.look > 0 || part.ink.is_some()) {
             let size = [0, 0, SMALL, TITLE][part.look.min(3)];
             let bold = if matches!(part.look, 1 | 3) { -1 } else { 0 };
@@ -969,6 +973,8 @@ impl Maker<'_> {
     }
 }
 
+/// The room that the window leaves at the edges of a page; `Window_Place` counts from there.
+const MARGIN: i32 = 20;
 /// Points of small letters and of titles.
 pub const SMALL: i32 = 12;
 pub const TITLE: i32 = 22;
