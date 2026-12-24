@@ -1,0 +1,20 @@
+[package]
+name = "profiler"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+abi = { workspace = true }
+alovira = { workspace = true }
+gfx = { workspace = true }
+notes = { workspace = true }
+rt = { workspace = true }
+sha256 = { workspace = true }
+
+[package.metadata.ochre]
+title = "Profiler"
+title-th = "โพรไฟเลอร์"
+summary = "Watch what programs use, record two runs and compare them, and measure how fast the computer is"
+summary-th = "ดูว่าโปรแกรมใช้ทรัพยากรเท่าใด บันทึกแล้วเทียบสองครั้ง และวัดความเร็วเครื่อง"
+category = "development"
