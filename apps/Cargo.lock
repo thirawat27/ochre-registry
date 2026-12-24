@@ -2449,6 +2449,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "solitaire"
+version = "1.0.0"
+dependencies = [
+ "alovira-ochre",
+ "rt",
+]
+
+[[package]]
 name = "spellbook"
 version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
