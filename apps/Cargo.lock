@@ -726,6 +726,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "drums"
+version = "1.0.0"
+dependencies = [
+ "alovira-ochre",
+ "notepad",
+ "rt",
+]
+
+[[package]]
 name = "ecdsa"
 version = "0.17.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
