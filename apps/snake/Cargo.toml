@@ -1,0 +1,17 @@
+[package]
+name = "snake"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+abi = { workspace = true }
+alovira = { workspace = true }
+rt = { workspace = true }
+
+[package.metadata.ochre]
+title = "Snake"
+title-th = "งู"
+summary = "Eat, grow, and do not bite yourself"
+summary-th = "กิน โตขึ้น และอย่ากัดตัวเอง"
+category = "games"

@@ -1,0 +1,6 @@
+Accuracy = ความแม่นยำ
+Best = ดีที่สุด
+Next line = บรรทัดถัดไป
+Type the line above. Backspace corrects. = พิมพ์ข้อความด้านบน กด Backspace เพื่อแก้
+Well done! Press Enter for the next line. = เก่งมาก! กด Enter เพื่อไปบรรทัดถัดไป
+Words per minute = คำต่อนาที

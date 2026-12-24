@@ -1,0 +1,10 @@
+New game = เกมใหม่
+Score = คะแนน
+Game over = จบเกม
+Paused = หยุดชั่วคราว
+Resume = ทำต่อ
+Best = ดีที่สุด
+a new best = สถิติใหม่
+Ready? = พร้อมไหม
+An arrow key starts, or a click on the field. = กดปุ่มลูกศรหรือคลิกในสนามเพื่อเริ่ม
+Space or an arrow key goes on. = กด Space หรือปุ่มลูกศรเพื่อเล่นต่อ

@@ -1,0 +1,13 @@
+New game = เกมใหม่
+Easy = ง่าย
+Hard = ยาก
+2 players = เล่นสองคน
+White = ขาว
+Black = ดำ
+The computer is thinking… = คอมพิวเตอร์กำลังคิด…
+Black to move = ตาฝ่ายดำ
+White to move = ตาฝ่ายขาว
+A draw = เสมอ
+Black wins! = ฝ่ายดำชนะ!
+Level = ระดับ
+White wins! = ฝ่ายขาวชนะ!

@@ -1,0 +1,19 @@
+[package]
+name = "json"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+abi = { workspace = true }
+alovira = { workspace = true }
+notepad = { workspace = true }
+rt = { workspace = true }
+
+[package.metadata.ochre]
+title = "JSON Viewer"
+title-th = "ดูข้อมูล JSON"
+summary = "JSON as a tree, with search and errors in place"
+summary-th = "แสดง JSON เป็นลำดับชั้น ค้นหาได้ และบอกตำแหน่งที่ผิด"
+category = "development"
+opens = "json"

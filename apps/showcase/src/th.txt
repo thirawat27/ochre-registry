@@ -1,0 +1,13 @@
+Edit = แก้ไข
+Material = วัสดุ
+Timer = นับถอยหลัง
+Temperature = อุณหภูมิ
+Level = ระดับ
+Strong = แข็งแรง
+Note = โน้ต
+Strength = ความแข็งแรง
+Week = สัปดาห์
+letter = ตัวอักษรที่
+Year = ปี
+E-mail = อีเมล
+Overview = ภาพรวม

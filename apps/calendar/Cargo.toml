@@ -1,0 +1,18 @@
+[package]
+name = "calendar"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+abi = { workspace = true }
+alovira = { workspace = true }
+notepad = { workspace = true }
+rt = { workspace = true }
+
+[package.metadata.ochre]
+title = "Calendar"
+title-th = "ปฏิทิน"
+summary = "A month at a glance, with your events"
+summary-th = "ดูทั้งเดือนพร้อมกำหนดการของคุณ"
+category = "office"

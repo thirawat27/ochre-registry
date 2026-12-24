@@ -1,0 +1,4 @@
+New game = เกมใหม่
+You win! = ชนะแล้ว!
+Pairs = คู่
+Turns = ตา

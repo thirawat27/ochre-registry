@@ -1,0 +1,13 @@
+Add = เพิ่ม
+Easy = ง่าย
+Hard = ยาก
+Divide = หาร
+Level = ระดับ
+Mix = ผสม
+Press Enter for another round = กด Enter เพื่อเล่นอีกรอบ
+Subtract = ลบ
+Times = คูณ
+Ready? = พร้อมไหม
+Sum = ข้อ
+Ten sums, and the clock runs. = สิบข้อ พร้อมจับเวลา
+Round over = จบรอบ

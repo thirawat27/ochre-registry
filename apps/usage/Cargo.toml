@@ -1,0 +1,18 @@
+[package]
+name = "usage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+abi = { workspace = true }
+alovira = { workspace = true }
+rt = { workspace = true }
+files = { workspace = true }
+
+[package.metadata.ochre]
+title = "Disk Usage"
+title-th = "การใช้พื้นที่"
+summary = "What takes the space on the disk"
+summary-th = "ดูว่าอะไรใช้พื้นที่บนดิสก์"
+category = "utilities"

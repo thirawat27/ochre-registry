@@ -1,0 +1,5 @@
+New game = เกมใหม่
+Score = คะแนน
+Game over = จบเกม
+Best = ดีที่สุด
+You made 2048. The game goes on. = ทำได้ 2048 แล้ว เล่นต่อได้เลย

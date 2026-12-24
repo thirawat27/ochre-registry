@@ -1,0 +1,18 @@
+[package]
+name = "qr"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+abi = { workspace = true }
+alovira = { workspace = true }
+image = { workspace = true }
+rt = { workspace = true }
+
+[package.metadata.ochre]
+title = "QR Maker"
+title-th = "สร้างคิวอาร์โค้ด"
+summary = "Makes QR codes from text, links and Wi-Fi"
+summary-th = "สร้างคิวอาร์โค้ดจากข้อความ ลิงก์ และ Wi-Fi"
+category = "utilities"
