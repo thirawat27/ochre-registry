@@ -1,0 +1,19 @@
+[package]
+name = "habits"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+abi = { workspace = true }
+alovira = { workspace = true }
+notepad = { workspace = true }
+notes = { workspace = true }
+rt = { workspace = true }
+
+[package.metadata.ochre]
+title = "Habits"
+title-th = "นิสัยประจำวัน"
+summary = "Tick what you did each day, keep your streak going, and see the whole year at a glance"
+summary-th = "ติ๊กสิ่งที่ทำในแต่ละวัน รักษาสถิติต่อเนื่อง และดูภาพรวมทั้งปี"
+category = "office"

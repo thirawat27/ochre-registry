@@ -1070,6 +1070,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "habits"
+version = "1.0.0"
+dependencies = [
+ "abi",
+ "alovira-ochre",
+ "notepad",
+ "notes",
+ "rt",
+]
+
+[[package]]
 name = "half"
 version = "2.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
