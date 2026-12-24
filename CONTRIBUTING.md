@@ -1,13 +1,13 @@
 # Publish an app
 
 You need an app for Ochre in a public repository on GitHub, with a licence. No app yet?
-[Writing an app](https://github.com/thirawat27/OchreOS/blob/main/docs/APPS.md) begins with nothing.
+[Writing an app](https://github.com/thirawat27/Ochre-OS/blob/main/docs/APPS.md) begins with nothing.
 Rust and C work, and everything else that makes a static program for Ochre.
 
 ## Three steps
 
 1. **Make the file.** In the folder with the source of Ochre, after
-   `cargo install --path ochre --debug --locked`:
+   `cargo install --path tools/ochre --debug --locked`:
 
    ```sh
    ochre app ../stars        # build/apps/stars-0.1.0.oapp, for both processors
@@ -50,6 +50,44 @@ ochre registry check ../ochre-registry/sources/stars.txt
 - **Moved to another repository?** Change the line in your source. The versions that are here stay.
 - **A version or the whole app has to go?** See
   [Taking a version back](README.md#taking-a-version-back).
+
+## Our own apps
+
+This is about the apps in `apps/`. They use the libraries in the source of Ochre, so both
+repositories have to be beside each other, under these names:
+
+```sh
+git clone https://github.com/thirawat27/Ochre-OS ochre-os
+git clone https://github.com/thirawat27/ochre-registry
+cd ochre-os
+```
+
+Everything runs in the folder of Ochre, which also says which version of Rust is taken:
+
+```sh
+cargo test --workspace --manifest-path ../ochre-registry/apps/Cargo.toml
+cargo run -p ochre -- preview ../ochre-registry/apps/chess   # what it looks like, without Ochre
+cargo run -p ochre -- app ../ochre-registry/apps/chess       # build/apps/chess-1.0.0.oapp
+cargo run -p ochre -- suite --cases ../ochre-registry/apps/tests --skip host-unit-tests
+```
+
+The last one starts Ochre in QEMU, once for each case. `--only units-sudoku` runs one case, and
+`--arch x86_64` one processor. The line `apps:` of a case names the apps it needs: build those before.
+
+**Add an app:** make a folder in `apps/` with the same files as the others. `Cargo.toml` takes the
+version, the edition and the licence from the workspace. `apps/passgen` is a small one to look at. Write
+unit tests, and add the app to a case in `apps/tests` or write a new one. Its `sources/<name>.txt`
+comes after the first release that has the app: before, the check finds no file.
+
+**Release:** all apps have one version and come out together.
+
+1. Change `version` in `apps/Cargo.toml`, run the tests (that also changes `apps/Cargo.lock`), and
+   merge both.
+2. `git tag v1.1.0`, then `git push origin v1.1.0`. The tag has to be the version with a `v`.
+
+`.github/workflows/apps.yml` then runs the tests, builds every app for both processors, runs the boot
+cases, and only then makes the release with all files. The bot finds it within six hours; *Run
+workflow* at the workflow *Refresh* makes it look at once.
 
 ## If the bot finds a problem
 

@@ -1,20 +1,37 @@
 # The registry of apps for Ochre
 
 Apps that anybody can write and everybody can install, kept in Git. There is no server: this
-repository is the registry of [Ochre OS](https://github.com/thirawat27/OchreOS), and a bot
+repository is the registry of [Ochre-OS](https://github.com/thirawat27/Ochre-OS), and a bot
 (`.github/workflows`) keeps it up to date.
 
 | | written by | what it is |
 |---|---|---|
 | `sources/<name>.txt` | the author, in a pull request | the GitHub repository that the app comes from |
 | `index/<name>.json` | the bot | every version: where its file is, its size and its SHA-256 |
+| `index/<name>.png` | the bot | the icon of the newest version, for the App Store |
 | `packages.txt` | the bot | the newest version of each app, which the App Store reads |
+| `apps/` | us | the source of our own apps and games |
 
-The apps themselves are not here. Each version is one file, `<name>-<version>.oapp`, in the
-GitHub Releases of its own repository.
+Each version of an app is one file, `<name>-<version>.oapp`, in the GitHub Releases of the
+repository that it comes from. For the apps in `apps/` that is this one.
 
 **Install one:** App Store in Ochre, or `pkg install <name>` in Terminal.
 **Publish one:** [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Our own apps
+
+`apps/` has the apps and games that do not come with the system, each in its own folder:
+
+| | what it is |
+|---|---|
+| `Cargo.toml` | the name, and under `[package.metadata.ochre]` what the App Store shows |
+| `src/` | the source; `src/th.txt` has the words in Thai |
+| `icon.png`, `icon.svg` | the icon, and the drawing that it was made from |
+
+`apps/chess-rules` is a library, and `apps/tests` has the boot cases: they start Ochre in QEMU,
+install the apps and use them. The apps are under GPL-3.0-only (`apps/LICENSE`) and need the source
+of Ochre beside this repository, in a folder called `ochre-os`. How to build, test and release them:
+[CONTRIBUTING.md](CONTRIBUTING.md#our-own-apps).
 
 ## What the bot does
 
@@ -44,7 +61,8 @@ Set `"yanked": true` for it in `index/<name>.json`, in a pull request. This is t
 hand in `index/`, and `packages.txt` stays as it is: the bot writes it after the merge. The App Store
 then offers the newest version that is left. Whoever has the app already keeps it.
 
-To take an app out, remove `sources/<name>.txt` and `index/<name>.json` together.
+To take an app out, remove `sources/<name>.txt`, `index/<name>.json` and `index/<name>.png`
+together.
 
 Is an app harmful? [Tell us](https://github.com/thirawat27/ochre-registry/issues/new/choose).
 
@@ -53,10 +71,10 @@ Is an app harmful? [Tell us](https://github.com/thirawat27/ochre-registry/issues
 The tool is in the source of Ochre. It needs [Rust](https://rustup.rs), Git and `curl`:
 
 ```sh
-git clone https://github.com/thirawat27/OchreOS
+git clone https://github.com/thirawat27/Ochre-OS
 git clone https://github.com/thirawat27/ochre-registry
-cd OchreOS
-cargo install --path ochre --debug --locked   # the command `ochre`
+cd Ochre-OS
+cargo install --path tools/ochre --debug --locked   # the command `ochre`
 ochre registry verify                  # is it sound? --deep: downloads every file too
 ochre registry refresh                 # what the bot does after the merge. --only NAME: one app
 ochre registry check ../ochre-registry/sources/NAME.txt   # one app, as in a pull request
