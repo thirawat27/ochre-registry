@@ -34,7 +34,7 @@ jobs:
       # The tool that checks is in the source of Ochre, where a pull request here cannot change it.
       - uses: actions/checkout@v5
         with:
-          repository: thirawat27/OchreOS
+          repository: thirawat27/Ochre-OS
           path: ochre
           persist-credentials: false
       - name: Rust toolchain (rust-toolchain.toml)
@@ -81,7 +81,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v5
         with:
-          repository: thirawat27/OchreOS
+          repository: thirawat27/Ochre-OS
           path: ochre
           persist-credentials: false
       - name: Install QEMU, firmware and image tools
