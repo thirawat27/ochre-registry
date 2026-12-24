@@ -1,0 +1,102 @@
+about: Sheets and Writer work from the Terminal and in their windows: formulas of a .csv file give values, a division by zero is named, .xlsx, .docx and .rtf files are written and read again, files that are none are refused; what is typed in the windows is saved. Then a double click's way opens .docx in Writer, which is no program of the system
+arch: all
+machine: usb-hid
+fixture: fresh-home
+apps: sheets, writer
+markers: selftest: PASS
+after: sheets: C1 is 8 | sheets: D1 is 13 | sheets: E1 is #DIV/0! | sheets: refused /tmp/bad.xlsx | sheets: wrote /tmp/t.xlsx | sheets: ready | sheets: C1 is 16 | writer: wrote /tmp/t.docx | writer: text: Hello river | writer: wrote /tmp/t.rtf | writer: 2 words, 10 letters | writer: refused /tmp/bad.docx | writer: ready | writer: text: Hello river path
+forbidden: panic | recovery: crash report | (sheets) killed | (writer) killed | opener: no program
+timeout: 600
+script:
+key meta_l
+sleep 1500
+type terminal
+sleep 500
+key ret
+wait apps/terminal
+sleep 2500
+type echo '2,3,=A1+B1*2,=SUM(A1:C1),=1/0' > /tmp/t.csv
+key ret
+sleep 1200
+type sheets --value /tmp/t.csv C1 D1 E1
+key ret
+wait sheets: E1 is
+sleep 1000
+type write /tmp/bad.xlsx nothing
+key ret
+sleep 1000
+type sheets --value /tmp/bad.xlsx A1
+key ret
+wait sheets: refused
+sleep 1000
+type sheets --convert /tmp/t.csv /tmp/t.xlsx
+key ret
+wait sheets: wrote
+sleep 1000
+type sheets /tmp/t.xlsx
+key ret
+wait sheets: ready
+sleep 4000
+shot sheets
+type 10
+key ret
+sleep 1000
+shot sheets-typed
+key ctrl+s
+sleep 1500
+key alt+f4
+sleep 1500
+type sheets --value /tmp/t.xlsx C1
+key ret
+wait sheets: C1 is 16
+sleep 1000
+# Writer, in the same Terminal.
+type write /tmp/t.txt Hello river
+key ret
+sleep 1000
+type writer --convert /tmp/t.txt /tmp/t.docx
+key ret
+wait writer: wrote /tmp/t.docx
+sleep 1000
+type writer --text /tmp/t.docx
+key ret
+wait writer: text: Hello river
+sleep 1000
+type writer --convert /tmp/t.docx /tmp/t.rtf
+key ret
+wait writer: wrote /tmp/t.rtf
+sleep 1000
+type writer --count /tmp/t.rtf
+key ret
+sleep 1500
+type write /tmp/bad.docx nothing
+key ret
+sleep 1000
+type writer --text /tmp/bad.docx
+key ret
+wait writer: refused
+sleep 1000
+type writer /tmp/t.docx
+key ret
+wait writer: ready
+sleep 5000
+shot writer
+key ctrl+end
+key spc
+type path
+sleep 1000
+shot writer-typed
+key ctrl+s
+sleep 1500
+key alt+f4
+sleep 1500
+type writer --text /tmp/t.docx
+key ret
+wait writer: text: Hello river path
+sleep 1000
+# It says in its metadata that it opens these files.
+type open /tmp/t.docx
+key ret
+waitn 2 writer: ready
+sleep 3000
+shot writer-opened

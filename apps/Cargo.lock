@@ -1258,6 +1258,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
+name = "ooxml"
+version = "1.1.0"
+dependencies = [
+ "archive",
+]
+
+[[package]]
 name = "ordered-float"
 version = "5.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1773,6 +1780,17 @@ dependencies = [
 [[package]]
 name = "sha256"
 version = "0.1.0"
+
+[[package]]
+name = "sheets"
+version = "1.1.0"
+dependencies = [
+ "abi",
+ "alovira-ochre",
+ "notepad",
+ "ooxml",
+ "rt",
+]
 
 [[package]]
 name = "shlex"
@@ -2584,6 +2602,18 @@ dependencies = [
  "group",
  "hybrid-array",
  "primefield",
+]
+
+[[package]]
+name = "writer"
+version = "1.1.0"
+dependencies = [
+ "abi",
+ "alovira-ochre",
+ "image",
+ "notepad",
+ "ooxml",
+ "rt",
 ]
 
 [[package]]

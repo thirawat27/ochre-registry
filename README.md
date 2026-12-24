@@ -28,10 +28,10 @@ repository that it comes from. For the apps in `apps/` that is this one.
 | `src/` | the source; `src/th.txt` has the words in Thai |
 | `icon.png`, `icon.svg` | the icon, and the drawing that it was made from |
 
-`apps/chess-rules` is a library, and `apps/tests` has the boot cases: they start Ochre in QEMU,
-install the apps and use them. The apps are under GPL-3.0-only (`apps/LICENSE`) and need the source
-of Ochre beside this repository, in a folder called `ochre-os`. How to build, test and release them:
-[CONTRIBUTING.md](CONTRIBUTING.md#our-own-apps).
+`apps/chess-rules` and `apps/ooxml` are libraries, and `apps/tests` has the boot cases: they start
+Ochre in QEMU, install the apps and use them. The apps are under GPL-3.0-only (`apps/LICENSE`) and
+need the source of Ochre beside this repository, in a folder called `ochre-os`. How to build, test
+and release them: [CONTRIBUTING.md](CONTRIBUTING.md#our-own-apps).
 
 ## What the bot does
 

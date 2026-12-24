@@ -20,6 +20,7 @@ gfx = { path = "../../ochre-os/libs/graphics/gfx" }
 image = { path = "../../ochre-os/libs/graphics/image" }
 notepad = { path = "../../ochre-os/userland/apps/notepad" }
 notes = { path = "../../ochre-os/userland/apps/notes" }
+ooxml = { path = "ooxml" }
 rt = { path = "../../ochre-os/libs/system/rt" }
 sha256 = { path = "../../ochre-os/libs/system/sha256" }
 
