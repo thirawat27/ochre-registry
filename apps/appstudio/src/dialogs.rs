@@ -37,8 +37,10 @@ impl Images {
     }
 }
 
-/// The steps of the tour: a title, what to do, and whether it is done.
-const TOUR: [(&str, &str, fn(&Studio) -> bool); 5] = [
+/// A title, what to do, and whether it is done.
+type TourStep = (&'static str, &'static str, fn(&Studio) -> bool);
+
+const TOUR: [TourStep; 5] = [
     ("Put a button on the page", "Drag “Button” from the left to the window in the middle. Move it where you like it; lines help you to place it.", |s| {
         s.work.project.parts().any(|p| p.kind == Kind::Button)
     }),

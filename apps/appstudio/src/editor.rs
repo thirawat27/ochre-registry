@@ -391,7 +391,7 @@ impl Editor {
                 ui.spacing = 3.0;
                 ui.caption(tr(hint));
                 let names = match kind {
-                    Field::Number | Field::Text | Field::Any => return self.formula(ui, s, text, *kind, i, tr(hint), &error),
+                    Field::Number | Field::Text | Field::Any => return self.formula(ui, s, text, i, Asked { kind: *kind, hint: tr(hint), error: &error }),
                     Field::Line => {
                         let width = ui.available_width();
                         ui.add(TextField::new(tr(hint), text).width(width).max_length(400));
@@ -410,7 +410,7 @@ impl Editor {
                 }
             });
         }
-        if what.fields().iter().any(|k| *k == Field::Place) && s.project.values.is_empty() {
+        if what.fields().contains(&Field::Place) && s.project.values.is_empty() {
             ui.caption(tr("To keep something in mind, add a value: click beside the parts, then “What the app remembers”."));
         }
     }
@@ -448,8 +448,9 @@ impl Editor {
         }
     }
 
-    /// A formula, or for a text just its words.
-    fn formula(&mut self, ui: &mut Ui, s: &Shown, text: &mut String, kind: Field, i: usize, hint: &str, error: &str) {
+    /// The field with this number of the step: a formula, or for a text just its words.
+    fn formula(&mut self, ui: &mut Ui, s: &Shown, text: &mut String, i: usize, asked: Asked) {
+        let Asked { kind, hint, error } = asked;
         let width = ui.available_width();
         let simple = if text.trim().is_empty() { Some(Default::default()) } else { words(text) };
         let is_formula = kind == Field::Number || self.formulas[i] || simple.is_none();
@@ -487,6 +488,13 @@ impl Editor {
             }
         });
     }
+}
+
+/// What a field of a step asks for.
+struct Asked<'a> {
+    kind: Field,
+    hint: &'a str,
+    error: &'a str,
 }
 
 /// What formulas are made of.
