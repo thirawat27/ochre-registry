@@ -1,0 +1,41 @@
+appstudio 1
+name weather-now
+title "Weather now" "อากาศตอนนี้"
+summary "Asks the internet how warm it is in some cities" "ถามจากอินเทอร์เน็ตว่าแต่ละเมืองร้อนแค่ไหน"
+version 1.0
+category utilities
+size 380 340
+icon cloud 2b7bd9 ffffff
+value places list "13.75,100.50|18.79,98.98|16.43,102.83|7.89,98.40|7.01,100.47"
+value where list ""
+value reply text ""
+page main
+  choice city 24 16 332 64
+    text "City" "เมือง"
+    items "Bangkok|Chiang Mai|Khon Kaen|Phuket|Hat Yai" "กรุงเทพฯ|เชียงใหม่|ขอนแก่น|ภูเก็ต|หาดใหญ่"
+    start 1
+  button look1 24 92 332 36
+    text "How is it there?" "ดูอากาศ"
+    look bold
+    on 1
+      split "where" "item(places, city.choice)" "\",\""
+      set "state.text" "say(\"One moment ...\", \"รอสักครู่ ...\")"
+      fetch "reply" "\"https://api.open-meteo.com/v1/forecast?current=temperature_2m,relative_humidity_2m,wind_speed_10m&latitude=\" & item(where, 1) & \"&longitude=\" & item(where, 2)"
+        do
+          set "warm.text" "fixed(number(json(reply, \"current.temperature_2m\")), 1) & \" °C\""
+          set "damp.text" "say(\"Humidity: \", \"ความชื้น \") & json(reply, \"current.relative_humidity_2m\") & \" %\""
+          set "wind.text" "say(\"Wind: \", \"ลม \") & json(reply, \"current.wind_speed_10m\") & \" km/h\""
+          set "state.text" "say(\"As of \", \"ข้อมูลเมื่อ \") & left(time(), 5)"
+        else
+          set "state.text" "say(\"The internet does not answer.\", \"อินเทอร์เน็ตไม่ตอบ\")"
+          sound "bad"
+  label warm 24 148 332 40
+    text "– °C" ""
+    look title
+  label damp 24 196 332 24
+    text "" ""
+  label wind 24 224 332 24
+    text "" ""
+  label state 24 264 332 40
+    text "Weather data by Open-Meteo.com" "ข้อมูลอากาศจาก Open-Meteo.com"
+    look small

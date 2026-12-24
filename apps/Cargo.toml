@@ -15,12 +15,14 @@ abi = { path = "../../ochre-os/libs/system/abi" }
 alovira = { package = "alovira-ochre", path = "../../ochre-os/libs/graphics/alovira-ochre" }
 archive = { path = "../../ochre-os/libs/storage/archive" }
 chess-rules = { path = "chess-rules" }
+codeedit = { path = "codeedit" }
 codeview = { path = "codeview" }
 files = { path = "../../ochre-os/userland/apps/files" }
 gfx = { path = "../../ochre-os/libs/graphics/gfx" }
 image = { path = "../../ochre-os/libs/graphics/image" }
 notepad = { path = "../../ochre-os/userland/apps/notepad" }
 notes = { path = "../../ochre-os/userland/apps/notes" }
+packer = { path = "packer" }
 pkg = { path = "../../ochre-os/libs/system/pkg" }
 ooxml = { path = "ooxml" }
 rt = { path = "../../ochre-os/libs/system/rt" }

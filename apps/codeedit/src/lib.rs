@@ -5,7 +5,7 @@
 //! `codeedit --replace FOLDER TEXT NEW` and `codeedit --run FILE|FOLDER`.
 
 mod project;
-mod run;
+pub mod run;
 
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};

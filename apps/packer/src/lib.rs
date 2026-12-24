@@ -6,7 +6,7 @@
 //! `packer --list FILE.oapp`.
 
 mod project;
-mod rules;
+pub mod rules;
 mod runner;
 
 use std::path::{Path, PathBuf};

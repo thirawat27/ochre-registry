@@ -1,0 +1,39 @@
+appstudio 1
+name tip
+title "Tip calculator" "คำนวณทิป"
+summary "Splits a bill in baht between friends" "หารค่าอาหารเป็นบาทกับเพื่อน"
+version 1.0
+category utilities
+size 360 400
+icon baht 5b9a3c ffffff
+starts
+  own "ShowTip"
+page main
+  number bill 24 16 312 64
+    text "Bill in baht" "ค่าอาหาร (บาท)"
+    high 1000000
+    step 10
+    start 850
+    on 1
+      own "ShowTip"
+  slider percent 24 92 312 56
+    text "Tip in percent" "ทิป (%)"
+    high 30
+    start 10
+    on 1
+      own "ShowTip"
+  number friends 24 160 312 64
+    text "How many people" "กี่คน"
+    low 1
+    high 50
+    start 2
+    on 1
+      own "ShowTip"
+  label tip 24 240 312 24
+    text "" ""
+  label sum 24 268 312 24
+    text "" ""
+  label share 24 304 312 40
+    text "" ""
+    look title
+own "' All three fields come here. This is a SUB of your own: change it as you like.\nSUB ShowTip\n    DIM cost AS DOUBLE, extra AS DOUBLE\n    cost = Window_Value#(bill)\n    extra = cost * Window_Value#(percent) / 100\n    Window_SetText tip, Say$(\"Tip: \", \"ทิป \") + Money$(extra)\n    Window_SetText sum, Say$(\"Together: \", \"รวม \") + Money$(cost + extra)\n    Window_SetText share, Say$(\"Each pays \", \"จ่ายคนละ \") + Money$((cost + extra) / Window_Value#(friends))\nEND SUB\n"

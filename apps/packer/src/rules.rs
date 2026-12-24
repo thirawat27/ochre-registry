@@ -6,6 +6,8 @@ use archive::app::{App, ENDING, FILES, ICON, MANIFEST, MAX_PROGRAM, PROGRAMS};
 use pkg::Manifest;
 
 pub const MAX_FILE: u64 = 64 << 20;
+/// The program of an app in BASIC, which the system runs on every processor.
+pub const BASIC: &str = "files/app.bas";
 
 /// What is in an app file, before it is one.
 #[derive(Clone)]
@@ -60,8 +62,8 @@ pub fn check(file: &[u8]) -> Result<Manifest, String> {
     if let Some(icon) = read(ICON, pkg::MAX_ICON)? {
         check_icon(&icon)?;
     }
-    if app.processors().next().is_none() {
-        return Err(format!("there is no program in it ({PROGRAMS}x86_64, {PROGRAMS}aarch64)"));
+    if app.processors().next().is_none() && app.part(BASIC).is_none() {
+        return Err(format!("there is no program in it ({PROGRAMS}x86_64, {PROGRAMS}aarch64, or {BASIC})"));
     }
     let mut total = 0u64;
     for p in &app.parts {
