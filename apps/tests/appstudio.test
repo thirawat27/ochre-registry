@@ -4,7 +4,7 @@ machine: usb-hid
 fixture: fresh-home
 apps: appstudio
 markers: selftest: PASS
-after: appstudio: wrote counter | appstudio: wrote weather-now | appstudio: /home/a/quiz.appstudio is good | appstudio: /home/a/tip.appstudio is good | appstudio: refused | appstudio: made counter 1.0 | opener: opened counter | appstudio: ready | appstudio: runs .counter.run.bas | appstudio: the app ended with 0 | appstudio: runs .endless.run.bas
+after: appstudio: wrote counter | appstudio: wrote weather-now | appstudio: /home/a/quiz.appstudio is good | appstudio: /home/a/tip.appstudio is good | appstudio: /home/a/my-tasks.appstudio is good | appstudio: refused | appstudio: made counter 1.0 | opener: opened counter | appstudio: ready | appstudio: runs .counter.run.bas | appstudio: the app ended with 0 | appstudio: runs .endless.run.bas
 forbidden: panic | recovery: crash report | (appstudio) killed | (opener) killed
 timeout: 900
 script:
@@ -59,9 +59,13 @@ sleep 1500
 type appstudio --code /home/a/weather-now.appstudio > /home/a/weather-now.bas
 key ret
 sleep 1500
-type clear; qb --check /home/a/counter.bas /home/a/my-tasks.bas /home/a/tip.bas /home/a/quiz.bas /home/a/lap-timer.bas /home/a/weather-now.bas && appstudio --check /home/a/tip.appstudio
+# In two halves: an emulated processor needs some seconds for each.
+type clear; qb --check /home/a/counter.bas /home/a/my-tasks.bas /home/a/tip.bas && appstudio --check /home/a/tip.appstudio
 key ret
 wait appstudio: /home/a/tip.appstudio is good
+type qb --check /home/a/quiz.bas /home/a/lap-timer.bas /home/a/weather-now.bas && appstudio --check /home/a/my-tasks.appstudio
+key ret
+wait appstudio: /home/a/my-tasks.appstudio is good
 type echo no project > /home/a/bad.appstudio; appstudio --check /home/a/bad.appstudio
 key ret
 wait appstudio: refused
