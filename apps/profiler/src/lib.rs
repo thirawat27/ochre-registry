@@ -712,7 +712,9 @@ fn answer(args: &[String]) -> Option<Result<String, String>> {
             Ok(format!("{} programs", all.len()))
         }
         ["--record", seconds, out, ref program @ ..] if program.len() < 2 => {
-            let seconds = seconds.parse::<usize>().ok().filter(|s| (1..=run::MOST_POINTS).contains(s))?;
+            let Some(seconds) = seconds.parse::<usize>().ok().filter(|s| (1..=run::MOST_POINTS).contains(s)) else {
+                return Some(Err(format!("the seconds are a number from 1 to {}", run::MOST_POINTS)));
+            };
             let program = program.first().copied();
             let mut run = Run { program: program.unwrap_or_default().into(), ..Run::default() };
             let mut before = Moment::now();
@@ -778,9 +780,13 @@ mod tests {
 
     #[test]
     fn commands_that_make_no_sense_say_how() {
-        for text in ["--what", "--record", "--record x a.csv", "--record 0 a.csv", "--record 1 a.csv b c", "--bench 3"] {
+        for text in ["--what", "--record", "--record 1 a.csv b c", "--bench 3"] {
             let args: Vec<String> = text.split_whitespace().map(String::from).collect();
             assert_eq!(answer(&args), None, "{text}");
+        }
+        for text in ["--record x a.csv", "--record 0 a.csv", "--record 99999999 a.csv"] {
+            let args: Vec<String> = text.split_whitespace().map(String::from).collect();
+            assert!(matches!(answer(&args), Some(Err(e)) if e.contains("from 1 to")), "{text}");
         }
     }
 

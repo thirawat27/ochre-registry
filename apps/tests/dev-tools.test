@@ -4,7 +4,7 @@ machine: usb-hid
 fixture: fresh-home
 apps: codeedit, apiclient, dbbrowser, profiler, packer
 markers: selftest: PASS
-after: codeedit: 2 places in 1 files | codeedit: 2 replaced | codeedit: ended with 0 | codeedit: 1 places: bad.bas:1 | codeedit: refused | apiclient: answered 200 | apiclient: answered 404 | apiclient: refused: The server refuses the connection | apiclient: refused: The address is not right | dbbrowser: read 2 rows | dbbrowser: 1 tables | dbbrowser: 1 rows, 0 changed | dbbrowser: refused | dbbrowser: wrote 2 rows | profiler: recorded | profiler: refused | profiler: measured | packer: refused | packer: made hello 1.0 | packer: hello 1.0 is good | codeedit: ready | apiclient: ready | dbbrowser: ready | profiler: ready | packer: ready
+after: codeedit: 2 places in 1 files | codeedit: 2 replaced | codeedit: ended with 0 | codeedit: 1 places: bad.bas:1 | codeedit: refused | apiclient: answered 200 | apiclient: answered 404 | apiclient: refused: The server refuses the connection | apiclient: refused: The address is not right | dbbrowser: read 2 rows | dbbrowser: 1 tables | dbbrowser: 1 rows, 0 changed | dbbrowser: refused | dbbrowser: wrote 2 rows | profiler: recorded | profiler: refused | profiler: measured | packer: refused | packer: made greeting 1.0 | packer: greeting 1.0 is good | codeedit: ready | apiclient: ready | dbbrowser: ready | profiler: ready | packer: ready
 forbidden: panic | recovery: crash report | (codeedit) killed | (apiclient) killed | (dbbrowser) killed | (profiler) killed | (packer) killed
 timeout: 900
 script:
@@ -91,19 +91,19 @@ wait profiler: refused
 type profiler --bench
 key ret
 wait profiler: measured
-type mkdir /home/hello; echo PRINT 1 > /home/hello/main.bas; packer --make /home/hello
+type mkdir /home/greeting; echo PRINT 1 > /home/greeting/main.bas; packer --make /home/greeting
 key ret
 wait packer: refused
-type cd /home/hello; echo name: hello > PACKAGE; echo version: 1.0 >> PACKAGE; echo title: Hello >> PACKAGE; echo summary: Says hello >> PACKAGE; echo category: other >> PACKAGE; cd /home
+type cd /home/greeting; echo name: greeting > PACKAGE; echo version: 1.0 >> PACKAGE; echo title: Hello >> PACKAGE; echo summary: Says hello >> PACKAGE; echo category: other >> PACKAGE; cd /home
 key ret
 sleep 1200
-type packer --make /home/hello /tmp/hello.oapp
+type packer --make /home/greeting /tmp/greeting.oapp
 key ret
-wait packer: made hello 1.0
-type packer --check /tmp/hello.oapp
+wait packer: made greeting 1.0
+type packer --check /tmp/greeting.oapp
 key ret
-wait packer: hello 1.0 is good
-type packer --list /tmp/hello.oapp
+wait packer: greeting 1.0 is good
+type packer --list /tmp/greeting.oapp
 key ret
 sleep 2500
 type packer --check /home/t/a.txt
@@ -161,7 +161,7 @@ type clear
 key ret
 sleep 1200
 shot before-packer
-type packer /home/hello
+type packer /home/greeting
 key ret
 wait packer: ready
 sleep 2500
