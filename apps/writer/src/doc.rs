@@ -840,7 +840,8 @@ impl Doc {
                 continue;
             }
             let text = &p.text[r];
-            n.1 += text.chars().count();
+            // Spaces are no letters.
+            n.1 += text.chars().filter(|c| !c.is_whitespace()).count();
             let mut start = 0;
             let ends = words::breaks(text, Dictionary::system());
             for end in ends.into_iter().chain([text.len()]) {
@@ -1066,7 +1067,7 @@ mod tests {
     #[test]
     fn words_are_counted_and_found() {
         let d = doc(&["One, two — three.", "ONE"]);
-        assert_eq!(d.count(pos(0, 0), d.end()), (4, 20));
+        assert_eq!(d.count(pos(0, 0), d.end()), (4, 17));
         assert_eq!(d.find("one"), [(0, 0..3), (1, 0..3)]);
         assert_eq!(doc(&["İx aaa"]).find("aa"), [(0, 4..6)]);
         assert!(d.find("").is_empty());
