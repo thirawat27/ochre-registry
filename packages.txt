@@ -1,19 +1,5 @@
 ochre-apps 1
 
-name: archives
-version: 1.0.0
-title: Archives
-title.th: ไฟล์บีบอัด
-summary: Look inside zip, tar and gz files, take files out and make new ones
-summary.th: ดูในไฟล์ zip, tar และ gz แตกไฟล์ และสร้างไฟล์ใหม่
-category: utilities
-opens: zip tar gz tgz
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/archives-1.0.0.oapp
-size: 5810138
-sha256: aae467b2e1a6d66e8f4135273587d3ab7062a2d6bbb0932327eda569269934a9
-
 name: blocks
 version: 1.0.0
 title: Falling Blocks
@@ -26,45 +12,6 @@ processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/blocks-1.0.0.oapp
 size: 5677061
 sha256: 997cc8aef7bc9b01b94e7eb6b4e2f877c9cb986eca83b73aa92a02695f5cc8cf
-
-name: calc
-version: 1.0.0
-title: Calculator
-title.th: เครื่องคิดเลข
-summary: A calculator with a history, brackets and functions
-summary.th: เครื่องคิดเลขพร้อมประวัติ วงเล็บ และฟังก์ชัน
-category: utilities
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/calc-1.0.0.oapp
-size: 5598648
-sha256: 9d6d3ed71fe6ae9ea20916dcef96828b9b1f37db5ff37b12440428db30c294c8
-
-name: calendar
-version: 1.0.0
-title: Calendar
-title.th: ปฏิทิน
-summary: A month at a glance, with your events
-summary.th: ดูทั้งเดือนพร้อมกำหนดการของคุณ
-category: office
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/calendar-1.0.0.oapp
-size: 5747893
-sha256: af7c6bfcc5e04000e26d769d36b026b20409be452707468be5002ed3e7633e59
-
-name: charmap
-version: 1.0.0
-title: Characters
-title.th: ตัวอักษร
-summary: Find a character and copy it
-summary.th: ค้นหาตัวอักษรแล้วคัดลอก
-category: utilities
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/charmap-1.0.0.oapp
-size: 5668007
-sha256: 76e4391bf8952eb325c57bd40a7a60019db130ef35878eb74207cd4cc8a71406
 
 name: chess
 version: 1.0.0
@@ -79,165 +26,6 @@ url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/chess
 size: 5808722
 sha256: b60089fe60679ab6b7cf0c11cea34efdfe67d994791598852f11bdd889596381
 
-name: clock
-version: 1.0.0
-title: Clock
-title.th: นาฬิกา
-summary: World clock, alarms, timer and stopwatch
-summary.th: เวลาโลก นาฬิกาปลุก ตัวจับเวลา และนาฬิกาจับเวลา
-category: utilities
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/clock-1.0.0.oapp
-size: 5742882
-sha256: cf8f0611e21dece3c19cd9574de79e46085499fc187b262a90e36dafd3669ec1
-
-name: colors
-version: 1.0.0
-title: Colour Picker
-title.th: เลือกสี
-summary: Pick colours by hue, saturation and lightness; copy them as hex, RGB or HSL and check text contrast
-summary.th: เลือกสีตามเฉดสี ความสด และความสว่าง คัดลอกเป็น hex, RGB หรือ HSL และตรวจความต่างของสีตัวอักษร
-category: graphics
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/colors-1.0.0.oapp
-size: 5633923
-sha256: fdc784f3fbc8426ec6ac23cc07dcb47d5dc52e0d5d747e30ac748dd831a7ce9c
-
-name: compare
-version: 1.0.0
-title: Compare Files
-title.th: เทียบไฟล์
-summary: What is different between two files or folders
-summary.th: ดูว่าไฟล์หรือโฟลเดอร์สองอันต่างกันตรงไหน
-category: utilities
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/compare-1.0.0.oapp
-size: 5794658
-sha256: 04e7b2eb12a8f42b87ec318e7869a126b82fe7ecf473d182c96cf8609d504c02
-
-name: contacts
-version: 1.0.0
-title: Contacts
-title.th: รายชื่อติดต่อ
-summary: Names, numbers and addresses, from and to vCard files
-summary.th: ชื่อ เบอร์ และที่อยู่ รับและส่งออกไฟล์ vCard
-category: office
-opens: vcf
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/contacts-1.0.0.oapp
-size: 5852576
-sha256: 298304a662436fc0e42fdad2e9a95d400a231f5a255465eebaf7561d9a3aa1a3
-
-name: convert
-version: 1.0.0
-title: Text Converter
-title.th: แปลงข้อความ
-summary: Base64, URL, hashes, numbers and dates
-summary.th: Base64, URL, แฮช ตัวเลข และวันที่
-category: development
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/convert-1.0.0.oapp
-size: 5747095
-sha256: 00d5d14041662a2eba47063cba350748a5c850fc8b1202fd2cf411ef074f97b2
-
-name: focus
-version: 1.0.0
-title: Focus Timer
-title.th: จับเวลาโฟกัส
-summary: Work in focused blocks with short and long breaks between them (the Pomodoro method)
-summary.th: ทำงานเป็นช่วงโฟกัส สลับกับพักสั้นและพักยาว (เทคนิคโพโมโดโร)
-category: utilities
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/focus-1.0.0.oapp
-size: 5639238
-sha256: aa9c63e8b132b3635748e4c0b182918d321890a40ea29e0e542926e7527ab3da
-
-name: hexview
-version: 1.0.0
-title: Hex Viewer
-title.th: ดูไฟล์แบบฐานสิบหก
-summary: Look inside any file byte by byte: offsets, hex and text side by side, go to an offset, find bytes
-summary.th: ดูข้อมูลในไฟล์ทีละไบต์ ตำแหน่ง ค่าฐานสิบหก และข้อความเทียบกัน ไปยังตำแหน่งและค้นหาไบต์ได้
-category: development
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/hexview-1.0.0.oapp
-size: 5730013
-sha256: a54492173db9120839f22e976714a5b50cf4e08c9c34ae51541a1fe96f27bd04
-
-name: imageview
-version: 1.0.0
-title: Photos
-title.th: รูปภาพ
-summary: Look at pictures, turn and enlarge them
-summary.th: ดูรูปภาพ หมุน และขยาย
-category: graphics
-opens: png bmp jpg jpeg gif
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/imageview-1.0.0.oapp
-size: 5715138
-sha256: bce8a0e015861a670149915c474fb18f0f6f5935fe137134aa4faa19491c8b7f
-
-name: json
-version: 1.0.0
-title: JSON Viewer
-title.th: ดูข้อมูล JSON
-summary: JSON as a tree, with search and errors in place
-summary.th: แสดง JSON เป็นลำดับชั้น ค้นหาได้ และบอกตำแหน่งที่ผิด
-category: development
-opens: json
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/json-1.0.0.oapp
-size: 5932470
-sha256: af4ecfd3de4998d8bddc70a9eb72aafed0463bb3a0646337f3cba61104f794cb
-
-name: ledger
-version: 1.0.0
-title: Money Book
-title.th: บัญชีรายรับรายจ่าย
-summary: What comes in, what goes out, and where it went
-summary.th: รับเท่าไร จ่ายเท่าไร และจ่ายไปกับอะไร
-category: office
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/ledger-1.0.0.oapp
-size: 5991940
-sha256: 81742ad90517411c9f2900b0cd873ba0e0e41b08528c954fdc675cee8b22a8a0
-
-name: logs
-version: 1.0.0
-title: System Log
-title.th: บันทึกระบบ
-summary: What the system wrote down, with a filter
-summary.th: ข้อความที่ระบบบันทึกไว้ พร้อมตัวกรอง
-category: utilities
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/logs-1.0.0.oapp
-size: 5772918
-sha256: 65a7c90c5e09eeb6885470a62a57e4317120fda1fb6af16a38d9c509c00083f1
-
-name: magnifier
-version: 1.0.0
-title: Magnifier
-title.th: แว่นขยาย
-summary: A part of the screen, enlarged
-summary.th: ขยายบางส่วนของหน้าจอ
-category: utilities
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/magnifier-1.0.0.oapp
-size: 5617783
-sha256: d60a91df85400b811f33c281088cb5b4827b2bd3aebaab28df87bdeb0809f169
-
 name: mathquiz
 version: 1.0.0
 title: Maths Practice
@@ -250,19 +38,6 @@ processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/mathquiz-1.0.0.oapp
 size: 5674402
 sha256: 950c0638d2d0b8e5e3ac2ea6bef15e05942faa57b7faf1335acf5d8aa06aca8b
-
-name: mdview
-version: 1.0.0
-title: Markdown Reader
-title.th: อ่านมาร์กดาวน์
-summary: Read Markdown notes and READMEs with headings, lists, quotes, code blocks and bold text laid out
-summary.th: อ่านโน้ตและไฟล์ README แบบมาร์กดาวน์ จัดหัวข้อ รายการ คำพูดอ้างอิง โค้ด และตัวหนาให้
-category: office
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/mdview-1.0.0.oapp
-size: 5835733
-sha256: e4eed0cd88a67e9502c83b7ac2e6fff9b6f8932be63f39135e202ec09b1fe798
 
 name: memory
 version: 1.0.0
@@ -303,98 +78,6 @@ url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/mines
 size: 5682569
 sha256: 438ba081c75d40a7dfe29f66db659869a4b96d87d5f94945ddca54df07493753
 
-name: network
-version: 1.0.0
-title: Network Tools
-title.th: เครื่องมือเครือข่าย
-summary: Ping, names, ports and addresses
-summary.th: ping ชื่อโดเมน พอร์ต และที่อยู่เครือข่าย
-category: utilities
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/network-1.0.0.oapp
-size: 7201809
-sha256: 8cabd08be87dfa898071aefb957249ecfa01b136782a5c74a6cbe8f1d0f5f0f6
-
-name: notes
-version: 1.0.0
-title: Sticky Notes
-title.th: กระดาษโน้ต
-summary: Notes on coloured paper
-summary.th: กระดาษโน้ตหลากสี
-category: office
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/notes-1.0.0.oapp
-size: 5753088
-sha256: 17519588ddd944f4c3c0962aa44326546bb50706fa13a3979b508cd21114f0bb
-
-name: paint
-version: 1.0.0
-title: Paint
-title.th: วาดภาพ
-summary: Draw with pencil, brush and shapes
-summary.th: วาดด้วยดินสอ แปรง และรูปทรง
-category: graphics
-opens: png bmp
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/paint-1.0.0.oapp
-size: 5856803
-sha256: f08750a78c2b0e96c137adcaf238e59a43852dde6cbbe3c1db2f56a480f5fdd8
-
-name: passgen
-version: 1.0.0
-title: Password Maker
-title.th: สร้างรหัสผ่าน
-summary: Strong random passwords and passphrases from the system's random source, with their strength in bits
-summary.th: สร้างรหัสผ่านและวลีรหัสผ่านแบบสุ่มที่ปลอดภัย พร้อมบอกความแข็งแรงเป็นบิต
-category: utilities
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/passgen-1.0.0.oapp
-size: 5652525
-sha256: 69d13f161ba1f741ca0f272deac635844be5a11f216e906a5acdb7864743d351
-
-name: piano
-version: 1.0.0
-title: Piano
-title.th: เปียโน
-summary: Play with the keyboard or the mouse
-summary.th: เล่นด้วยแป้นพิมพ์หรือเมาส์
-category: other
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/piano-1.0.0.oapp
-size: 5692945
-sha256: 1e08e63b1b9d70a370726969595594eed51f8129e19bafe31a7260268febd871
-
-name: qr
-version: 1.0.0
-title: QR Maker
-title.th: สร้างคิวอาร์โค้ด
-summary: Makes QR codes from text, links and Wi-Fi
-summary.th: สร้างคิวอาร์โค้ดจากข้อความ ลิงก์ และ Wi-Fi
-category: utilities
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/qr-1.0.0.oapp
-size: 5708797
-sha256: 6c07da717de381a2053c43cae3f8e4bd9cc0a37b3fd53ab3955f1d3c5c3ebb9a
-
-name: regex
-version: 1.0.0
-title: Pattern Tester
-title.th: ทดสอบแพตเทิร์น
-summary: Try a pattern on a text while you type
-summary.th: ลองแพตเทิร์นกับข้อความขณะพิมพ์
-category: development
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/regex-1.0.0.oapp
-size: 5809488
-sha256: 25fef7f02978d9362513df877416c0494419274df88e9cb35184784c439ccab2
-
 name: reversi
 version: 1.0.0
 title: Reversi
@@ -434,19 +117,6 @@ url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/snake
 size: 5671380
 sha256: c2a6fe6ba9f4ed17cf889a39155e121043ed6574b94572c2d0d307cddf9977ab
 
-name: studio3d
-version: 1.0.0
-title: 3D Studio
-title.th: สตูดิโอ 3 มิติ
-summary: Build scenes from solid shapes and turn them
-summary.th: สร้างฉากจากรูปทรงสามมิติแล้วหมุนดู
-category: graphics
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/studio3d-1.0.0.oapp
-size: 5727533
-sha256: 473aa64ede8ddd56c97a8a75440509374021da3646cfcfafc7368fcc89695906
-
 name: sudoku
 version: 1.0.0
 title: Sudoku
@@ -460,19 +130,6 @@ url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/sudok
 size: 5715954
 sha256: 8628d854da41593bb3488973bddb74d9a7ec0681cf7b516945deed5899f4bcb4
 
-name: todo
-version: 1.0.0
-title: To-do
-title.th: รายการสิ่งที่ต้องทำ
-summary: Keep a list of things to do: add, tick off, remove and clear what is done; saved as you go
-summary.th: จดสิ่งที่ต้องทำ เพิ่ม ทำเครื่องหมายว่าเสร็จ ลบ และล้างรายการที่เสร็จแล้ว บันทึกให้อัตโนมัติ
-category: office
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/todo-1.0.0.oapp
-size: 5709611
-sha256: 21b60e3a54caa06b8ce897228b7ae6ba5dfb85ca31d8c9064c783108e3515e60
-
 name: typing
 version: 1.0.0
 title: Typing Practice
@@ -485,56 +142,3 @@ processors: x86_64 aarch64
 url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/typing-1.0.0.oapp
 size: 5626981
 sha256: 27de96e9f80a83f96d1f1edb8b7971aa54ff86f42c5d6c50b0893b7f981a3788
-
-name: units
-version: 1.0.0
-title: Unit Converter
-title.th: แปลงหน่วย
-summary: Length, mass, temperature, volume, area, speed, data and time
-summary.th: ความยาว น้ำหนัก อุณหภูมิ ปริมาตร พื้นที่ ความเร็ว ข้อมูล และเวลา
-category: utilities
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/units-1.0.0.oapp
-size: 5702054
-sha256: c3d9175dda39b3e532061449c6ff60ea57be5581c4a0c6ac1ef63030495d70f0
-
-name: usage
-version: 1.0.0
-title: Disk Usage
-title.th: การใช้พื้นที่
-summary: What takes the space on the disk
-summary.th: ดูว่าอะไรใช้พื้นที่บนดิสก์
-category: utilities
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/usage-1.0.0.oapp
-size: 5842517
-sha256: 1c9b7bb9569ace8c2b9a8b5ee0198a27d5de9d9078282f1a119758694f2b2570
-
-name: vault
-version: 1.0.0
-title: Password Vault
-title.th: ตู้เก็บรหัสผ่าน
-summary: Passwords behind one password
-summary.th: เก็บรหัสผ่านทั้งหมดไว้หลังรหัสเดียว
-category: utilities
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/vault-1.0.0.oapp
-size: 5865781
-sha256: 4bd4dd5afafbafb15896a007e05494d647597dbd7b97770787e7e57b139afe4b
-
-name: wavplay
-version: 1.0.0
-title: Music
-title.th: เพลง
-summary: Plays wav files, with lists
-summary.th: เล่นไฟล์ wav พร้อมรายการเพลง
-category: other
-opens: wav
-license: GPL-3.0
-processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/wavplay-1.0.0.oapp
-size: 5717168
-sha256: 01847fe785c845cb14167c0e0c441b6e7f2a083537aabeefa04915a147c6ec0a
