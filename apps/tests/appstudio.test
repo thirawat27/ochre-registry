@@ -59,7 +59,7 @@ sleep 1500
 type appstudio --code /home/a/weather-now.appstudio > /home/a/weather-now.bas
 key ret
 sleep 1500
-type clear; basic --check /home/a/counter.bas /home/a/my-tasks.bas /home/a/tip.bas /home/a/quiz.bas /home/a/lap-timer.bas /home/a/weather-now.bas && appstudio --check /home/a/tip.appstudio
+type clear; qb --check /home/a/counter.bas /home/a/my-tasks.bas /home/a/tip.bas /home/a/quiz.bas /home/a/lap-timer.bas /home/a/weather-now.bas && appstudio --check /home/a/tip.appstudio
 key ret
 wait appstudio: /home/a/tip.appstudio is good
 type echo no project > /home/a/bad.appstudio; appstudio --check /home/a/bad.appstudio

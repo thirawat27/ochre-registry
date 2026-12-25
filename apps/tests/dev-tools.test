@@ -36,7 +36,7 @@ wait codeedit: ended with 0
 type codeedit --run /home/t/bad.bas
 key ret
 wait codeedit: 1 places: bad.bas:1
-type echo run: basic good.bas > /home/t/run.txt; codeedit --run /home/t
+type echo run: qb good.bas > /home/t/run.txt; codeedit --run /home/t
 key ret
 waitn 2 codeedit: ended with 0
 type codeedit --run /home/t/a.txt
@@ -105,7 +105,8 @@ key ret
 wait packer: greeting 1.0 is good
 type packer --list /tmp/greeting.oapp
 key ret
-sleep 2500
+wait packer: 4 parts
+sleep 1000
 type packer --check /home/t/a.txt
 key ret
 waitn 2 packer: refused
