@@ -1,0 +1,19 @@
+[package]
+name = "dbbrowser"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+alovira = { workspace = true }
+codeview = { workspace = true }
+notepad = { workspace = true }
+rt = { workspace = true }
+
+[package.metadata.ochre]
+title = "Database Browser"
+title-th = "เบราว์เซอร์ฐานข้อมูล"
+summary = "Look into SQLite files, change cells, ask in SQL, and bring tables in and out as CSV"
+summary-th = "ดูไฟล์ SQLite แก้ค่าในช่อง ถามด้วย SQL และนำตารางเข้าออกเป็น CSV"
+category = "development"
+opens = "db sqlite sqlite3"

@@ -402,6 +402,11 @@ pub struct Watch {
 }
 
 impl Watch {
+    /// One that goes on from so many milliseconds, for a game that was kept.
+    pub fn after(ms: u64) -> Self {
+        Self { before: ms, since: None }
+    }
+
     pub fn run(&mut self, now: u64) {
         self.since.get_or_insert(now);
     }

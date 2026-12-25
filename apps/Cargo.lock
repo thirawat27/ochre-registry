@@ -166,20 +166,38 @@ dependencies = [
 ]
 
 [[package]]
-name = "archive"
-version = "0.1.0"
+name = "apiclient"
+version = "1.1.0"
 dependencies = [
- "miniz_oxide 0.9.1",
+ "abi",
+ "alovira-ochre",
+ "codeview",
+ "notepad",
+ "notes",
+ "rt",
 ]
 
 [[package]]
-name = "archives"
-version = "1.0.0"
+name = "appstudio"
+version = "1.1.0"
 dependencies = [
  "abi",
  "alovira-ochre",
  "archive",
+ "codeedit",
+ "codeview",
+ "image",
+ "notepad",
+ "packer",
+ "pkg",
  "rt",
+]
+
+[[package]]
+name = "archive"
+version = "0.1.0"
+dependencies = [
+ "miniz_oxide 0.9.1",
 ]
 
 [[package]]
@@ -257,7 +275,16 @@ dependencies = [
 
 [[package]]
 name = "blocks"
-version = "1.0.0"
+version = "1.1.0"
+dependencies = [
+ "abi",
+ "alovira-ochre",
+ "rt",
+]
+
+[[package]]
+name = "breakout"
+version = "1.1.0"
 dependencies = [
  "abi",
  "alovira-ochre",
@@ -321,23 +348,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "calc"
-version = "1.0.0"
-dependencies = [
- "alovira-ochre",
-]
-
-[[package]]
-name = "calendar"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "notepad",
- "rt",
-]
-
-[[package]]
 name = "cc"
 version = "1.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -368,7 +378,6 @@ dependencies = [
  "cfg-if",
  "cipher",
  "cpufeatures",
- "zeroize",
 ]
 
 [[package]]
@@ -381,21 +390,19 @@ dependencies = [
  "chacha20",
  "cipher",
  "poly1305",
- "zeroize",
 ]
 
 [[package]]
-name = "charmap"
-version = "1.0.0"
+name = "checkers"
+version = "1.1.0"
 dependencies = [
- "abi",
  "alovira-ochre",
  "rt",
 ]
 
 [[package]]
 name = "chess"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "abi",
  "alovira-ochre",
@@ -406,7 +413,7 @@ dependencies = [
 
 [[package]]
 name = "chess-rules"
-version = "1.0.0"
+version = "1.1.0"
 
 [[package]]
 name = "cipher"
@@ -420,20 +427,23 @@ dependencies = [
 ]
 
 [[package]]
-name = "clock"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "notepad",
- "rt",
-]
-
-[[package]]
 name = "cmov"
 version = "0.5.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
+
+[[package]]
+name = "codeedit"
+version = "1.1.0"
+dependencies = [
+ "abi",
+ "alovira-ochre",
+ "codeview",
+ "files",
+ "notepad",
+ "notes",
+ "rt",
+]
 
 [[package]]
 name = "codespan-reporting"
@@ -445,31 +455,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "codeview"
+version = "1.1.0"
+dependencies = [
+ "alovira-ochre",
+ "notepad",
+]
+
+[[package]]
 name = "color"
 version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2ec7c5eb7a16992b1904d76c517d170ab353b0e0b3d5a0c81a8a0cd1037893cf"
 dependencies = [
  "bytemuck",
-]
-
-[[package]]
-name = "colors"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "rt",
-]
-
-[[package]]
-name = "compare"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "files",
- "rt",
 ]
 
 [[package]]
@@ -486,27 +485,6 @@ name = "const-oid"
 version = "0.10.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
-
-[[package]]
-name = "contacts"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "notepad",
- "notes",
- "rt",
-]
-
-[[package]]
-name = "convert"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "rt",
- "sha256",
-]
 
 [[package]]
 name = "core_detect"
@@ -531,7 +509,7 @@ checksum = "be17b688510d934ce13f48a2beba700e11583e281e0fda99c22bb256a14eda73"
 dependencies = [
  "bitflags",
  "fontdb",
- "harfrust",
+ "harfrust 0.5.2",
  "linebender_resource_handle",
  "log",
  "rangemap",
@@ -666,6 +644,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "dbbrowser"
+version = "1.1.0"
+dependencies = [
+ "alovira-ochre",
+ "codeview",
+ "notepad",
+ "rt",
+]
+
+[[package]]
 name = "der"
 version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -709,6 +697,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "drums"
+version = "1.1.0"
+dependencies = [
+ "alovira-ochre",
+ "notepad",
+ "rt",
+]
+
+[[package]]
 name = "ecdsa"
 version = "0.17.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -728,6 +725,7 @@ version = "3.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "29fcf32e6c73d1079f83ab4d782de2d81620346a5f38c6237a86a22f8368980a"
 dependencies = [
+ "pkcs8",
  "signature",
 ]
 
@@ -757,6 +755,7 @@ dependencies = [
  "group",
  "hkdf",
  "hybrid-array",
+ "pkcs8",
  "rand_core",
  "sec1",
  "subtle",
@@ -857,6 +856,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
 
 [[package]]
+name = "flashcards"
+version = "1.1.0"
+dependencies = [
+ "abi",
+ "alovira-ochre",
+ "notepad",
+ "notes",
+ "rt",
+]
+
+[[package]]
 name = "flate2"
 version = "1.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -868,13 +878,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "focus"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "rt",
-]
+name = "foldhash"
+version = "0.1.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
 
 [[package]]
 name = "foldhash"
@@ -981,7 +988,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9ae2e3b09ea1cc45c994a405e4d4154901d4caa867d3e1be3a02be641f62fefa"
 dependencies = [
  "bytemuck",
- "foldhash",
+ "foldhash 0.2.0",
  "hashbrown 0.17.2",
  "log",
  "peniko",
@@ -989,6 +996,14 @@ dependencies = [
  "skrifa 0.49.0",
  "smallvec",
  "vello_common",
+]
+
+[[package]]
+name = "gomoku"
+version = "1.1.0"
+dependencies = [
+ "alovira-ochre",
+ "rt",
 ]
 
 [[package]]
@@ -1026,6 +1041,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "habits"
+version = "1.1.0"
+dependencies = [
+ "abi",
+ "alovira-ochre",
+ "notepad",
+ "notes",
+ "rt",
+]
+
+[[package]]
 name = "half"
 version = "2.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1051,6 +1077,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "harfrust"
+version = "0.16.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d29463af2039b1bd7ccf60cb9f11fafbfe14b18ab6fb1790dab57aba456e155f"
+dependencies = [
+ "bitflags",
+ "bytemuck",
+ "read-fonts 0.47.0",
+ "smallvec",
+ "yoke",
+]
+
+[[package]]
+name = "hashbrown"
+version = "0.15.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1"
+dependencies = [
+ "foldhash 0.1.5",
+]
+
+[[package]]
 name = "hashbrown"
 version = "0.16.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1058,7 +1106,7 @@ checksum = "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
 dependencies = [
  "allocator-api2",
  "equivalent",
- "foldhash",
+ "foldhash 0.2.0",
 ]
 
 [[package]]
@@ -1067,7 +1115,7 @@ version = "0.17.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
 dependencies = [
- "foldhash",
+ "foldhash 0.2.0",
 ]
 
 [[package]]
@@ -1179,16 +1227,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "hexview"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "notepad",
- "rt",
-]
-
-[[package]]
 name = "hkdf"
 version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1225,16 +1263,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "imageview"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "image",
- "rt",
-]
-
-[[package]]
 name = "indexmap"
 version = "2.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1254,6 +1282,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "invaders"
+version = "1.1.0"
+dependencies = [
+ "abi",
+ "alovira-ochre",
+ "rt",
+]
+
+[[package]]
 name = "js-sys"
 version = "0.3.107"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1262,16 +1299,6 @@ dependencies = [
  "cfg-if",
  "futures-util",
  "wasm-bindgen",
-]
-
-[[package]]
-name = "json"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "notepad",
- "rt",
 ]
 
 [[package]]
@@ -1284,17 +1311,6 @@ dependencies = [
  "euclid",
  "polycool",
  "smallvec",
-]
-
-[[package]]
-name = "ledger"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "notepad",
- "notes",
- "rt",
 ]
 
 [[package]]
@@ -1347,15 +1363,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
-name = "logs"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "rt",
-]
-
-[[package]]
 name = "macro_rules_attribute"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1372,31 +1379,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fc04a4c58212d57930a24bf47d3fa87485264a3a054e9c10e042eb373573ad3c"
 
 [[package]]
-name = "magnifier"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "notepad",
- "rt",
-]
-
-[[package]]
 name = "mathquiz"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "abi",
  "alovira-ochre",
- "rt",
-]
-
-[[package]]
-name = "mdview"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "notepad",
  "rt",
 ]
 
@@ -1417,7 +1404,7 @@ dependencies = [
 
 [[package]]
 name = "memory"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "abi",
  "alovira-ochre",
@@ -1426,7 +1413,7 @@ dependencies = [
 
 [[package]]
 name = "merge"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "abi",
  "alovira-ochre",
@@ -1435,7 +1422,7 @@ dependencies = [
 
 [[package]]
 name = "mines"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "abi",
  "alovira-ochre",
@@ -1517,26 +1504,22 @@ dependencies = [
 ]
 
 [[package]]
-name = "network"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "rt",
-]
-
-[[package]]
 name = "notepad"
 version = "0.1.0"
 dependencies = [
  "abi",
  "alovira-ochre",
+ "harfrust 0.16.2",
+ "miniz_oxide 0.8.9",
+ "pdfview",
  "rt",
+ "spellbook",
+ "subsetter",
 ]
 
 [[package]]
 name = "notes"
-version = "1.0.0"
+version = "0.1.0"
 dependencies = [
  "abi",
  "alovira-ochre",
@@ -1647,6 +1630,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
+name = "ooxml"
+version = "1.1.0"
+dependencies = [
+ "archive",
+]
+
+[[package]]
 name = "ordered-float"
 version = "5.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1683,12 +1673,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "paint"
-version = "1.0.0"
+name = "packer"
+version = "1.1.0"
 dependencies = [
- "abi",
  "alovira-ochre",
- "image",
+ "archive",
+ "pkg",
  "rt",
 ]
 
@@ -1716,15 +1706,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "passgen"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "rt",
-]
-
-[[package]]
 name = "pastey"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1732,7 +1713,7 @@ checksum = "2ee67f1008b1ba2321834326597b8e186293b049a023cdef258527550b9935b4"
 
 [[package]]
 name = "pdfview"
-version = "1.0.0"
+version = "0.1.0"
 dependencies = [
  "alovira-ochre",
  "hayro",
@@ -1759,6 +1740,13 @@ dependencies = [
  "kurbo",
  "linebender_resource_handle",
  "smallvec",
+]
+
+[[package]]
+name = "permit"
+version = "0.1.0"
+dependencies = [
+ "abi",
 ]
 
 [[package]]
@@ -1804,16 +1792,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "piano"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "notepad",
- "rt",
-]
-
-[[package]]
 name = "pic-scale"
 version = "0.7.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1828,6 +1806,17 @@ name = "pin-project-lite"
 version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+
+[[package]]
+name = "pixels"
+version = "1.1.0"
+dependencies = [
+ "alovira-ochre",
+ "archive",
+ "image",
+ "notepad",
+ "rt",
+]
 
 [[package]]
 name = "pkcs1"
@@ -1957,6 +1946,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "profiler"
+version = "1.1.0"
+dependencies = [
+ "abi",
+ "alovira-ochre",
+ "gfx",
+ "notes",
+ "rt",
+ "sha256",
+]
+
+[[package]]
 name = "profiling"
 version = "1.0.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1967,16 +1968,6 @@ name = "pxfm"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ea015e6c901a4b227b5ac92585b059d1720fe90df351638af4557da4823a5aca"
-
-[[package]]
-name = "qr"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "image",
- "rt",
-]
 
 [[package]]
 name = "quote"
@@ -2041,7 +2032,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bdaa4fffe9ff3ca2c353fa9729792805b9b3e324695ff5a081f860612e81b330"
 dependencies = [
  "bytemuck",
- "foldhash",
+ "foldhash 0.2.0",
  "font-types 0.12.7",
  "once_cell",
  "smallvec",
@@ -2055,7 +2046,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a39d2f8f681030a7bcbbcf3e8568775ac2393afd51401a2e2133ee89e3953897"
 dependencies = [
  "bytemuck",
- "foldhash",
+ "foldhash 0.2.0",
  "font-types 0.12.7",
  "once_cell",
  "smallvec",
@@ -2072,16 +2063,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "regex"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "notepad",
- "rt",
-]
-
-[[package]]
 name = "renderdoc-sys"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2089,7 +2070,7 @@ checksum = "19b30a45b0cd0bcca8037f3d0dc3421eaf95327a17cad11964fb8179b4fc4832"
 
 [[package]]
 name = "reversi"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "abi",
  "alovira-ochre",
@@ -2159,6 +2140,7 @@ dependencies = [
  "brotli-decompressor 6.4.2",
  "encoding_rs",
  "miniz_oxide 0.9.1",
+ "permit",
  "tls",
 ]
 
@@ -2189,6 +2171,7 @@ version = "0.23.49"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
 dependencies = [
+ "hashbrown 0.15.5",
  "once_cell",
  "rustls-pki-types",
  "rustls-webpki",
@@ -2309,6 +2292,17 @@ name = "sha256"
 version = "0.1.0"
 
 [[package]]
+name = "sheets"
+version = "1.1.0"
+dependencies = [
+ "abi",
+ "alovira-ochre",
+ "notepad",
+ "ooxml",
+ "rt",
+]
+
+[[package]]
 name = "shlex"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2316,7 +2310,7 @@ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 
 [[package]]
 name = "showcase"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "alovira-ochre",
 ]
@@ -2345,9 +2339,9 @@ checksum = "e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e"
 
 [[package]]
 name = "siphasher"
-version = "1.0.5"
+version = "1.0.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e"
+checksum = "cec46f711611ccc34f2e73b2c8a1ae785dc993c84467a374c7f9f70cc30acfb5"
 
 [[package]]
 name = "skrifa"
@@ -2392,6 +2386,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
+name = "slide"
+version = "1.1.0"
+dependencies = [
+ "alovira-ochre",
+ "image",
+ "rt",
+]
+
+[[package]]
 name = "slotmap"
 version = "1.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2414,11 +2417,29 @@ checksum = "eeb7109d23f319619d4cc0de5464613c8b7b1a09db2774a58101459cf6be2f10"
 
 [[package]]
 name = "snake"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "abi",
  "alovira-ochre",
  "rt",
+]
+
+[[package]]
+name = "solitaire"
+version = "1.1.0"
+dependencies = [
+ "alovira-ochre",
+ "rt",
+]
+
+[[package]]
+name = "spellbook"
+version = "0.4.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0d204abcbdf8e88729306a8d0ca01a79d8a49969fe1f84696909d6dbc4321c1a"
+dependencies = [
+ "foldhash 0.2.0",
+ "hashbrown 0.17.2",
 ]
 
 [[package]]
@@ -2453,13 +2474,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 
 [[package]]
-name = "studio3d"
-version = "1.0.0"
+name = "subsetter"
+version = "0.2.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "38803281d1c23166c5ebcb455439a5d2afe711cc909cf88af72448c297756ad6"
 dependencies = [
- "abi",
- "alovira-ochre",
- "gfx",
- "rt",
+ "rustc-hash 2.1.5",
 ]
 
 [[package]]
@@ -2470,7 +2490,7 @@ checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
 
 [[package]]
 name = "sudoku"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "abi",
  "alovira-ochre",
@@ -2580,16 +2600,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "todo"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "notepad",
- "rt",
-]
-
-[[package]]
 name = "tokio"
 version = "1.55.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2615,7 +2625,7 @@ checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
 
 [[package]]
 name = "typing"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "abi",
  "alovira-ochre",
@@ -2659,15 +2669,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ca718471876992059f251e33aafc334346ada08042b7661dd1fe313a9bced557"
 
 [[package]]
-name = "units"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "rt",
-]
-
-[[package]]
 name = "universal-hash"
 version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2682,30 +2683,6 @@ name = "untrusted"
 version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
-
-[[package]]
-name = "usage"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "files",
- "rt",
-]
-
-[[package]]
-name = "vault"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "chacha20poly1305",
- "notepad",
- "notes",
- "rt",
- "sha256",
- "zeroize",
-]
 
 [[package]]
 name = "vello_common"
@@ -2811,15 +2788,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e"
 dependencies = [
  "unicode-ident",
-]
-
-[[package]]
-name = "wavplay"
-version = "1.0.0"
-dependencies = [
- "abi",
- "alovira-ochre",
- "rt",
 ]
 
 [[package]]
@@ -3210,6 +3178,18 @@ dependencies = [
  "group",
  "hybrid-array",
  "primefield",
+]
+
+[[package]]
+name = "writer"
+version = "1.1.0"
+dependencies = [
+ "abi",
+ "alovira-ochre",
+ "image",
+ "notepad",
+ "ooxml",
+ "rt",
 ]
 
 [[package]]

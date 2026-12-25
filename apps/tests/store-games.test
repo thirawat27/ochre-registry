@@ -1,0 +1,96 @@
+about: Six games of the store work from the Terminal: Solitaire deals every card once and plays by its hints, Checkers counts the moves of the English game and plays a Thai one, Five in a Row finds a win and the winning place, Breakout and Star Defence play by themselves, Picture Slide mixes its tiles; bad input is refused. Then Solitaire, Breakout and Star Defence open on screen and take keys
+arch: all
+machine: usb-hid
+fixture: fresh-home
+apps: solitaire, checkers, gomoku, breakout, invaders, slide
+markers: selftest: PASS
+after: solitaire: dealt 28 cards, 24 to draw: every card once: true | solitaire: played by the hints: | solitaire: refused | checkers: perft English 5 = 7361 | checkers: Thai after 2 moves: dark 8 light 8, dark to move | checkers: refused: move 1 "b2-b3" is not legal | checkers: duel Thai: | gomoku: 9 stones: black wins | gomoku: best move l8 | gomoku: refused: stone 2 cannot go to h8 | breakout: played level 1 for | breakout: refused: the levels are 1 to 12 | invaders: played | invaders: refused | slide: refused: the sizes are 3, 4 and 5 | solitaire: new game | breakout: ready | invaders: ready
+forbidden: panic | recovery: crash report | (solitaire) killed | (checkers) killed | (gomoku) killed | (breakout) killed | (invaders) killed | (slide) killed
+timeout: 600
+script:
+key meta_l
+sleep 1500
+type terminal
+sleep 500
+key ret
+wait apps/terminal
+sleep 2500
+type solitaire --deal 3 7
+key ret
+wait solitaire: dealt
+type solitaire --auto 1 7
+key ret
+wait solitaire: played
+type solitaire --deal 2 7
+key ret
+wait solitaire: refused
+type checkers --perft english 5
+key ret
+wait checkers: perft
+type checkers --play thai b2-c3 a7-b6
+key ret
+wait checkers: Thai after
+type checkers --play thai b2-b3
+key ret
+wait checkers: refused
+type checkers --duel thai easy 3
+key ret
+wait checkers: duel
+type gomoku --play h8 a1 i8 a2 j8 a3 k8 a4 l8
+key ret
+wait gomoku: 9 stones
+type gomoku --best medium h8 a1 i8 a2 j8 a3 k8 g8
+key ret
+wait gomoku: best move
+type gomoku --play h8 h8
+key ret
+wait gomoku: refused
+type breakout --play 1 7 60
+key ret
+wait breakout: played
+type breakout --play 99 1 1
+key ret
+wait breakout: refused
+type invaders --play 1 7 60
+key ret
+wait invaders: played
+type invaders --play 0 1 1
+key ret
+wait invaders: refused
+type slide --shuffle 4 7
+key ret
+sleep 1500
+type slide --shuffle 6 1
+key ret
+wait slide: refused
+type solitaire
+key ret
+wait solitaire: new game
+sleep 2500
+shot solitaire-start
+key spc
+sleep 1500
+shot solitaire-drawn
+changed solitaire-start solitaire-drawn 0 0 1600 800
+key esc
+sleep 1500
+type breakout
+key ret
+wait breakout: ready
+sleep 2500
+shot breakout-start
+key spc
+sleep 1500
+shot breakout-playing
+changed breakout-start breakout-playing 0 0 1600 800
+key esc
+sleep 1500
+type invaders
+key ret
+wait invaders: ready
+sleep 2500
+shot invaders-start
+key ret
+sleep 1500
+shot invaders-playing
+changed invaders-start invaders-playing 0 0 1600 800

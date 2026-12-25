@@ -1,12 +1,12 @@
 # The apps of Ochre that are not a part of the system. Each folder is one app; `ochre app` makes
-# its file. The source of Ochre-OS is expected beside this repository, as `ochre-os`.
+# its file. The source of Ochre OS is expected beside this repository, as `ochre-os`.
 [workspace]
 resolver = "3"
 members = ["*"]
 exclude = ["target", "tests"]
 
 [workspace.package]
-version = "1.0.0"
+version = "1.1.0"
 edition = "2024"
 license = "GPL-3.0-only"
 
@@ -15,11 +15,16 @@ abi = { path = "../../ochre-os/libs/system/abi" }
 alovira = { package = "alovira-ochre", path = "../../ochre-os/libs/graphics/alovira-ochre" }
 archive = { path = "../../ochre-os/libs/storage/archive" }
 chess-rules = { path = "chess-rules" }
+codeedit = { path = "codeedit" }
+codeview = { path = "codeview" }
 files = { path = "../../ochre-os/userland/apps/files" }
 gfx = { path = "../../ochre-os/libs/graphics/gfx" }
 image = { path = "../../ochre-os/libs/graphics/image" }
 notepad = { path = "../../ochre-os/userland/apps/notepad" }
-notes = { path = "notes" }
+notes = { path = "../../ochre-os/userland/apps/notes" }
+packer = { path = "packer" }
+pkg = { path = "../../ochre-os/libs/system/pkg" }
+ooxml = { path = "ooxml" }
 rt = { path = "../../ochre-os/libs/system/rt" }
 sha256 = { path = "../../ochre-os/libs/system/sha256" }
 

@@ -1,0 +1,127 @@
+about: App Studio writes its examples, turns each into BASIC that the system accepts, refuses what is damaged, and makes an app file that opens. In its window F5 starts the app that is being made; a program that never ends is stopped, and the studio goes on
+arch: all
+machine: usb-hid
+fixture: fresh-home
+apps: appstudio
+markers: selftest: PASS
+after: appstudio: wrote counter | appstudio: wrote weather-now | appstudio: /home/a/quiz.appstudio is good | appstudio: /home/a/tip.appstudio is good | appstudio: /home/a/my-tasks.appstudio is good | appstudio: refused | appstudio: made counter 1.0 | opener: opened counter | appstudio: ready | appstudio: runs .counter.run.bas | appstudio: the app ended with 0 | appstudio: runs .endless.run.bas
+forbidden: panic | recovery: crash report | (appstudio) killed | (opener) killed
+timeout: 900
+script:
+key meta_l
+sleep 1500
+type terminal
+sleep 500
+key ret
+wait apps/terminal
+sleep 2500
+type mkdir /home/a
+key ret
+sleep 800
+type appstudio --example counter /home/a/counter.appstudio
+key ret
+sleep 1500
+type appstudio --example my-tasks /home/a/my-tasks.appstudio
+key ret
+sleep 1500
+type appstudio --example tip /home/a/tip.appstudio
+key ret
+sleep 1500
+type appstudio --example quiz /home/a/quiz.appstudio
+key ret
+sleep 1500
+type appstudio --example lap-timer /home/a/lap-timer.appstudio
+key ret
+sleep 1500
+type appstudio --example weather-now /home/a/weather-now.appstudio
+key ret
+sleep 1500
+wait appstudio: wrote weather-now
+type appstudio --check /home/a/quiz.appstudio
+key ret
+wait appstudio: /home/a/quiz.appstudio is good
+# What the studio writes is what the BASIC of the system reads.
+type appstudio --code /home/a/counter.appstudio > /home/a/counter.bas
+key ret
+sleep 1500
+type appstudio --code /home/a/my-tasks.appstudio > /home/a/my-tasks.bas
+key ret
+sleep 1500
+type appstudio --code /home/a/tip.appstudio > /home/a/tip.bas
+key ret
+sleep 1500
+type appstudio --code /home/a/quiz.appstudio > /home/a/quiz.bas
+key ret
+sleep 1500
+type appstudio --code /home/a/lap-timer.appstudio > /home/a/lap-timer.bas
+key ret
+sleep 1500
+type appstudio --code /home/a/weather-now.appstudio > /home/a/weather-now.bas
+key ret
+sleep 1500
+# In two halves: an emulated processor needs some seconds for each.
+type clear; qb --check /home/a/counter.bas /home/a/my-tasks.bas /home/a/tip.bas && appstudio --check /home/a/tip.appstudio
+key ret
+wait appstudio: /home/a/tip.appstudio is good
+type qb --check /home/a/quiz.bas /home/a/lap-timer.bas /home/a/weather-now.bas && appstudio --check /home/a/my-tasks.appstudio
+key ret
+wait appstudio: /home/a/my-tasks.appstudio is good
+type echo no project > /home/a/bad.appstudio; appstudio --check /home/a/bad.appstudio
+key ret
+wait appstudio: refused
+type appstudio --make /home/a/counter.appstudio /home/counter.oapp
+key ret
+wait appstudio: made counter 1.0
+sleep 1000
+type open /home/counter.oapp
+key ret
+wait apps/opener
+sleep 2500
+shot appstudio-question
+key tab
+key tab
+key tab
+key spc
+wait opener: opened counter
+sleep 8000
+shot appstudio-app
+key alt+f4
+sleep 1500
+type clear
+key ret
+sleep 1200
+shot before-appstudio
+type appstudio /home/a/counter.appstudio
+key ret
+wait appstudio: ready
+sleep 3000
+shot appstudio
+changed before-appstudio appstudio 0 0 1600 800
+key f5
+wait appstudio: runs .counter.run.bas
+sleep 8000
+shot appstudio-runs
+changed appstudio appstudio-runs 0 0 1600 800
+# The app is in front; closing it ends it, and the studio is there again.
+key alt+f4
+wait appstudio: the app ended with 0
+sleep 1000
+key alt+f4
+sleep 1500
+# A loop without an end.
+type echo appstudio 1 > /home/a/e.appstudio; echo name endless >> /home/a/e.appstudio; echo 'program "DO: LOOP"' >> /home/a/e.appstudio
+key ret
+sleep 1000
+type appstudio /home/a/e.appstudio
+key ret
+waitn 2 appstudio: ready
+sleep 3000
+key f5
+wait appstudio: runs .endless.run.bas
+sleep 5000
+key f5
+waitn 2 appstudio: the app ended with
+sleep 1000
+shot appstudio-stopped
+key alt+f4
+sleep 1500

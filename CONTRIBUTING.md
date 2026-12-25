@@ -71,11 +71,11 @@ cargo run -p ochre -- app ../ochre-registry/apps/chess       # build/apps/chess-
 cargo run -p ochre -- suite --cases ../ochre-registry/apps/tests --skip host-unit-tests
 ```
 
-The last one starts Ochre in QEMU, once for each case. `--only units-sudoku` runs one case, and
+The last one starts Ochre in QEMU, once for each case. `--only sudoku` runs one case, and
 `--arch x86_64` one processor. The line `apps:` of a case names the apps it needs: build those before.
 
 **Add an app:** make a folder in `apps/` with the same files as the others. `Cargo.toml` takes the
-version, the edition and the licence from the workspace. `apps/passgen` is a small one to look at. Write
+version, the edition and the licence from the workspace. `apps/chess` is a small one to look at. Write
 unit tests, and add the app to a case in `apps/tests` or write a new one. Its `sources/<name>.txt`
 comes after the first release that has the app: before, the check finds no file.
 

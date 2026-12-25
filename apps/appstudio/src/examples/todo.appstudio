@@ -1,0 +1,39 @@
+appstudio 1
+name my-tasks
+title "Things to do" "สิ่งที่ต้องทำ"
+summary "A short list of what is to be done" "รายการสั้น ๆ ของสิ่งที่ต้องทำ"
+version 1.0
+category office
+size 400 384
+icon list 0f9d9a ffffff
+value saved text ""
+starts
+  recall "saved" "\"tasks\""
+  split "tasks" "saved" "\"\\n\""
+  set "rest1.text" "say(\"To do: \", \"เหลืออีก \") & tasks.count"
+page main
+  field entry 20 20 260 36
+    text "What is to be done?" "ต้องทำอะไร"
+    on 2
+      own "AddTask"
+  button add 292 20 88 36
+    text "Add" "เพิ่ม"
+    look bold
+    on 1
+      own "AddTask"
+  list tasks 20 72 360 236
+    items "" ""
+  label rest1 20 324 200 24
+    text "" ""
+    look small
+  button done 232 324 148 36
+    text "Done" "ทำแล้ว"
+    on 1
+      if "tasks.choice > 0"
+        do
+          take "tasks" "tasks.choice"
+          own "KeepTasks"
+          sound "good"
+        else
+          toast "say(\"Choose a task first\", \"เลือกงานก่อน\")"
+own "' Both the button and the Enter key come here.\nSUB AddTask\n    IF Window_Text$(entry) = \"\" THEN EXIT SUB\n    Window_AddItem tasks, Window_Text$(entry)\n    Window_SetText entry, \"\"\n    KeepTasks\nEND SUB\n\n' Remembers the tasks for the next time.\nSUB KeepTasks\n    Remember \"tasks\", Window_Items$(tasks)\n    Window_SetText rest1, Say$(\"To do: \", \"เหลืออีก \") + Number$(ListCount&(Window_Items$(tasks)))\nEND SUB\n"

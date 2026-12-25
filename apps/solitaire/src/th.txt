@@ -1,0 +1,11 @@
+Solitaire = ไพ่โซลิแทร์
+New game = เกมใหม่
+Cards = จำนวนไพ่
+Draw one = จั่วทีละใบ
+Draw three = จั่วทีละสามใบ
+Hint = คำใบ้
+Moves = ตาเดิน
+Best = ดีที่สุด
+a new best = สถิติใหม่
+Solved! = สำเร็จ!
+No useful move is left. Undo, or start a new game. = ไม่เหลือตาที่ช่วยได้แล้ว เลิกทำหรือเริ่มเกมใหม่

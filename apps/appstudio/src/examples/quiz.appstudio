@@ -1,0 +1,79 @@
+appstudio 1
+name quiz
+title "Little quiz" "ควิซเล็ก ๆ"
+summary "Five questions with three answers each" "คำถามห้าข้อ ข้อละสามตัวเลือก"
+version 1.0
+category games
+size 420 340
+icon brain 5b5bd6 ffffff
+value questions list ""
+value parts list ""
+value turn number "1"
+value points number "0"
+starts
+  note "A question, three answers and the number of the right one, with ; between them"
+  split "questions" "say(\"What is the capital of Thailand?;Bangkok;Chiang Mai;Phuket;1|How many legs does a spider have?;6;8;10;2|Which planet is the largest?;Mars;Earth;Jupiter;3|What is 7 times 8?;54;56;64;2|Which language is this app written in?;BASIC;Latin;Morse;1\", \"เมืองหลวงของไทยคือที่ใด;กรุงเทพฯ;เชียงใหม่;ภูเก็ต;1|แมงมุมมีกี่ขา;6;8;10;2|ดาวเคราะห์ดวงใดใหญ่ที่สุด;ดาวอังคาร;โลก;ดาวพฤหัสบดี;3|7 คูณ 8 ได้เท่าไร;54;56;64;2|แอปนี้เขียนด้วยภาษาอะไร;BASIC;ละติน;มอร์ส;1\")" "\"|\""
+page welcome
+  label hello 24 72 372 36
+    text "Ready for five questions?" "พร้อมตอบห้าคำถามหรือยัง"
+    look title
+  label how 24 116 372 24
+    text "Every right answer is a point." "ตอบถูกข้อละหนึ่งคะแนน"
+  button begin 24 164 160 36
+    text "Begin" "เริ่ม"
+    look bold
+    on 1
+      set "turn" "1"
+      set "points" "0"
+      page "question"
+page question
+  opens
+    split "parts" "item(questions, turn)" "\";\""
+    set "number1.text" "turn & \" / \" & count(questions)"
+    set "ask1.text" "item(parts, 1)"
+    set "first.text" "item(parts, 2)"
+    set "second.text" "item(parts, 3)"
+    set "third.text" "item(parts, 4)"
+    set "far.value" "(turn - 1) / count(questions) * 100"
+  label number1 24 20 372 20
+    text "1 / 5" ""
+    look small
+  progress far 24 44 372 20
+    start 0
+  label ask1 24 76 372 48
+    text "Question" "คำถาม"
+    look bold
+  button first 24 140 372 36
+    text "First" "ข้อแรก"
+    on 1
+      own "Answer1"
+  button second 24 188 372 36
+    text "Second" "ข้อสอง"
+    on 1
+      own "Answer2"
+  button third 24 236 372 36
+    text "Third" "ข้อสาม"
+    on 1
+      own "Answer3"
+page result
+  opens
+    set "score.text" "say(\"Points: \", \"ได้คะแนน \") & points & \" / \" & count(questions)"
+    if "points = count(questions)"
+      do
+        set "praise.text" "say(\"Everything right!\", \"ถูกทุกข้อ!\")"
+        sound "tune"
+      else
+        set "praise.text" "say(\"Try it again\", \"ลองอีกครั้ง\")"
+  label score 24 80 372 40
+    text "Points" "คะแนน"
+    look title
+  label praise 24 124 372 24
+    text "" ""
+  button again 24 172 160 36
+    text "Once more" "เล่นอีกครั้ง"
+    look bold
+    on 1
+      set "turn" "1"
+      set "points" "0"
+      page "question"
+own "SUB Answer1\n    Check 1\nEND SUB\n\nSUB Answer2\n    Check 2\nEND SUB\n\nSUB Answer3\n    Check 3\nEND SUB\n\n' Counts a point if the answer is the right one, and goes on.\nSUB Check (which AS LONG)\n    IF VAL(ListItem$(parts, 5)) = which THEN\n        points = points + 1\n        Window_Toast Say$(\"Right!\", \"ถูกต้อง!\")\n    ELSE\n        Window_Toast Say$(\"No. It is \", \"ผิด คำตอบคือ \") + ListItem$(parts, 1 + VAL(ListItem$(parts, 5)))\n    END IF\n    turn = turn + 1\n    IF turn > ListCount&(questions) THEN\n        Window_ShowPage result\n        result_opens\n    ELSE\n        question_opens\n    END IF\nEND SUB\n"

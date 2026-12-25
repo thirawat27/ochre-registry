@@ -1,0 +1,20 @@
+[package]
+name = "pixels"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+alovira = { workspace = true }
+archive = { workspace = true }
+image = { workspace = true }
+notepad = { workspace = true }
+rt = { workspace = true }
+
+[package.metadata.ochre]
+title = "Pixel Studio"
+title-th = "วาดพิกเซล"
+summary = "Draw small pictures and animations pixel by pixel, with frames, onion skin and palettes, and save them as PNG or GIF"
+summary-th = "วาดภาพและแอนิเมชันขนาดเล็กทีละพิกเซล มีเฟรม เงาเฟรมก่อน จานสี และบันทึกเป็น PNG หรือ GIF"
+category = "graphics"
+opens = "pixels"

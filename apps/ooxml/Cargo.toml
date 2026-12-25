@@ -1,0 +1,11 @@
+[package]
+name = "ooxml"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# What spreadsheets (.xlsx) and documents (.docx) have in common: a zip archive of parts that
+# refer to each other (ECMA-376, part 2), and a small XML reader for them. Files come from
+# anywhere, so everything has a limit and nothing is fetched or expanded.
+[dependencies]
+archive = { workspace = true }

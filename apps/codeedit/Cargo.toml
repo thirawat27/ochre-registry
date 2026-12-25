@@ -1,0 +1,22 @@
+[package]
+name = "codeedit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+abi = { workspace = true }
+alovira = { workspace = true }
+codeview = { workspace = true }
+files = { workspace = true }
+notepad = { workspace = true }
+notes = { workspace = true }
+rt = { workspace = true }
+
+[package.metadata.ochre]
+title = "Code Editor"
+title-th = "ตัวแก้ไขโค้ด"
+summary = "Write programs in a folder: colors, search in all files, and run them with clickable errors"
+summary-th = "เขียนโปรแกรมทั้งโฟลเดอร์ มีสีตามภาษา ค้นหาทุกไฟล์ และสั่งทำงานพร้อมคลิกไปยังจุดที่ผิด"
+category = "development"
+opens = "bas rs c h js py toml json md sh"

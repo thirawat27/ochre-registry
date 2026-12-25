@@ -1,0 +1,16 @@
+[package]
+name = "solitaire"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+alovira = { workspace = true }
+rt = { workspace = true }
+
+[package.metadata.ochre]
+title = "Solitaire"
+title-th = "ไพ่โซลิแทร์"
+summary = "Klondike with one or three cards at a time: drag, double-click, undo and hints, and the game waits for you"
+summary-th = "ไพ่คลอนไดค์ จั่วทีละใบหรือสามใบ ลากวาง ดับเบิลคลิก เลิกทำ และคำใบ้ พร้อมเก็บเกมไว้เล่นต่อ"
+category = "games"

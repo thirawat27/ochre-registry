@@ -1,0 +1,17 @@
+[package]
+name = "slide"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+alovira = { workspace = true }
+image = { workspace = true }
+rt = { workspace = true }
+
+[package.metadata.ochre]
+title = "Picture Slide"
+title-th = "จิ๊กซอว์เลื่อน"
+summary = "Slide the tiles back into order, from 3 by 3 to 5 by 5, with numbers, three drawn pictures or one of your own"
+summary-th = "เลื่อนแผ่นภาพกลับให้เป็นระเบียบ ขนาด 3x3 ถึง 5x5 ใช้ตัวเลข ภาพวาดสามภาพ หรือภาพของคุณเอง"
+category = "games"

@@ -1,0 +1,18 @@
+[package]
+name = "drums"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+alovira = { workspace = true }
+notepad = { workspace = true }
+rt = { workspace = true }
+
+[package.metadata.ochre]
+title = "Drum Machine"
+title-th = "เครื่องตีกลอง"
+summary = "Make beats on 16 steps with eight sounds of its own, chain patterns into a song and save it as WAV"
+summary-th = "สร้างจังหวะบนตาราง 16 ช่องด้วยเสียงแปดแบบในตัว ต่อรูปแบบเป็นเพลงและบันทึกเป็น WAV"
+category = "other"
+opens = "drums"

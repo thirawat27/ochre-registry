@@ -1,0 +1,25 @@
+[package]
+name = "appstudio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+abi = { workspace = true }
+alovira = { workspace = true }
+archive = { workspace = true }
+codeedit = { workspace = true }
+codeview = { workspace = true }
+image = { workspace = true }
+notepad = { workspace = true }
+packer = { workspace = true }
+pkg = { workspace = true }
+rt = { workspace = true }
+
+[package.metadata.ochre]
+title = "App Studio"
+title-th = "สตูดิโอสร้างแอป"
+summary = "Make apps for Ochre OS by drawing them or in BASIC"
+summary-th = "สร้างแอปของ Ochre OS ด้วยการวาด หรือเขียนภาษา BASIC"
+category = "development"
+opens = "appstudio"

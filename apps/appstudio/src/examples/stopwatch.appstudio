@@ -1,0 +1,59 @@
+appstudio 1
+name lap-timer
+title "Stopwatch" "นาฬิกาจับเวลา"
+summary "Measures time and keeps the laps" "จับเวลาและจดเวลาแต่ละรอบ"
+version 1.0
+category utilities
+size 320 400
+icon clock c8323c ffffff
+value began number "0"
+value before number "0"
+value passed number "0"
+page main
+  timer beat 0 0 44 44
+    every 0.1
+    on 1
+      set "passed" "before + seconds() - began"
+      if "passed < 0"
+        do
+          note "It ran over midnight"
+          change "passed" "86400"
+      set "clock1.text" "int(passed / 60) & \":\" & right(\"0\" & fixed(passed - int(passed / 60) * 60, 1), 4)"
+  label clock1 24 24 272 48
+    text "0:00.0" ""
+    look title
+  button go 24 88 130 36
+    text "Start" "เริ่ม"
+    look bold
+    on 1
+      set "began" "seconds()"
+      timer-on "beat"
+      set "go.enabled" "no"
+      set "halt.enabled" "yes"
+      set "lap.enabled" "yes"
+  button halt 166 88 130 36
+    text "Stop" "หยุด"
+    disabled
+    on 1
+      timer-off "beat"
+      set "before" "passed"
+      set "go.enabled" "yes"
+      set "halt.enabled" "no"
+      set "lap.enabled" "no"
+  button lap 24 136 130 36
+    text "Lap" "รอบ"
+    disabled
+    on 1
+      put "laps" "laps.count + 1 & \".  \" & clock1.text"
+  button zero 166 136 130 36
+    text "Back to 0" "กลับเป็น 0"
+    on 1
+      timer-off "beat"
+      set "before" "0"
+      set "passed" "0"
+      set "clock1.text" "\"0:00.0\""
+      clear "laps"
+      set "go.enabled" "yes"
+      set "halt.enabled" "no"
+      set "lap.enabled" "no"
+  list laps 24 188 272 180

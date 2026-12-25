@@ -1,0 +1,85 @@
+about: Four tools of the store work from the Terminal: Flashcards lists its deck, imports and exports cards and studies, Habits adds and ticks a habit, Drum Machine writes a beat as sound, Pixel Studio writes its example as PNG and as a moving GIF; bad input is refused. Then Drum Machine and Pixel Studio open on screen, and one plays while the other draws
+arch: all
+machine: usb-hid
+fixture: fresh-home
+apps: flashcards, habits, drums, pixels
+markers: selftest: PASS
+after: flashcards: 1 decks with | flashcards: imported 1 cards as deck 2 | flashcards: 0 cards are left for today | flashcards: exported 1 cards | flashcards: refused | habits: added habit 1 | habits: ticked Read, 1 in a row, longest 1 | habits: 1 habits | habits: refused | drums: wrote 4. | drums: refused: the examples are 1 to 5 | pixels: wrote the example | pixels: wrote 1 frames of 16x16, 1 times as large | pixels: wrote 4 frames of 16x16, 4 times as large | pixels: refused | drums: ready | pixels: ready | pixels: opened 16x16 with 4 frames
+forbidden: panic | recovery: crash report | (flashcards) killed | (habits) killed | (drums) killed | (pixels) killed
+timeout: 600
+script:
+key meta_l
+sleep 1500
+type terminal
+sleep 500
+key ret
+wait apps/terminal
+sleep 2500
+type flashcards --decks
+key ret
+wait flashcards: 1 decks
+type write /home/Documents/words.csv cat,feline
+key ret
+sleep 1500
+type flashcards --import /home/Documents/words.csv
+key ret
+wait flashcards: imported
+type flashcards --study 2 4
+key ret
+wait flashcards: 0 cards
+type flashcards --export 2 /tmp/out.csv
+key ret
+wait flashcards: exported
+type flashcards --export 9 /tmp/out.csv
+key ret
+wait flashcards: refused
+type habits --add Read
+key ret
+wait habits: added
+type habits --tick 1
+key ret
+wait habits: ticked
+type habits --list
+key ret
+wait habits: 1 habits
+type habits --tick 9
+key ret
+wait habits: refused
+type drums --example 1 /tmp/beat.wav
+key ret
+wait drums: wrote
+type drums --example 9 /tmp/beat.wav
+key ret
+wait drums: refused
+type pixels --example /home/Documents/heart.pixels
+key ret
+wait pixels: wrote the example
+type pixels --png /home/Documents/heart.pixels /tmp/heart.png
+key ret
+wait pixels: wrote 1 frames
+type pixels --gif /home/Documents/heart.pixels /tmp/heart.gif 4
+key ret
+wait pixels: wrote 4 frames
+type pixels --gif /tmp/none /tmp/heart.gif
+key ret
+wait pixels: refused
+type drums
+key ret
+wait drums: ready
+sleep 2500
+shot drums-start
+key spc
+sleep 1500
+shot drums-playing
+changed drums-start drums-playing 0 0 1600 800
+key alt+f4
+sleep 1500
+type pixels /home/Documents/heart.pixels
+key ret
+wait pixels: opened
+sleep 2500
+shot pixels-start
+key right
+sleep 1000
+shot pixels-next
+changed pixels-start pixels-next 0 0 1600 800
