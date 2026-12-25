@@ -1,0 +1,23 @@
+{
+  "name": "slide",
+  "title": "Picture Slide",
+  "title_th": "จิ๊กซอว์เลื่อน",
+  "summary": "Slide the tiles back into order, from 3 by 3 to 5 by 5, with numbers, three drawn pictures or one of your own",
+  "summary_th": "เลื่อนแผ่นภาพกลับให้เป็นระเบียบ ขนาด 3x3 ถึง 5x5 ใช้ตัวเลข ภาพวาดสามภาพ หรือภาพของคุณเอง",
+  "category": "games",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/slide-1.1.0.oapp",
+      "sha256": "cc3715f1f96a5250fd7bf9047e38fdba922bf7b39a1ab900d69c7df60a0b122e",
+      "size": 5748434,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

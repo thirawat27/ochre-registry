@@ -1,0 +1,23 @@
+{
+  "name": "profiler",
+  "title": "Profiler",
+  "title_th": "โพรไฟเลอร์",
+  "summary": "Watch what programs use, record two runs and compare them, and measure how fast the computer is",
+  "summary_th": "ดูว่าโปรแกรมใช้ทรัพยากรเท่าใด บันทึกแล้วเทียบสองครั้ง และวัดความเร็วเครื่อง",
+  "category": "development",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/profiler-1.1.0.oapp",
+      "sha256": "fd675740fd4d580e3900e6618c8859b63072b2fa1299bdd396b4a8ac965cc9d4",
+      "size": 5939734,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

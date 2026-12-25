@@ -9,6 +9,17 @@
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/sudoku-1.1.0.oapp",
+      "sha256": "14587474db8ad62914f463f08b19f3b50bbb853d901d6181f06e20a68c3074a0",
+      "size": 5730035,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    },
+    {
       "version": "1.0.0",
       "yanked": false,
       "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/sudoku-1.0.0.oapp",

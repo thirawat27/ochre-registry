@@ -1,0 +1,24 @@
+{
+  "name": "pixels",
+  "title": "Pixel Studio",
+  "title_th": "วาดพิกเซล",
+  "summary": "Draw small pictures and animations pixel by pixel, with frames, onion skin and palettes, and save them as PNG or GIF",
+  "summary_th": "วาดภาพและแอนิเมชันขนาดเล็กทีละพิกเซล มีเฟรม เงาเฟรมก่อน จานสี และบันทึกเป็น PNG หรือ GIF",
+  "category": "graphics",
+  "opens": "pixels",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/pixels-1.1.0.oapp",
+      "sha256": "1659f79812e76c92ffd2809c040132594ff34d5a23c6aff3a573c2673b749f2a",
+      "size": 5854095,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

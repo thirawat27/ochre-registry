@@ -1,0 +1,24 @@
+{
+  "name": "sheets",
+  "title": "Sheets",
+  "title_th": "ตารางคำนวณ",
+  "summary": "A spreadsheet with over 100 functions, baht and date formats, sorting and charts, for .xlsx and .csv files",
+  "summary_th": "ตารางคำนวณ มีฟังก์ชันกว่า 100 แบบ รูปแบบเงินบาทและวันที่ การเรียงข้อมูล และแผนภูมิ เปิดไฟล์ .xlsx และ .csv",
+  "category": "office",
+  "opens": "xlsx csv tsv",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/sheets-1.1.0.oapp",
+      "sha256": "a83ea6fc90a90ea88a5999f74e9bf55f2e32cc92fc71224ea5e96665fa2a52b5",
+      "size": 6612417,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "invaders",
+  "title": "Star Defence",
+  "title_th": "ยานพิทักษ์",
+  "summary": "Hold the line against waves of drones that sway, dive and shoot, with a mothership every fifth wave",
+  "summary_th": "ป้องกันแนวรับจากฝูงโดรนที่ส่าย พุ่งดิ่ง และยิงใส่ พบยานแม่ทุกห้าระลอก",
+  "category": "games",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/invaders-1.1.0.oapp",
+      "sha256": "34731823af7621bdd177594dd520abca455435c9464321716c9eabcf8ff7ff49",
+      "size": 5729545,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

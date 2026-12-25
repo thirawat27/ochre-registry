@@ -1,0 +1,23 @@
+{
+  "name": "flashcards",
+  "title": "Flashcards",
+  "title_th": "บัตรคำ",
+  "summary": "Learn words and facts with cards that come back just before you forget them, with CSV import and export",
+  "summary_th": "จำคำศัพท์และข้อมูลด้วยบัตรที่กลับมาถามก่อนจะลืม นำเข้าและส่งออก CSV ได้",
+  "category": "education",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/flashcards-1.1.0.oapp",
+      "sha256": "af297765e7a6f6f005844fc69a96320e522e32175f11b696a751db8a37f3cbdd",
+      "size": 5810748,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

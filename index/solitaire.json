@@ -1,0 +1,23 @@
+{
+  "name": "solitaire",
+  "title": "Solitaire",
+  "title_th": "ไพ่โซลิแทร์",
+  "summary": "Klondike with one or three cards at a time: drag, double-click, undo and hints, and the game waits for you",
+  "summary_th": "ไพ่คลอนไดค์ จั่วทีละใบหรือสามใบ ลากวาง ดับเบิลคลิก เลิกทำ และคำใบ้ พร้อมเก็บเกมไว้เล่นต่อ",
+  "category": "games",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/solitaire-1.1.0.oapp",
+      "sha256": "48b3c31f1ae6a1b5071689cfd735977b0a96ff7516c82166283eea5867d97590",
+      "size": 5763818,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

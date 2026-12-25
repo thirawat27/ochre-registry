@@ -9,6 +9,17 @@
   "repository": "https://github.com/thirawat27/ochre-registry",
   "versions": [
     {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/blocks-1.1.0.oapp",
+      "sha256": "0cf613c76d8009d3c1e065bb98aaac36ccd71d39bce619c5a8f1bff8d9011900",
+      "size": 5689449,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    },
+    {
       "version": "1.0.0",
       "yanked": false,
       "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/blocks-1.0.0.oapp",

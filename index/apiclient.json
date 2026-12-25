@@ -1,0 +1,23 @@
+{
+  "name": "apiclient",
+  "title": "API Client",
+  "title_th": "ไคลเอนต์ API",
+  "summary": "Send requests to web services, read their answers, and keep the ones you need again",
+  "summary_th": "ส่งคำขอถึงบริการเว็บ อ่านคำตอบ และเก็บคำขอไว้ใช้ซ้ำ",
+  "category": "development",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/apiclient-1.1.0.oapp",
+      "sha256": "61daa8936bd9e60b005156c35c5aca73d18eea3f498f37168980078d3b892b19",
+      "size": 7983523,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

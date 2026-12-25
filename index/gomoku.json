@@ -1,0 +1,23 @@
+{
+  "name": "gomoku",
+  "title": "Five in a Row",
+  "title_th": "หมากเรียงห้า",
+  "summary": "Line up five stones before the computer does, in three levels, or play with a friend",
+  "summary_th": "เรียงหมากห้าตัวให้ได้ก่อนคอมพิวเตอร์ มีสามระดับ หรือเล่นสองคน",
+  "category": "games",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/gomoku-1.1.0.oapp",
+      "sha256": "01b21ab730b2cec9de3e4fb6e89772e079c25e606fcdc5dfe0e731df45e3c6e4",
+      "size": 5724823,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

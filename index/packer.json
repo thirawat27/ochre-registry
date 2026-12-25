@@ -1,0 +1,23 @@
+{
+  "name": "packer",
+  "title": "App Packer",
+  "title_th": "ตัวแพ็กแอป",
+  "summary": "Make an app file from your program or script, check it, try it, and get it ready for the App Store",
+  "summary_th": "สร้างไฟล์แอปจากโปรแกรมหรือสคริปต์ ตรวจ ลองเปิด และเตรียมส่งขึ้น App Store",
+  "category": "development",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/packer-1.1.0.oapp",
+      "sha256": "ddc34019146ec8665ce593b13c11830a48e91f3c09fee8d5b9a7e9161c221ad4",
+      "size": 5954966,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

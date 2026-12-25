@@ -1,7 +1,34 @@
 ochre-apps 1
 
+name: apiclient
+version: 1.1.0
+title: API Client
+title.th: ไคลเอนต์ API
+summary: Send requests to web services, read their answers, and keep the ones you need again
+summary.th: ส่งคำขอถึงบริการเว็บ อ่านคำตอบ และเก็บคำขอไว้ใช้ซ้ำ
+category: development
+license: GPL-3.0
+processors: x86_64 aarch64
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/apiclient-1.1.0.oapp
+size: 7983523
+sha256: 61daa8936bd9e60b005156c35c5aca73d18eea3f498f37168980078d3b892b19
+
+name: appstudio
+version: 1.1.0
+title: App Studio
+title.th: สตูดิโอสร้างแอป
+summary: Make apps for Ochre OS by drawing them or in BASIC
+summary.th: สร้างแอปของ Ochre OS ด้วยการวาด หรือเขียนภาษา BASIC
+category: development
+opens: appstudio
+license: GPL-3.0
+processors: x86_64 aarch64
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/appstudio-1.1.0.oapp
+size: 6654920
+sha256: 590749922555cd6ae261a7b9de271b8046501ab0248a116cfb0904330bcf9765
+
 name: blocks
-version: 1.0.0
+version: 1.1.0
 title: Falling Blocks
 title.th: บล็อกตก
 summary: Turn and place falling pieces to fill whole rows; levels speed up, with a ghost piece and hold
@@ -9,12 +36,38 @@ summary.th: หมุนและวางชิ้นส่วนที่ต�
 category: games
 license: GPL-3.0
 processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/blocks-1.0.0.oapp
-size: 5677061
-sha256: 997cc8aef7bc9b01b94e7eb6b4e2f877c9cb986eca83b73aa92a02695f5cc8cf
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/blocks-1.1.0.oapp
+size: 5689449
+sha256: 0cf613c76d8009d3c1e065bb98aaac36ccd71d39bce619c5a8f1bff8d9011900
+
+name: breakout
+version: 1.1.0
+title: Breakout
+title.th: ทุบอิฐ
+summary: Twelve walls of bricks, five powers that fall out of them, and a ball that must not get past you
+summary.th: กำแพงอิฐสิบสองด่าน พลังพิเศษห้าแบบที่ร่วงลงมา และลูกบอลที่ห้ามปล่อยให้หลุด
+category: games
+license: GPL-3.0
+processors: x86_64 aarch64
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/breakout-1.1.0.oapp
+size: 5732000
+sha256: 3c8e47c3f6fb8d8c56fa02fcd9dd2799a775f6c8b3318e291792f656388a76d5
+
+name: checkers
+version: 1.1.0
+title: Checkers
+title.th: หมากฮอส
+summary: Thai checkers (makhos) and English draughts against the computer in three levels, or with a friend
+summary.th: หมากฮอสไทยและหมากฮอสอังกฤษ เล่นกับคอมพิวเตอร์สามระดับหรือเล่นสองคน
+category: games
+license: GPL-3.0
+processors: x86_64 aarch64
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/checkers-1.1.0.oapp
+size: 5738477
+sha256: 00d4af2381455dffafce4ea410c6902dc605355e0f040dc0b80c99f3745243eb
 
 name: chess
-version: 1.0.0
+version: 1.1.0
 title: Chess
 title.th: หมากรุก
 summary: Thai chess (makruk) and international chess against the computer, with a friend, or computer against computer
@@ -22,12 +75,106 @@ summary.th: หมากรุกไทยและหมากรุกสา�
 category: games
 license: GPL-3.0
 processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/chess-1.0.0.oapp
-size: 5808722
-sha256: b60089fe60679ab6b7cf0c11cea34efdfe67d994791598852f11bdd889596381
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/chess-1.1.0.oapp
+size: 5817837
+sha256: 37091bd710c2d3496fabba5a27dca12faebba6fc211ad8b0f606ef335cc811ed
+
+name: codeedit
+version: 1.1.0
+title: Code Editor
+title.th: ตัวแก้ไขโค้ด
+summary: Write programs in a folder: colors, search in all files, and run them with clickable errors
+summary.th: เขียนโปรแกรมทั้งโฟลเดอร์ มีสีตามภาษา ค้นหาทุกไฟล์ และสั่งทำงานพร้อมคลิกไปยังจุดที่ผิด
+category: development
+opens: bas rs c h js py toml json md sh
+license: GPL-3.0
+processors: x86_64 aarch64
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/codeedit-1.1.0.oapp
+size: 6066394
+sha256: 36811d26996877e65d124434c6a1c5e9a138158f2c65b39bcd4a4edf82c2f17c
+
+name: dbbrowser
+version: 1.1.0
+title: Database Browser
+title.th: เบราว์เซอร์ฐานข้อมูล
+summary: Look into SQLite files, change cells, ask in SQL, and bring tables in and out as CSV
+summary.th: ดูไฟล์ SQLite แก้ค่าในช่อง ถามด้วย SQL และนำตารางเข้าออกเป็น CSV
+category: development
+opens: db sqlite sqlite3
+license: GPL-3.0
+processors: x86_64 aarch64
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/dbbrowser-1.1.0.oapp
+size: 7463937
+sha256: 198ca0289c74c27b95e1eeb12723f71772ce73ebcb0cfc3b99584c798b86a6c1
+
+name: drums
+version: 1.1.0
+title: Drum Machine
+title.th: เครื่องตีกลอง
+summary: Make beats on 16 steps with eight sounds of its own, chain patterns into a song and save it as WAV
+summary.th: สร้างจังหวะบนตาราง 16 ช่องด้วยเสียงแปดแบบในตัว ต่อรูปแบบเป็นเพลงและบันทึกเป็น WAV
+category: other
+opens: drums
+license: GPL-3.0
+processors: x86_64 aarch64
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/drums-1.1.0.oapp
+size: 5750066
+sha256: e38ddb982e28646b9ec8b287e1729ec1d27afa1a2b66c624fe11131002658b9a
+
+name: flashcards
+version: 1.1.0
+title: Flashcards
+title.th: บัตรคำ
+summary: Learn words and facts with cards that come back just before you forget them, with CSV import and export
+summary.th: จำคำศัพท์และข้อมูลด้วยบัตรที่กลับมาถามก่อนจะลืม นำเข้าและส่งออก CSV ได้
+category: education
+license: GPL-3.0
+processors: x86_64 aarch64
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/flashcards-1.1.0.oapp
+size: 5810748
+sha256: af297765e7a6f6f005844fc69a96320e522e32175f11b696a751db8a37f3cbdd
+
+name: gomoku
+version: 1.1.0
+title: Five in a Row
+title.th: หมากเรียงห้า
+summary: Line up five stones before the computer does, in three levels, or play with a friend
+summary.th: เรียงหมากห้าตัวให้ได้ก่อนคอมพิวเตอร์ มีสามระดับ หรือเล่นสองคน
+category: games
+license: GPL-3.0
+processors: x86_64 aarch64
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/gomoku-1.1.0.oapp
+size: 5724823
+sha256: 01b21ab730b2cec9de3e4fb6e89772e079c25e606fcdc5dfe0e731df45e3c6e4
+
+name: habits
+version: 1.1.0
+title: Habits
+title.th: นิสัยประจำวัน
+summary: Tick what you did each day, keep your streak going, and see the whole year at a glance
+summary.th: ติ๊กสิ่งที่ทำในแต่ละวัน รักษาสถิติต่อเนื่อง และดูภาพรวมทั้งปี
+category: office
+license: GPL-3.0
+processors: x86_64 aarch64
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/habits-1.1.0.oapp
+size: 5744243
+sha256: c1e61ae02b1b7f83cd20f254ba348cb6e61fc26662191bc15b8f0ba8060b961b
+
+name: invaders
+version: 1.1.0
+title: Star Defence
+title.th: ยานพิทักษ์
+summary: Hold the line against waves of drones that sway, dive and shoot, with a mothership every fifth wave
+summary.th: ป้องกันแนวรับจากฝูงโดรนที่ส่าย พุ่งดิ่ง และยิงใส่ พบยานแม่ทุกห้าระลอก
+category: games
+license: GPL-3.0
+processors: x86_64 aarch64
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/invaders-1.1.0.oapp
+size: 5729545
+sha256: 34731823af7621bdd177594dd520abca455435c9464321716c9eabcf8ff7ff49
 
 name: mathquiz
-version: 1.0.0
+version: 1.1.0
 title: Maths Practice
 title.th: ฝึกคณิตคิดเร็ว
 summary: Quick sums for every age: addition, subtraction, times tables and division in rounds against the clock
@@ -35,12 +182,12 @@ summary.th: ฝึกคิดเลขเร็วทุกวัย บวก 
 category: education
 license: GPL-3.0
 processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/mathquiz-1.0.0.oapp
-size: 5674402
-sha256: 950c0638d2d0b8e5e3ac2ea6bef15e05942faa57b7faf1335acf5d8aa06aca8b
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/mathquiz-1.1.0.oapp
+size: 5685711
+sha256: 1833a67ce29c0f98b5d30eda6689930f53ca147ba48607703dc789e93632a5c5
 
 name: memory
-version: 1.0.0
+version: 1.1.0
 title: Memory
 title.th: จับคู่ภาพ
 summary: Turn over two cards at a time and find every pair in as few turns as you can
@@ -48,12 +195,12 @@ summary.th: เปิดไพ่ทีละสองใบและหาค�
 category: games
 license: GPL-3.0
 processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/memory-1.0.0.oapp
-size: 5676240
-sha256: 289c28445998be48bf48ba7e9eb69667ebde0ef3911c4bd3852657e68e742298
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/memory-1.1.0.oapp
+size: 5688650
+sha256: 484cf6b32838755be5cbe86368b3880cae570fdd8631f0be62c7e9078f88b614
 
 name: merge
-version: 1.0.0
+version: 1.1.0
 title: 2048
 title.th: 2048
 summary: Slide the tiles and merge equal numbers until one reaches 2048; undo and best score
@@ -61,12 +208,12 @@ summary.th: เลื่อนแผ่นตัวเลขให้รวม�
 category: games
 license: GPL-3.0
 processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/merge-1.0.0.oapp
-size: 5676369
-sha256: 95f83141c6e8354603b3d0284f327e34b75f4fa77182357bd880d1b4c9ac7985
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/merge-1.1.0.oapp
+size: 5687574
+sha256: 457e3d25e8783a2f245eb3161162575c237d05c3a53c6b43b282f9bbfe7131a5
 
 name: mines
-version: 1.0.0
+version: 1.1.0
 title: Mines
 title.th: กู้ระเบิด
 summary: Find the mines without stepping on one
@@ -74,12 +221,52 @@ summary.th: หาระเบิดให้ครบโดยไม่เห�
 category: games
 license: GPL-3.0
 processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/mines-1.0.0.oapp
-size: 5682569
-sha256: 438ba081c75d40a7dfe29f66db659869a4b96d87d5f94945ddca54df07493753
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/mines-1.1.0.oapp
+size: 5694693
+sha256: 9ab3809dbc5f4cb95d94d70b77d511dccdd629e050651edcc6994d0361ba5f62
+
+name: packer
+version: 1.1.0
+title: App Packer
+title.th: ตัวแพ็กแอป
+summary: Make an app file from your program or script, check it, try it, and get it ready for the App Store
+summary.th: สร้างไฟล์แอปจากโปรแกรมหรือสคริปต์ ตรวจ ลองเปิด และเตรียมส่งขึ้น App Store
+category: development
+license: GPL-3.0
+processors: x86_64 aarch64
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/packer-1.1.0.oapp
+size: 5954966
+sha256: ddc34019146ec8665ce593b13c11830a48e91f3c09fee8d5b9a7e9161c221ad4
+
+name: pixels
+version: 1.1.0
+title: Pixel Studio
+title.th: วาดพิกเซล
+summary: Draw small pictures and animations pixel by pixel, with frames, onion skin and palettes, and save them as PNG or GIF
+summary.th: วาดภาพและแอนิเมชันขนาดเล็กทีละพิกเซล มีเฟรม เงาเฟรมก่อน จานสี และบันทึกเป็น PNG หรือ GIF
+category: graphics
+opens: pixels
+license: GPL-3.0
+processors: x86_64 aarch64
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/pixels-1.1.0.oapp
+size: 5854095
+sha256: 1659f79812e76c92ffd2809c040132594ff34d5a23c6aff3a573c2673b749f2a
+
+name: profiler
+version: 1.1.0
+title: Profiler
+title.th: โพรไฟเลอร์
+summary: Watch what programs use, record two runs and compare them, and measure how fast the computer is
+summary.th: ดูว่าโปรแกรมใช้ทรัพยากรเท่าใด บันทึกแล้วเทียบสองครั้ง และวัดความเร็วเครื่อง
+category: development
+license: GPL-3.0
+processors: x86_64 aarch64
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/profiler-1.1.0.oapp
+size: 5939734
+sha256: fd675740fd4d580e3900e6618c8859b63072b2fa1299bdd396b4a8ac965cc9d4
 
 name: reversi
-version: 1.0.0
+version: 1.1.0
 title: Reversi
 title.th: โอเทลโล
 summary: Outflank and flip your opponent's discs; play the computer at three levels or a friend
@@ -87,12 +274,26 @@ summary.th: ล้อมและพลิกหมากของคู่แ�
 category: games
 license: GPL-3.0
 processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/reversi-1.0.0.oapp
-size: 5705709
-sha256: 0f3dd1d0e77f6549160c70ae0fb12c35345378e30843143ed31e7374afca0813
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/reversi-1.1.0.oapp
+size: 5717367
+sha256: 337ee54f943ed2cc2d6ff6bda570b4bb8ab062aa3bf935facb1d421266410611
+
+name: sheets
+version: 1.1.0
+title: Sheets
+title.th: ตารางคำนวณ
+summary: A spreadsheet with over 100 functions, baht and date formats, sorting and charts, for .xlsx and .csv files
+summary.th: ตารางคำนวณ มีฟังก์ชันกว่า 100 แบบ รูปแบบเงินบาทและวันที่ การเรียงข้อมูล และแผนภูมิ เปิดไฟล์ .xlsx และ .csv
+category: office
+opens: xlsx csv tsv
+license: GPL-3.0
+processors: x86_64 aarch64
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/sheets-1.1.0.oapp
+size: 6612417
+sha256: a83ea6fc90a90ea88a5999f74e9bf55f2e32cc92fc71224ea5e96665fa2a52b5
 
 name: showcase
-version: 1.0.0
+version: 1.1.0
 title: Showcase
 title.th: โชว์เคส
 summary: Every widget of Alovira, to look at and to try
@@ -100,12 +301,25 @@ summary.th: ส่วนประกอบทุกอย่างของ Alov
 category: development
 license: GPL-3.0
 processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/showcase-1.0.0.oapp
-size: 6452113
-sha256: 52d8fd169b2078d71c6c851040863947a9291c0dbe04a27cfbc0d85458988799
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/showcase-1.1.0.oapp
+size: 6462614
+sha256: e9182be62d96006279853c0f8a26bf334ce099cb968014b4f21dd949c5ace202
+
+name: slide
+version: 1.1.0
+title: Picture Slide
+title.th: จิ๊กซอว์เลื่อน
+summary: Slide the tiles back into order, from 3 by 3 to 5 by 5, with numbers, three drawn pictures or one of your own
+summary.th: เลื่อนแผ่นภาพกลับให้เป็นระเบียบ ขนาด 3x3 ถึง 5x5 ใช้ตัวเลข ภาพวาดสามภาพ หรือภาพของคุณเอง
+category: games
+license: GPL-3.0
+processors: x86_64 aarch64
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/slide-1.1.0.oapp
+size: 5748434
+sha256: cc3715f1f96a5250fd7bf9047e38fdba922bf7b39a1ab900d69c7df60a0b122e
 
 name: snake
-version: 1.0.0
+version: 1.1.0
 title: Snake
 title.th: งู
 summary: Eat, grow, and do not bite yourself
@@ -113,12 +327,25 @@ summary.th: กิน โตขึ้น และอย่ากัดตัว
 category: games
 license: GPL-3.0
 processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/snake-1.0.0.oapp
-size: 5671380
-sha256: c2a6fe6ba9f4ed17cf889a39155e121043ed6574b94572c2d0d307cddf9977ab
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/snake-1.1.0.oapp
+size: 5685508
+sha256: f9bc7a70ed295b208627c7398b213b57b64075d17f90d9be97144691d09dfc6a
+
+name: solitaire
+version: 1.1.0
+title: Solitaire
+title.th: ไพ่โซลิแทร์
+summary: Klondike with one or three cards at a time: drag, double-click, undo and hints, and the game waits for you
+summary.th: ไพ่คลอนไดค์ จั่วทีละใบหรือสามใบ ลากวาง ดับเบิลคลิก เลิกทำ และคำใบ้ พร้อมเก็บเกมไว้เล่นต่อ
+category: games
+license: GPL-3.0
+processors: x86_64 aarch64
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/solitaire-1.1.0.oapp
+size: 5763818
+sha256: 48b3c31f1ae6a1b5071689cfd735977b0a96ff7516c82166283eea5867d97590
 
 name: sudoku
-version: 1.0.0
+version: 1.1.0
 title: Sudoku
 title.th: ซูโดกุ
 summary: Number puzzles in three levels, each with exactly one solution; hints and mistake checks
@@ -126,12 +353,12 @@ summary.th: ปริศนาตัวเลขสามระดับ แต�
 category: games
 license: GPL-3.0
 processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/sudoku-1.0.0.oapp
-size: 5715954
-sha256: 8628d854da41593bb3488973bddb74d9a7ec0681cf7b516945deed5899f4bcb4
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/sudoku-1.1.0.oapp
+size: 5730035
+sha256: 14587474db8ad62914f463f08b19f3b50bbb853d901d6181f06e20a68c3074a0
 
 name: typing
-version: 1.0.0
+version: 1.1.0
 title: Typing Practice
 title.th: ฝึกพิมพ์สัมผัส
 summary: Practise touch typing in English or Thai and see your speed in words per minute and your accuracy
@@ -139,6 +366,20 @@ summary.th: ฝึกพิมพ์สัมผัสภาษาอังก�
 category: education
 license: GPL-3.0
 processors: x86_64 aarch64
-url: https://github.com/thirawat27/ochre-registry/releases/download/v1.0.0/typing-1.0.0.oapp
-size: 5626981
-sha256: 27de96e9f80a83f96d1f1edb8b7971aa54ff86f42c5d6c50b0893b7f981a3788
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/typing-1.1.0.oapp
+size: 5637238
+sha256: 70b85f6e0c51999c4863b8b6fdf5472e6b35d700b84e056d21a4989f3069a6fe
+
+name: writer
+version: 1.1.0
+title: Writer
+title.th: เอกสาร
+summary: Write documents on pages, with headings, lists, tables, pictures and spell check, for .docx, .rtf and .txt files
+summary.th: เขียนเอกสารเป็นหน้ากระดาษ มีหัวเรื่อง รายการ ตาราง รูปภาพ และตรวจตัวสะกดอังกฤษ เปิดไฟล์ .docx .rtf และ .txt
+category: office
+opens: docx rtf txt
+license: GPL-3.0
+processors: x86_64 aarch64
+url: https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/writer-1.1.0.oapp
+size: 6573252
+sha256: 407fc6271cd78356319f8873b4544f8046cd3987687ee7b4a6dbadd92ae27089

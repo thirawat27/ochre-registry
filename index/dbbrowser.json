@@ -1,0 +1,24 @@
+{
+  "name": "dbbrowser",
+  "title": "Database Browser",
+  "title_th": "เบราว์เซอร์ฐานข้อมูล",
+  "summary": "Look into SQLite files, change cells, ask in SQL, and bring tables in and out as CSV",
+  "summary_th": "ดูไฟล์ SQLite แก้ค่าในช่อง ถามด้วย SQL และนำตารางเข้าออกเป็น CSV",
+  "category": "development",
+  "opens": "db sqlite sqlite3",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/dbbrowser-1.1.0.oapp",
+      "sha256": "198ca0289c74c27b95e1eeb12723f71772ce73ebcb0cfc3b99584c798b86a6c1",
+      "size": 7463937,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

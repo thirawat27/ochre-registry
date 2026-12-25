@@ -1,0 +1,23 @@
+{
+  "name": "habits",
+  "title": "Habits",
+  "title_th": "นิสัยประจำวัน",
+  "summary": "Tick what you did each day, keep your streak going, and see the whole year at a glance",
+  "summary_th": "ติ๊กสิ่งที่ทำในแต่ละวัน รักษาสถิติต่อเนื่อง และดูภาพรวมทั้งปี",
+  "category": "office",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/habits-1.1.0.oapp",
+      "sha256": "c1e61ae02b1b7f83cd20f254ba348cb6e61fc26662191bc15b8f0ba8060b961b",
+      "size": 5744243,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

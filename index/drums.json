@@ -1,0 +1,24 @@
+{
+  "name": "drums",
+  "title": "Drum Machine",
+  "title_th": "เครื่องตีกลอง",
+  "summary": "Make beats on 16 steps with eight sounds of its own, chain patterns into a song and save it as WAV",
+  "summary_th": "สร้างจังหวะบนตาราง 16 ช่องด้วยเสียงแปดแบบในตัว ต่อรูปแบบเป็นเพลงและบันทึกเป็น WAV",
+  "category": "other",
+  "opens": "drums",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/drums-1.1.0.oapp",
+      "sha256": "e38ddb982e28646b9ec8b287e1729ec1d27afa1a2b66c624fe11131002658b9a",
+      "size": 5750066,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

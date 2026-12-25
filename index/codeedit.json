@@ -1,0 +1,24 @@
+{
+  "name": "codeedit",
+  "title": "Code Editor",
+  "title_th": "ตัวแก้ไขโค้ด",
+  "summary": "Write programs in a folder: colors, search in all files, and run them with clickable errors",
+  "summary_th": "เขียนโปรแกรมทั้งโฟลเดอร์ มีสีตามภาษา ค้นหาทุกไฟล์ และสั่งทำงานพร้อมคลิกไปยังจุดที่ผิด",
+  "category": "development",
+  "opens": "bas rs c h js py toml json md sh",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/codeedit-1.1.0.oapp",
+      "sha256": "36811d26996877e65d124434c6a1c5e9a138158f2c65b39bcd4a4edf82c2f17c",
+      "size": 6066394,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

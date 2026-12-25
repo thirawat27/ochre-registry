@@ -1,0 +1,23 @@
+{
+  "name": "breakout",
+  "title": "Breakout",
+  "title_th": "ทุบอิฐ",
+  "summary": "Twelve walls of bricks, five powers that fall out of them, and a ball that must not get past you",
+  "summary_th": "กำแพงอิฐสิบสองด่าน พลังพิเศษห้าแบบที่ร่วงลงมา และลูกบอลที่ห้ามปล่อยให้หลุด",
+  "category": "games",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/breakout-1.1.0.oapp",
+      "sha256": "3c8e47c3f6fb8d8c56fa02fcd9dd2799a775f6c8b3318e291792f656388a76d5",
+      "size": 5732000,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

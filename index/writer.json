@@ -1,0 +1,24 @@
+{
+  "name": "writer",
+  "title": "Writer",
+  "title_th": "เอกสาร",
+  "summary": "Write documents on pages, with headings, lists, tables, pictures and spell check, for .docx, .rtf and .txt files",
+  "summary_th": "เขียนเอกสารเป็นหน้ากระดาษ มีหัวเรื่อง รายการ ตาราง รูปภาพ และตรวจตัวสะกดอังกฤษ เปิดไฟล์ .docx .rtf และ .txt",
+  "category": "office",
+  "opens": "docx rtf txt",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/writer-1.1.0.oapp",
+      "sha256": "407fc6271cd78356319f8873b4544f8046cd3987687ee7b4a6dbadd92ae27089",
+      "size": 6573252,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

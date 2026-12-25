@@ -1,0 +1,24 @@
+{
+  "name": "appstudio",
+  "title": "App Studio",
+  "title_th": "สตูดิโอสร้างแอป",
+  "summary": "Make apps for Ochre OS by drawing them or in BASIC",
+  "summary_th": "สร้างแอปของ Ochre OS ด้วยการวาด หรือเขียนภาษา BASIC",
+  "category": "development",
+  "opens": "appstudio",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/appstudio-1.1.0.oapp",
+      "sha256": "590749922555cd6ae261a7b9de271b8046501ab0248a116cfb0904330bcf9765",
+      "size": 6654920,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}

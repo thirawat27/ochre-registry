@@ -1,0 +1,23 @@
+{
+  "name": "checkers",
+  "title": "Checkers",
+  "title_th": "หมากฮอส",
+  "summary": "Thai checkers (makhos) and English draughts against the computer in three levels, or with a friend",
+  "summary_th": "หมากฮอสไทยและหมากฮอสอังกฤษ เล่นกับคอมพิวเตอร์สามระดับหรือเล่นสองคน",
+  "category": "games",
+  "license": "GPL-3.0",
+  "repository": "https://github.com/thirawat27/ochre-registry",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "yanked": false,
+      "url": "https://github.com/thirawat27/ochre-registry/releases/download/v1.1.0/checkers-1.1.0.oapp",
+      "sha256": "00d4af2381455dffafce4ea410c6902dc605355e0f040dc0b80c99f3745243eb",
+      "size": 5738477,
+      "processors": [
+        "x86_64",
+        "aarch64"
+      ]
+    }
+  ]
+}
